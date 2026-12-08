@@ -1,3 +1,6 @@
+| [← Previous: Lesson 6.4](04-relationships.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.6 →](06-migrations.md) |
+|:----------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------:|
+
 # Lesson 6.5: Many-to-many tags
 
 ## What you'll learn
@@ -393,3 +396,6 @@ changed a model, you had to delete the database and start again with `make seed`
 That's fine for practice data, but a real app has real data in it, and you can't
 throw it away. In Lesson 6.6 you'll learn **migrations**, which change a database's
 structure step by step, without losing a single row.
+
+| [← Previous: Lesson 6.4](04-relationships.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.6 →](06-migrations.md) |
+|:----------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------:|

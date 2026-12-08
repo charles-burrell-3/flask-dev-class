@@ -1,3 +1,6 @@
+| [← Previous: Lesson 3.2](02-templates.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.4 →](04-bootstrap.md) |
+|:------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------:|
+
 ## Lesson 3.3: HTML and CSS essentials
 
 ### What you'll learn
@@ -219,3 +222,6 @@ of the responsive work for you.
 - Why use `<nav>` and `<main>` instead of just `<div>`?
 - Can you change something in the dev tools, and then make the change
   permanent in your CSS file.
+
+| [← Previous: Lesson 3.2](02-templates.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.4 →](04-bootstrap.md) |
+|:------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------:|

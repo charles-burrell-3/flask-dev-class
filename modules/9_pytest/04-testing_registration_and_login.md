@@ -1,3 +1,6 @@
+| [← Previous: Lesson 9.3](03-test_client_and_fixtures.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.5 →](05-testing_crud_and_ownership.md) |
+|:---------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------------:|
+
 # Lesson 9.4: Testing registration and login
 
 ## What you'll learn
@@ -376,3 +379,6 @@ Each one should turn at least one test red. If one doesn't, you've found a gap, 
 You can register, log in and log out, and you have a client that's logged in. In Lesson 9.5 you'll use
 it to test the heart of TaskTrail: a full create, read, update and delete flow for projects and
 tasks, and the **ownership tests** that prove one user can never see or change another user's data.
+
+| [← Previous: Lesson 9.3](03-test_client_and_fixtures.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.5 →](05-testing_crud_and_ownership.md) |
+|:---------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------------:|

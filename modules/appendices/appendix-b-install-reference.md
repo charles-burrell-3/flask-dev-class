@@ -1,3 +1,6 @@
+| [← Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------:|
+
 # Appendix B: Install Reference
 
 Every application is installed with Homebrew (macOS) or Chocolatey
@@ -261,3 +264,6 @@ installs it into the image, so students do not run `uv add gunicorn` locally.
 
 Tell students not to run "upgrade all" during the course. A surprise Python
 or Docker upgrade mid-module costs more lab time than it saves.
+
+| [← Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------:|

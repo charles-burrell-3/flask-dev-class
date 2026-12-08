@@ -1,3 +1,6 @@
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 1.2 →](02-github.md) |
+|:----------------------------------|:------------------------------------------------:|-----------------------------------:|
+
 ## Lesson 1.1: Git, your project's time machine
 
 ### What you'll learn
@@ -225,3 +228,6 @@ merge it once it works.
   `git status` show a clean working tree?
 - Did switching branches change what's in `hello.py`?
 - Is `.venv` missing from `git status`, and do you know why?
+
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 1.2 →](02-github.md) |
+|:----------------------------------|:------------------------------------------------:|-----------------------------------:|

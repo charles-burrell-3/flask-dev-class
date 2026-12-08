@@ -1,3 +1,6 @@
+| [← Previous: Lesson 2.3](03-routing.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.5 →](05-project_structure.md) |
+|:----------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|
+
 ## Lesson 2.4: Requests and responses
 
 ### What you'll learn
@@ -121,3 +124,6 @@ specially.) You'll see `HTTP/1.1 200 OK`, a `Content-Type` of
   `request.form`?
 - What status codes did your three test routes return?
 - Can you explain what `jsonify` does?
+
+| [← Previous: Lesson 2.3](03-routing.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.5 →](05-project_structure.md) |
+|:----------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|

@@ -1,3 +1,6 @@
+| [← Previous: Lesson 5.4](04-joins_and_aggregation.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.6 →](06-review.md) |
+|:------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+
 # Lesson 5.5: Many-to-many and indexes
 
 ## What you'll learn
@@ -248,14 +251,14 @@ ORDER BY n DESC, u.username, g.name;
 
 You should see:
 
-| username | name     | n   |
-|----------|----------|-----|
-| ada      | learning | 3   |
-| grace    | garden   | 3   |
-| ada      | home     | 2   |
-| ada      | urgent   | 2   |
-| grace    | urgent   | 1   |
-| ada      | someday  | 0   |
+| username | name     | n |
+|----------|----------|---|
+| ada      | learning | 3 |
+| grace    | garden   | 3 |
+| ada      | home     | 2 |
+| ada      | urgent   | 2 |
+| grace    | urgent   | 1 |
+| ada      | someday  | 0 |
 
 `someday` shows up with a count of `0` because of the `LEFT JOIN` and counting a
 column from the right-hand table. This is the same trick you used for the empty
@@ -640,3 +643,6 @@ you'll tidy up: read through your `docs/` and `sql/` files, open a pull request
 for your work, review it yourself, and merge it. Then, in Module 6, you'll stop
 writing SQL by hand and have **SQLAlchemy** write it for you from Python classes,
 with these same tables underneath.
+
+| [← Previous: Lesson 5.4](04-joins_and_aggregation.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.6 →](06-review.md) |
+|:------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|

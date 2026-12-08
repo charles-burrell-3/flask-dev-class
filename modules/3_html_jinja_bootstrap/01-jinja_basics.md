@@ -1,3 +1,6 @@
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.2 →](02-templates.md) |
+|:----------------------------------|:------------------------------------------------:|--------------------------------------:|
+
 ## Lesson 3.1: Jinja basics
 
 ### What you'll learn
@@ -225,3 +228,6 @@ There is a filter, `|safe`, that switches escaping off for one value.
   the empty one?
 - What does autoescaping do, and what attack does it prevent?
 - Why shouldn't you use `|safe` on something a user typed?
+
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.2 →](02-templates.md) |
+|:----------------------------------|:------------------------------------------------:|--------------------------------------:|

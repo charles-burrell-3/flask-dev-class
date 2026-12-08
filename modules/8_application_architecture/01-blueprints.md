@@ -1,3 +1,6 @@
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 8.2 →](02-application_factory.md) |
+|:----------------------------------|:------------------------------------------------:|------------------------------------------------:|
+
 # Lesson 8.1: Blueprints
 
 ## What you'll learn
@@ -737,3 +740,6 @@ single global `app`. That's awkward for two things we need soon: **tests**, whic
 fresh app each time, and **different settings** for different situations. In Lesson 8.2 you'll
 wrap the setup in a function, the **application factory**, and learn how extensions fit in
 without causing import loops.
+
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 8.2 →](02-application_factory.md) |
+|:----------------------------------|:------------------------------------------------:|------------------------------------------------:|

@@ -1,3 +1,6 @@
+| [← Previous: Lesson 3.1](01-jinja_basics.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.3 →](03-html_css.md) |
+|:---------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------:|
+
 ## Lesson 3.2: Template inheritance
 
 ### What you'll learn
@@ -305,3 +308,6 @@ macro, and every page that uses it changes too.
 - If you change the footer, do all pages change?
 - What's the difference between an include and a macro?
 - Does `/projects/99` give a 404?
+
+| [← Previous: Lesson 3.1](01-jinja_basics.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.3 →](03-html_css.md) |
+|:---------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------:|

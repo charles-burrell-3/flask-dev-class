@@ -1,3 +1,6 @@
+| [← Previous: Lesson 9.4](04-testing_registration_and_login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.6 →](06-linting_with_ruff.md) |
+|:---------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|
+
 # Lesson 9.5: Testing CRUD and ownership
 
 ## What you'll learn
@@ -445,3 +448,6 @@ what's left. Tests find code that *behaves* wrongly. They can't spot an unused i
 name, or a messy import order, and these things pile up quietly. In Lesson 9.6 you'll add a **linter**,
 `ruff`, which reads your code without running it, fixes many problems automatically, and runs in your
 pre-commit hook next to the tests. Lesson 9.7 then wraps up the module and tags `checkpoint-09`.
+
+| [← Previous: Lesson 9.4](04-testing_registration_and_login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.6 →](06-linting_with_ruff.md) |
+|:---------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|

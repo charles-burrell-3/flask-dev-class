@@ -1,3 +1,6 @@
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.2 →](02-sql.md) |
+|:----------------------------------|:------------------------------------------------:|--------------------------------:|
+
 # Lesson 5.1: Relational concepts
 
 ## What you'll learn
@@ -43,11 +46,11 @@ Picture a spreadsheet. A **table** works the same way: it has named
 **columns** across the top, and **rows** going down. Here's a table of
 projects:
 
-| id  | name              | description                        |
-|-----|-------------------|------------------------------------|
-| 1   | Learn Flask       | Work through the course            |
-| 2   | Plan the holidays | Everything for the end of the year |
-| 3   | Empty project     | A project with no tasks yet        |
+| id | name              | description                        |
+|----|-------------------|------------------------------------|
+| 1  | Learn Flask       | Work through the course            |
+| 2  | Plan the holidays | Everything for the end of the year |
+| 3  | Empty project     | A project with no tasks yet        |
 
 Each row is one **record**: one project. Each column is one **attribute**
 that every record has. But unlike a spreadsheet, a table has strict rules:
@@ -83,20 +86,20 @@ identity, `1`, stays the same.
 Now tasks. Each task belongs to one project. How do we record that? You
 might be tempted to write the project's name in the task:
 
-| id  | title           | project     |
-|-----|-----------------|-------------|
-| 1   | Finish Module 2 | Learn Flask |
-| 2   | Learn Jinja     | Learn Flask |
+| id | title           | project     |
+|----|-----------------|-------------|
+| 1  | Finish Module 2 | Learn Flask |
+| 2  | Learn Jinja     | Learn Flask |
 
 It works, until you rename the project. Now you'd have to update every task,
 and if you miss one, your data disagrees with itself. Instead, store the
 project's **id**:
 
-| id  | title           | project_id |
-|-----|-----------------|------------|
-| 1   | Finish Module 2 | 1          |
-| 2   | Learn Jinja     | 1          |
-| 3   | Buy gifts       | 2          |
+| id | title           | project_id |
+|----|-----------------|------------|
+| 1  | Finish Module 2 | 1          |
+| 2  | Learn Jinja     | 1          |
+| 3  | Buy gifts       | 2          |
 
 The `project_id` column is a **foreign key**: a column whose values point to
 the primary key of another table. Now the project's name lives in exactly one
@@ -223,12 +226,12 @@ This is an **entity-relationship diagram**, an "ER diagram". Each table is
 an *entity*, and each line is a *relationship*. The line `USERS ||--o{ PROJECTS : owns` says "a user owns projects". The odd symbols are
 called **crow's foot notation**, and they say how many on each side:
 
-| Symbol       | Meaning      |
-|--------------|--------------|
-| `\           | \            |` | Exactly one |
-| `o\          | `            | Zero or one |
-| `}o` or `o{` | Zero or many |
-| `}\          | ` or `\      |{` | One or many |
+| Symbol         | Meaning      |
+|----------------|--------------|
+| `\|\|`         | Exactly one  |
+| `o\|`          | Zero or one  |
+| `}o` or `o{`   | Zero or many |
+| `}\|` or `\|{` | One or many  |
 
 So `USERS ||--o{ PROJECTS` means "exactly one user, zero or many projects".
 Read it left to right. The word after the colon is a label for the line.
@@ -390,3 +393,6 @@ full of data.
 You've designed a database, so it's time to build one. In Lesson 5.2 you'll
 open the `sqlite3` shell, create a couple of the tables from your design,
 fill them with data, and ask your first questions in SQL.
+
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.2 →](02-sql.md) |
+|:----------------------------------|:------------------------------------------------:|--------------------------------:|

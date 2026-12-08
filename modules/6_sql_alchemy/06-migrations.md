@@ -1,3 +1,6 @@
+| [← Previous: Lesson 6.5](05-many_to_many_tags.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.7 →](07-wiring.md) |
+|:--------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+
 # Lesson 6.6: Migrations with Flask-Migrate
 
 ## What you'll learn
@@ -422,7 +425,7 @@ git commit -m "Add Flask-Migrate with initial and completed_at migrations"
 | `Can't locate revision identified by '...'`                                                                | The database mentions a migration that isn't in `versions/`                           | You deleted an applied migration. Delete `instance/tasktrail.db`, run `make upgrade` and `make seed` |
 | `sqlalchemy.exc.OperationalError: table projects already exists` while upgrading                           | The tables were already built by `create_all()` or the old seed                       | Delete `instance/tasktrail.db` and run `make upgrade` again                                          |
 | `OperationalError: no such table: projects` when you run `make seed`                                       | The structure hasn't been built                                                       | Run `make upgrade` first                                                                             |
-| `Cannot add a NOT NULL column with default value NULL` (or `NOT NULL constraint failed: _alembic_tmp_...`) | A new required column, on a table that has rows                                       | Add a `server_default`, or make the column optional with `\                                          | None` |
+| `Cannot add a NOT NULL column with default value NULL` (or `NOT NULL constraint failed: _alembic_tmp_...`) | A new required column, on a table that has rows                                       | Add a `server_default`, or make the column optional with `\| None`                                   |
 | `ValueError: Constraint must have a name`                                                                  | A constraint in a model has no name, and batch mode can't refer to it                 | Name it, as you did with `CheckConstraint(..., name=...)`, or check `naming_convention` in `Base`    |
 | `alembic.util.exc.CommandError: Can't proceed with --autogenerate option; environment variable ...`        | `flask db` can't find your app                                                        | Run it as `uv run flask --app tasktrail db ...` from the project folder                              |
 | `db downgrade` says `Relative revision -1 didn't produce 1 migrations`                                     | The database is already at the beginning                                              | Check `db current`. There's nothing to undo                                                          |
@@ -449,3 +452,6 @@ come to the main event: rewiring TaskTrail so that **every page reads from and w
 to the database**. You'll change `store.py` underneath the pages, switch the templates
 and routes from dictionaries to objects, and finish with a test that proves it: stop
 the app, start it again, and your data is still there.
+
+| [← Previous: Lesson 6.5](05-many_to_many_tags.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.7 →](07-wiring.md) |
+|:--------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|

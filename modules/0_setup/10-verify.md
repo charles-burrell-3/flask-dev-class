@@ -1,3 +1,6 @@
+| [← Previous: Lesson 0.9](09-make.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-------------------------------------|:------------------------------:|-------------------------------------------------:|
+
 ## Lesson 0.10: Verify your setup
 
 ### What you'll learn
@@ -102,3 +105,6 @@ Module 1 you'll learn Git, which keeps a history of your work, and you'll
 start building TaskTrail itself. Before you do, take a moment to enjoy
 having a clean, working setup. That's the foundation for everything that
 follows.
+
+| [← Previous: Lesson 0.9](09-make.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-------------------------------------|:------------------------------:|-------------------------------------------------:|

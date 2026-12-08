@@ -34,14 +34,14 @@ By the end of this module you'll be able to:
 
 ## The lessons
 
-| Lesson | Topic                                                           | You'll install |
-|--------|-----------------------------------------------------------------|----------------|
-| 4.1    | HTML forms and POST                                             | Nothing        |
-| 4.2    | Flask-WTF forms and CSRF protection                             | Flask-WTF      |
-| 4.3    | Validation                                                      | Nothing        |
-| 4.4    | Post/Redirect/Get and flash messages, and saving data in memory | Nothing        |
-| 4.5    | Edit and delete flows                                           | Nothing        |
-| 4.6    | Review and checkpoint                                           | Nothing        |
+| Lesson | Topic                                                                                                | You'll install |
+|--------|------------------------------------------------------------------------------------------------------|----------------|
+| 4.1    | [HTML forms and POST](01-html_forms_and_post.md)                                                     | Nothing        |
+| 4.2    | [Flask-WTF forms and CSRF protection](02-wtf_forms.md)                                               | Flask-WTF      |
+| 4.3    | [Validation](03-validation.md)                                                                       | Nothing        |
+| 4.4    | [Post/Redirect/Get and flash messages, and saving data in memory](04-post_redirect_get_and_flash.md) | Nothing        |
+| 4.5    | [Edit and delete flows](05-edit_and_delete.md)                                                       | Nothing        |
+| 4.6    | [Review and checkpoint](06-review.md)                                                                | Nothing        |
 
 Work through them in order. Each lesson builds on the last, and each one
 ends with a short "Check yourself". If you can't answer those questions,

@@ -1,3 +1,6 @@
+| [← Previous: Lesson 7.3](03-registration_and_login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.5 →](05-ownership_and_data_scoping.md) |
+|:-------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------------:|
+
 # Lesson 7.4: Protecting routes
 
 ## What you'll learn
@@ -370,3 +373,6 @@ data. In Lesson 7.5 you'll make it so that each user can only see, change and de
 **their own** projects, tasks and tags. You'll attack your own app with two accounts,
 find the holes, and close them one by one. It's the most valuable security lesson in the
 course.
+
+| [← Previous: Lesson 7.3](03-registration_and_login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.5 →](05-ownership_and_data_scoping.md) |
+|:-------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------------:|

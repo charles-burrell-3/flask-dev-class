@@ -1,3 +1,6 @@
+| [← Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------:|
+
 # Appendix A: TaskTrail Specification
 
 TaskTrail is a multi-user web app where people organize work into projects,
@@ -122,3 +125,6 @@ workflow that runs the tests.
 
 Docker and Terraform lines are graded by cloning the student's repository
 into an empty folder and following only its README.
+
+| [← Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------:|

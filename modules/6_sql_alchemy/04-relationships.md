@@ -1,3 +1,6 @@
+| [← Previous: Lesson 6.3](03-creating_and_querying.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.5 →](05-many_to_many_tags.md) |
+|:------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|
+
 # Lesson 6.4: Relationships
 
 ## What you'll learn
@@ -300,12 +303,24 @@ Read the **Files changed** tab, the way you did in Module 5. This time, check:
   want to remember it's on.
 - **Secrets and data:** Is `instance/` ignored, so no `.db` file is in the diff?
 
-Then merge the pull request, bring it back to your computer, and tag it:
+Before merging, review your commits with `git log checkpoint-04..HEAD --oneline` and
+add a `## [checkpoint-06a]` section at the top of `CHANGELOG.md` summarizing the
+relevant changes (SQLAlchemy setup, `Project` and `Task` models, sessions, and
+one-to-many relationships). Commit and push `CHANGELOG.md` to `module-06`:
+
+```
+git add CHANGELOG.md
+git commit -m "Update CHANGELOG.md for checkpoint-06a"
+git push
+```
+
+Then merge the pull request, bring it back to your computer, and create and push an
+annotated tag:
 
 ```
 git switch main
 git pull
-git tag checkpoint-06a
+git tag -a checkpoint-06a -m "Module 6 (part 1): SQLAlchemy models, sessions, and one-to-many relationships"
 git push origin checkpoint-06a
 git branch -d module-06
 ```
@@ -353,3 +368,6 @@ Projects and tasks are connected. Now for **tags**, the many-to-many relationshi
 built by hand in Lesson 5.5. In Lesson 6.5 you'll add a `Tag` model and an
 **association table**, and see that `task.tags.append(tag)` produces exactly the
 `task_tags` rows you inserted yourself.
+
+| [← Previous: Lesson 6.3](03-creating_and_querying.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.5 →](05-many_to_many_tags.md) |
+|:------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|

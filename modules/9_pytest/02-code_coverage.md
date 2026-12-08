@@ -1,3 +1,6 @@
+| [← Previous: Lesson 9.1](01-pytest_basics.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.3 →](03-test_client_and_fixtures.md) |
+|:----------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------:|
+
 # Lesson 9.2: Code coverage
 
 ## What you'll learn
@@ -579,3 +582,6 @@ project doesn't miss it: *"After installing, run `make hooks` once to turn on th
 To go from a low percentage to 80, you need to test pages, forms and logins, and for that, every test
 needs its own fresh app and its own empty database. In Lesson 9.3 you'll build **fixtures**, which are
 reusable setup code that pytest hands to each test, and a proper **test client**.
+
+| [← Previous: Lesson 9.1](01-pytest_basics.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.3 →](03-test_client_and_fixtures.md) |
+|:----------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------:|

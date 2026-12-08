@@ -1,3 +1,6 @@
+| [← Previous: Lesson 0.4](04-install_package_manager.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.6 →](06-uv.md) |
+|:--------------------------------------------------------|:------------------------------:|:------------------------------------------------:|-------------------------------:|
+
 ## Lesson 0.5: Installing Python 3 and VS Code
 
 ### What you'll learn
@@ -103,3 +106,6 @@ The dot means "this folder".
 - Is VS Code open on your `tasktrail` folder, with the Python extension
   installed?
 - Can the built-in terminal in VS Code run `pwd` and show your folder?
+
+| [← Previous: Lesson 0.4](04-install_package_manager.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.6 →](06-uv.md) |
+|:--------------------------------------------------------|:------------------------------:|:------------------------------------------------:|-------------------------------:|

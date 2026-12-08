@@ -32,14 +32,14 @@ By the end of this module you'll be able to:
 
 ## The lessons
 
-| Lesson | Topic                                                    | You'll install                     |
-|--------|----------------------------------------------------------|------------------------------------|
-| 5.1    | Relational concepts, and drawing TaskTrail's design      | Nothing                            |
-| 5.2    | SQL basics: creating tables, inserting and querying rows | The `sqlite3` shell (Windows only) |
-| 5.3    | Updates, deletes and constraints                         | Nothing                            |
-| 5.4    | Joins and aggregation                                    | Nothing                            |
-| 5.5    | Many-to-many relationships and indexes                   | Nothing                            |
-| 5.6    | Review and wrap-up                                       | Nothing                            |
+| Lesson | Topic                                                                            | You'll install                     |
+|--------|----------------------------------------------------------------------------------|------------------------------------|
+| 5.1    | [Relational concepts, and drawing TaskTrail's design](01-relational_concepts.md) | Nothing                            |
+| 5.2    | [SQL basics: creating tables, inserting and querying rows](02-sql.md)            | The `sqlite3` shell (Windows only) |
+| 5.3    | [Updates, deletes and constraints](03-updates_deletes_and_constraints.md)        | Nothing                            |
+| 5.4    | [Joins and aggregation](04-joins_and_aggregation.md)                             | Nothing                            |
+| 5.5    | [Many-to-many relationships and indexes](05-many_to_many_and_indexes.md)         | Nothing                            |
+| 5.6    | [Review and wrap-up](06-review.md)                                               | Nothing                            |
 
 Work through them in order. Each lesson ends with a "Check yourself". If you
 can't answer those, go back before moving on, since SQL builds on itself

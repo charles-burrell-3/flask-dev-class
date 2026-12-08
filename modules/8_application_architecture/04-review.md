@@ -1,3 +1,6 @@
+| [← Previous: Lesson 8.3](03-configuration_and_secrets.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+
 # Lesson 8.4: Review and wrap-up
 
 ## What you'll learn
@@ -218,13 +221,127 @@ you, follows those same two steps.
 | `make run` fails on `main` after pulling           | Your `.env` is missing, or a dependency is out of date      | Check `.env` exists; run `uv sync`                                                               |
 | A fresh clone won't start                          | No `.env` yet                                               | `cp .env.example .env` (or `Copy-Item .env.example .env`), then fill in `SECRET_KEY`             |
 
+## Live demo
+
+Be ready to walk your instructor through a 3–5 minute live demo of your
+Module 8 work:
+
+1. Run `uv run flask --app tasktrail routes` and point out the blueprint-prefixed
+   endpoints (`main.*`, `auth.*`, `projects.*`, `tasks.*`).
+2. Start TaskTrail with `make run` and click through login, projects, and tasks
+   to confirm behavior is unchanged after the refactor.
+3. Open `src/tasktrail/__init__.py` (`create_app()`), `config.py`, and
+   `.env.example`, and run `git ls-files .env` to prove `.env` and real secrets
+   are not tracked in Git.
+4. Explain in your own words why an application factory (`create_app()`) is
+   necessary before writing automated tests.
+
+## Written review
+
+Create the `docs/` folder if you don't already have one, then copy the template
+below into `docs/module-8-review.txt` and write your own answers under each
+question:
+
+```text
+# Module 8 Review
+
+Lesson 8.1: Blueprints
+- What is a blueprint? Why does a larger app need them?
+  Answer:
+
+- What does `url_prefix` do? What happens if you write `"/"` instead of `""` for the list?
+  Answer:
+
+- What's an endpoint? How does a blueprint change its name?
+  Answer:
+
+- Why did we move `projects` and `tasks` together?
+  Answer:
+
+- Which line, outside any `url_for`, also had to change for logins to work?
+  Answer:
+
+- Why do the blueprint files use `..forms` and not `.forms`?
+  Answer:
+
+- Why must blueprints never import `app`?
+  Answer:
+
+- How did you prove the refactor didn't change your URLs?
+  Answer:
+
+- Why is moving code a risky moment for `@login_required` and ownership checks?
+  Answer:
+
+
+Lesson 8.2: The application factory
+- What is an application factory? What does `create_app` return?
+  Answer:
+
+- Why can't a test comfortably use a single global `app`?
+  Answer:
+
+- What's the difference between creating an extension and calling `init_app`?
+  Answer:
+
+- Why do extensions live in `extensions.py` and not `__init__.py`?
+  Answer:
+
+- What is a circular import? How did the file layout avoid one?
+  Answer:
+
+- How does `flask --app tasktrail` find your app without a variable called `app`?
+  Answer:
+
+- When do you need `with app.app_context():`?
+  Answer:
+
+- How did you prove two apps are independent?
+  Answer:
+
+
+Lesson 8.3: Configuration and secrets
+- Why must secrets never be committed, especially in a public repo?
+  Answer:
+
+- What's an environment variable? How does Python read one?
+  Answer:
+
+- What does `load_dotenv()` do? Which wins when a variable is in both the file and the environment?
+  Answer:
+
+- What's the difference between `.env` and `.env.example`? Which is committed?
+  Answer:
+
+- Why does `SECRET_KEY` have no default value?
+  Answer:
+
+- What does `from_object` copy into `app.config`?
+  Answer:
+
+- What happens to logged-in users when you change `SECRET_KEY`?
+  Answer:
+
+- If a real secret reaches your public repo, what's the *first* thing you do, and why isn't deleting it enough?
+  Answer:
+```
+
+When you've answered every question, commit and push `docs/module-8-review.txt`
+to GitHub (include it in your module pull request, or open a short pull request
+if you've already merged):
+
+```
+git add docs/module-8-review.txt
+git commit -m "Add Module 8 written review answers"
+git push
+```
+
+Once it is on `main`, open `docs/module-8-review.txt` on GitHub (for
+example, `https://github.com/<your-username>/tasktrail/blob/main/docs/module-8-review.txt`)
+and send that link to your instructor.
+
 ## Check yourself
 
-- Why did we change the structure without changing behaviour? How did you prove that?
-- What does each file in `blueprints/` do? Which one would you open to change login?
-- What does `create_app()` give you that a global `app` didn't?
-- Where do the settings live? Where do the secrets live?
-- What's the difference between `.env` and `.env.example`?
 - Why does the PR check include reading the **Files changed** tab?
 - What would a new teammate need to do to run TaskTrail after cloning it?
 
@@ -235,3 +352,6 @@ TaskTrail now has a shape that's easy to test. In **Module 9** you'll write auto
 and you'll turn the manual checks from this module (the route audit and the ownership checks) into
 tests that run themselves. You'll add `pytest` as a development dependency, and finish with
 `checkpoint-09`.
+
+| [← Previous: Lesson 8.3](03-configuration_and_secrets.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

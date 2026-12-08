@@ -34,14 +34,14 @@ By the end of this module you'll be able to:
 
 ## The lessons
 
-| Lesson | Topic                                  | You'll install |
-|--------|----------------------------------------|----------------|
-| 7.1    | Sessions and cookies                   | Nothing        |
-| 7.2    | Password hashing, and the `User` model | Nothing        |
-| 7.3    | Registration and login                 | Flask-Login    |
-| 7.4    | Protecting routes                      | Nothing        |
-| 7.5    | Ownership and data scoping             | Nothing        |
-| 7.6    | Review and checkpoint                  | Nothing        |
+| Lesson | Topic                                                                               | You'll install |
+|--------|-------------------------------------------------------------------------------------|----------------|
+| 7.1    | [Sessions and cookies](01-sessions_and_cookies.md)                                  | Nothing        |
+| 7.2    | [Password hashing, and the `User` model](02-password_hashing_and_the_user-model.md) | Nothing        |
+| 7.3    | [Registration and login](03-registration_and_login.md)                              | Flask-Login    |
+| 7.4    | [Protecting routes](04-protecting_routes.md)                                        | Nothing        |
+| 7.5    | [Ownership and data scoping](05-ownership_and_data_scoping.md)                      | Nothing        |
+| 7.6    | [Review and checkpoint](06-review.md)                                               | Nothing        |
 
 Work through them in order. Lesson 7.5 is the most important one in the module, and
 probably the most valuable security lesson in the whole course, so don't rush to

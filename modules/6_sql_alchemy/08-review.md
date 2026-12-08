@@ -1,3 +1,6 @@
+| [← Previous: Lesson 6.7](07-wiring.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:---------------------------------------|:---------------------------------:|-------------------------------------------------:|
+
 # Lesson 6.8: Review and checkpoint
 
 ## What you'll learn
@@ -251,16 +254,32 @@ Then check, file by file:
   made-up development `SECRET_KEY`, which is fine for now.
 
 If you find problems, fix them on your branch, commit and push. The pull request
-updates by itself. When you're satisfied, click **Merge pull request**, and confirm.
+updates by itself.
+
+## Update `CHANGELOG.md`
+
+Before merging, review your commits since `checkpoint-06a` with
+`git log checkpoint-06a..HEAD --oneline` and add a `## [checkpoint-06]` section at
+the top of `CHANGELOG.md` summarizing the relevant changes (many-to-many `Tag`
+relationships, Flask-Migrate migrations, seed script, and database-backed CRUD).
+Commit and push `CHANGELOG.md` to `module-06-part2`:
+
+```
+git add CHANGELOG.md
+git commit -m "Update CHANGELOG.md for checkpoint-06"
+git push
+```
+
+When you're satisfied, click **Merge pull request**, and confirm.
 
 ## Tag it
 
-Bring the merged work back to your computer, and mark it:
+Bring the merged work back to your computer, and create and push an annotated tag:
 
 ```
 git switch main
 git pull
-git tag checkpoint-06
+git tag -a checkpoint-06 -m "Module 6: Many-to-many tags, Flask-Migrate migrations, and database-backed CRUD"
 git push origin checkpoint-06
 git branch -d module-06-part2
 ```
@@ -282,6 +301,227 @@ page) and compare it with yours. You don't need to match it. Look for:
 Treat differences as things to learn from, not as mistakes. If you ever get stuck in
 a later module, you can start from the reference checkpoint.
 
+## Live demo
+
+Be ready to walk your instructor through a 3–5 minute live demo of your
+Module 6 work:
+
+1. Run `flask db current` in your terminal and show your migration files inside
+   `migrations/versions/`.
+2. Start TaskTrail with `make run`, create a new project and task in the
+   browser, **stop the server completely**, restart it, and refresh the page to
+   prove the data persisted in SQLite.
+3. Open `sqlite3 instance/tasktrail.db` and run a `SELECT` query showing the
+   new row you just created through the web interface.
+4. Open `src/tasktrail/models.py` and explain one
+   `relationship(..., back_populates=...)` definition and why migrations are
+   used instead of `db.create_all()`.
+
+## Written review
+
+Create the `docs/` folder if you don't already have one, then copy the template
+below into `docs/module-6-review.txt` and write your own answers under each
+question:
+
+```text
+# Module 6 Review
+
+Lesson 6.1: From SQL to ORM
+- What does an ORM do, and what does it *not* do?
+  Answer:
+
+- What are the engine, the session and a model? Which one do you use most?
+  Answer:
+
+- Why isn't anything saved until you call `commit()`?
+  Answer:
+
+- Why do we create `db` in `models.py` and attach it to the app later, with `init_app`?
+  Answer:
+
+- What's the instance folder, and why does the database live there instead of in `src`?
+  Answer:
+
+- Why do we turn on `PRAGMA foreign_keys` ourselves? What would happen if we didn't?
+  Answer:
+
+- Which part of your code would have to change if you moved to PostgreSQL?
+  Answer:
+
+- Why do we write the 2.0 style only?
+  Answer:
+
+
+Lesson 6.2: Defining models
+- What does `Mapped[str | None]` mean, compared with `Mapped[str]`?
+  Answer:
+
+- What's the difference between `default=` and `server_default=`? When would the difference matter?
+  Answer:
+
+- Why does `ForeignKey("projects.id")` use a string with the table name?
+  Answer:
+
+- What does `create_all()` do, and what *won't* it do?
+  Answer:
+
+- Why do we give every constraint a name?
+  Answer:
+
+- Why is `status` a string with a `CHECK`, and not an `Enum`?
+  Answer:
+
+- Which things in your Module 5 SQL appear again in the models, and which are new?
+  Answer:
+
+
+Lesson 6.3: Creating and querying
+- What does `db.session.add(...)` do, and when is the row actually saved?
+  Answer:
+
+- What's the difference between `flush()` and `commit()`?
+  Answer:
+
+- Why do the `?` placeholders in the echo matter?
+  Answer:
+
+- How do you write "status is `todo` *and* priority is at most 2"?
+  Answer:
+
+- What's the difference between `.all()`, `.first()` and `.one_or_none()`?
+  Answer:
+
+- What do you do after a database error, and why?
+  Answer:
+
+- Why does the seed script `flush()` after adding each project?
+  Answer:
+
+- Why is a seed script worth having?
+  Answer:
+
+
+Lesson 6.4: Relationships
+- Does a `relationship` add a column to a table? What does it add?
+  Answer:
+
+- What does `back_populates` do, and why must both sides have it?
+  Answer:
+
+- Why are `"Task"` and `"Project"` written in quotes?
+  Answer:
+
+- What does `cascade="all, delete-orphan"` mean? What's an "orphan"?
+  Answer:
+
+- What's the difference between the ORM's cascade and `ON DELETE CASCADE`?
+  Answer:
+
+- What's lazy loading? When is it fine, and when is it a trap?
+  Answer:
+
+- What's the N+1 problem, and how do you spot it?
+  Answer:
+
+- What does `selectinload` do differently?
+  Answer:
+
+
+Lesson 6.5: Many-to-many tags
+- Why does a many-to-many relationship need a third table?
+  Answer:
+
+- Why is `task_tags` a plain `Table`, and not a model class?
+  Answer:
+
+- What does `secondary=task_tags` tell SQLAlchemy?
+  Answer:
+
+- What does `task.tags.append(tag)` do to the database?
+  Answer:
+
+- What's removed when you run `task.tags.remove(tag)`? What stays?
+  Answer:
+
+- What happens to a task's links when you delete the task?
+  Answer:
+
+- Which two ways can you find tasks by tag, and what's different about them?
+  Answer:
+
+- Why can't SQLAlchemy stop a task from being given another user's tag?
+  Answer:
+
+
+Lesson 6.6: Migrations with Flask-Migrate
+- Why can't you just keep using `create_all()` once an app has real data?
+  Answer:
+
+- What's in a migration file, and what are `upgrade()` and `downgrade()` for?
+  Answer:
+
+- Why must you read an autogenerated migration before you apply it?
+  Answer:
+
+- What's the `alembic_version` table for?
+  Answer:
+
+- Why does SQLite need batch mode?
+  Answer:
+
+- Why can't you add a `NOT NULL` column to a table with rows, and what are the ways round it?
+  Answer:
+
+- Why should you never edit a migration after it's been applied and shared?
+  Answer:
+
+- After you `git pull` and it brings in a new migration, what do you have to do?
+  Answer:
+
+- What's the division of work between `make upgrade` and `make seed`?
+  Answer:
+
+
+Lesson 6.7: Wiring CRUD to the database
+- Why was it a good idea to keep all the data code in `store.py` from Module 4?
+  Answer:
+
+- What does `db.get_or_404` do, and why is it better than a loop with `abort(404)`?
+  Answer:
+
+- How does `get_task_or_404` make sure a task belongs to the project in the address?
+  Answer:
+
+- What does `_save()` do when a commit fails, and why does it re-raise the error?
+  Answer:
+
+- Why does `list_projects()` use `selectinload`?
+  Answer:
+
+- Why do we save `project.name` in a variable before deleting the project?
+  Answer:
+
+- What's the difference between `ProjectForm(obj=project)` and `TaskForm(data=task_form_data(task))`? Why do we use each?
+  Answer:
+
+- How did you prove that the data is really saved?
+  Answer:
+```
+
+When you've answered every question, commit and push `docs/module-6-review.txt`
+to GitHub (include it in your module pull request, or open a short pull request
+if you've already merged):
+
+```
+git add docs/module-6-review.txt
+git commit -m "Add Module 6 written review answers"
+git push
+```
+
+Once it is on `main`, open `docs/module-6-review.txt` on GitHub (for
+example, `https://github.com/<your-username>/tasktrail/blob/main/docs/module-6-review.txt`)
+and send that link to your instructor.
+
 ## Check yourself and finish
 
 You've finished Module 6 when you can tick off every line:
@@ -293,7 +533,8 @@ You've finished Module 6 when you can tick off every line:
 - [ ] `migrations/versions/` holds two migrations, and `flask db current` shows the latest
 - [ ] The SQL echo is switched off, and no database file is in your repository
 - [ ] Your README has the features, the getting-started steps and the limitations
-- [ ] You reviewed and merged your pull request, and `checkpoint-06` is on GitHub
+- [ ] `CHANGELOG.md` includes a `checkpoint-06` summary, committed and pushed
+- [ ] You reviewed and merged your pull request, and the annotated tag `checkpoint-06` is on GitHub
 
 ### If something goes wrong
 
@@ -320,3 +561,6 @@ the app sees, and can change, every project. In Module 7 you'll fix that. You'll
 their own projects and tasks. Adding `user_id` to the projects that already exist will
 be your next migration, and the lookups "inside their owner" that you've been writing
 since Module 4 will finally do what they were built for.
+
+| [← Previous: Lesson 6.7](07-wiring.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:---------------------------------------|:---------------------------------:|-------------------------------------------------:|

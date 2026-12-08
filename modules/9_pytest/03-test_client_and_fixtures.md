@@ -1,3 +1,6 @@
+| [← Previous: Lesson 9.2](02-code_coverage.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.4 →](04-testing_registration_and_login.md) |
+|:----------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------------:|
+
 # Lesson 9.3: The test client and fixtures
 
 ## What you'll learn
@@ -362,3 +365,6 @@ The hook runs your new tests as part of the commit.
 Public pages and redirects are covered, but a real user *logs in*. In Lesson 9.4 you'll test
 registration, login and logout: submitting forms with `client.post`, following redirects, checking flash
 messages, and building a **logged-in client** fixture that every later test can reuse.
+
+| [← Previous: Lesson 9.2](02-code_coverage.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.4 →](04-testing_registration_and_login.md) |
+|:----------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------------:|

@@ -1,3 +1,6 @@
+| [← Previous: Lesson 5.5](05-many_to_many_and_indexes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:---------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+
 # Lesson 5.6: Review and wrap-up
 
 ## What you'll learn
@@ -225,6 +228,175 @@ git branch -d module-05
 (GitHub will have deleted the remote branch, if you turned that option on in
 Module 1.) Run `make check` once more on `main`. It should still pass at stage 5.
 
+## Live demo
+
+Be ready to walk your instructor through a 3–5 minute live demo of your
+Module 5 work:
+
+1. Open your ER diagram in `docs/` (or preview it in Mermaid Live) and walk
+   through the tables, primary keys, foreign keys, and the many-to-many join
+   table.
+2. Delete your practice SQLite file and rebuild the database from scratch by
+   running your `sql/` scripts in `sqlite3`.
+3. Run a `JOIN` query and a `GROUP BY` aggregation query live in `sqlite3`,
+   then run one statement that intentionally violates a constraint (`NOT NULL`,
+   `CHECK`, or `FOREIGN KEY`) to show the database rejecting invalid data.
+4. Explain in your own words why tasks and tags require a join table instead of
+   storing tags in a single column.
+
+## Written review
+
+Create the `docs/` folder if you don't already have one, then copy the template
+below into `docs/module-5-review.txt` and write your own answers under each
+question:
+
+```text
+# Module 5 Review
+
+Lesson 5.1: Relational concepts
+- Can you name three things a database gives you that our Python lists didn't?
+  Answer:
+
+- What are the three rules of a primary key?
+  Answer:
+
+- What is a foreign key, and why is it better to store a project's `id` on a task than the project's name?
+  Answer:
+
+- In a one-to-many relationship, which table gets the foreign key?
+  Answer:
+
+- Why can't a many-to-many relationship be done with a single foreign key? What do we use instead?
+  Answer:
+
+- How are dates and true/false values stored in SQLite?
+  Answer:
+
+- What's the difference between `NULL`, `0` and an empty text?
+  Answer:
+
+
+Lesson 5.2: SQL basics on SQLite
+- What character ends a SQL statement, and what does the `...>` prompt mean?
+  Answer:
+
+- What's the difference between a SQL statement and a dot command?
+  Answer:
+
+- Why do we use `DROP TABLE IF EXISTS` at the top of a script?
+  Answer:
+
+- What does `INTEGER PRIMARY KEY` do when you insert a row without an `id`?
+  Answer:
+
+- Why does `WHERE due_date = NULL` return nothing? What should you write?
+  Answer:
+
+- Where do `NULL`s appear when you `ORDER BY` a column in SQLite?
+  Answer:
+
+- How do you put an apostrophe inside a piece of SQL text?
+  Answer:
+
+- Why is it risky to build SQL by pasting in text a user typed?
+  Answer:
+
+
+Lesson 5.3: Updates, deletes and constraints
+- What happens to every row if you forget the `WHERE` in an `UPDATE` or `DELETE`? What's your three-step habit for avoiding it?
+  Answer:
+
+- What do `BEGIN`, `COMMIT` and `ROLLBACK` do?
+  Answer:
+
+- Name three kinds of constraint, and say what each enforces.
+  Answer:
+
+- Why keep constraints in the database when the Flask forms already validate?
+  Answer:
+
+- What does `ON DELETE CASCADE` do, and where did we choose not to use it? Why?
+  Answer:
+
+- What does `PRAGMA foreign_keys = ON;` do, and when must you run it?
+  Answer:
+
+- Why does an optional `NULL` value pass a `CHECK` constraint?
+  Answer:
+
+- Why did we give our `CHECK` constraints names?
+  Answer:
+
+
+Lesson 5.4: Joins and aggregation
+- What does the `ON` clause of a join say, and which columns usually go in it?
+  Answer:
+
+- What's the difference between `INNER JOIN` and `LEFT JOIN`? What happens to a project with no tasks in each?
+  Answer:
+
+- How do you find rows that have **no** related rows?
+  Answer:
+
+- Why does `COUNT(*)` give `1` for an empty project after a `LEFT JOIN`, and how do you fix it?
+  Answer:
+
+- What's the difference between `WHERE` and `HAVING`?
+  Answer:
+
+- Why can't a task's owner be found without a join?
+  Answer:
+
+- Why does this matter for keeping one user's data away from another's?
+  Answer:
+
+- What order do the parts of a `SELECT` go in?
+  Answer:
+
+
+Lesson 5.5: Many-to-many and indexes
+- Why can't a many-to-many relationship be stored as a single column?
+  Answer:
+
+- What does a join table contain, and what makes up its primary key?
+  Answer:
+
+- Why is `UNIQUE (user_id, name)` better than `UNIQUE (name)` for tags?
+  Answer:
+
+- What happens to the rows in `task_tags` when you delete a task? What about the tag itself?
+  Answer:
+
+- What's one thing the database can't stop you doing with `task_tags`, and so who has to?
+  Answer:
+
+- What's the difference between a `SCAN` and a `SEARCH`?
+  Answer:
+
+- Which columns get an index automatically, and which ones don't?
+  Answer:
+
+- What does an index cost you?
+  Answer:
+
+- Why does `task_tags` need an extra index on `tag_id`, even though it already has a primary key?
+  Answer:
+```
+
+When you've answered every question, commit and push `docs/module-5-review.txt`
+to GitHub (include it in your module pull request, or open a short pull request
+if you've already merged):
+
+```
+git add docs/module-5-review.txt
+git commit -m "Add Module 5 written review answers"
+git push
+```
+
+Once it is on `main`, open `docs/module-5-review.txt` on GitHub (for
+example, `https://github.com/<your-username>/tasktrail/blob/main/docs/module-5-review.txt`)
+and send that link to your instructor.
+
 ## Check yourself and finish
 
 You've finished Module 5 when you can tick off every line:
@@ -237,15 +409,6 @@ You've finished Module 5 when you can tick off every line:
 - [ ] No `.db` files are in your repository
 - [ ] Your README describes `docs/` and `sql/`
 - [ ] You reviewed and merged your pull request, and you're back on a clean `main`
-
-And you should be able to answer these without looking anything up:
-
-- Why do we split data into related tables, instead of keeping it in one?
-- What does a foreign key do, and what do you have to switch on in SQLite for it to
-  do it?
-- What's the difference between `INNER JOIN` and `LEFT JOIN`?
-- How do you model "a task can have many tags, and a tag can be on many tasks"?
-- What does an index speed up, and what does it cost?
 
 ### If something goes wrong
 
@@ -269,3 +432,6 @@ SQL. But TaskTrail still keeps everything in a Python list that vanishes when th
 app restarts. In Module 6 you'll fix that. You'll meet **SQLAlchemy**, which lets
 you describe these same tables as Python classes, and does most of the SQL for you.
 Because you've written it by hand, you'll know what it's doing underneath.
+
+| [← Previous: Lesson 5.5](05-many_to_many_and_indexes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:---------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

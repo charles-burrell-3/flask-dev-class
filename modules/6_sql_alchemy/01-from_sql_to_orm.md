@@ -1,3 +1,6 @@
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.2 →](02-defining_models.md) |
+|:----------------------------------|:------------------------------------------------:|--------------------------------------------:|
+
 # Lesson 6.1: From SQL to ORM
 
 ## What you'll learn
@@ -332,3 +335,6 @@ You should see changes to `pyproject.toml`, `uv.lock`, `Makefile`, `.gitignore`,
 You have a connection to a database, and the database is empty. In Lesson 6.2 you'll
 describe TaskTrail's tables as Python classes, `Project` and `Task`, and compare
 them with the SQL you wrote in Module 5. That'll be your first real model.
+
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.2 →](02-defining_models.md) |
+|:----------------------------------|:------------------------------------------------:|--------------------------------------------:|

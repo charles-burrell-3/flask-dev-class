@@ -1,3 +1,6 @@
+| [← Previous: Lesson 4.1](01-html_forms_and_post.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.3 →](03-validation.md) |
+|:----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------:|
+
 # Lesson 4.2: Flask-WTF forms
 
 ## What you'll learn
@@ -319,3 +322,6 @@ Your form is protected against forgery, but it'll still accept absolutely
 anything: an empty name, a name a million characters long, or nothing at
 all. In Lesson 4.3 you'll add **validation**, so your forms reject bad input
 and tell people exactly what to fix.
+
+| [← Previous: Lesson 4.1](01-html_forms_and_post.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.3 →](03-validation.md) |
+|:----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------:|

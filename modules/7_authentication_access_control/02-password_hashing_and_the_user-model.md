@@ -1,3 +1,6 @@
+| [← Previous: Lesson 7.1](01-sessions_and_cookies.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.3 →](03-registration_and_login.md) |
+|:-----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------------:|
+
 # Lesson 7.2: Password hashing and the `User` model
 
 ## What you'll learn
@@ -559,3 +562,6 @@ Users exist, and their passwords are stored safely, but nobody can log in yet. I
 Lesson 7.3 you'll build the **registration** and **login** pages, and use the
 **Flask-Login** library to put "who's logged in" into the session you inspected in
 Lesson 7.1.
+
+| [← Previous: Lesson 7.1](01-sessions_and_cookies.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.3 →](03-registration_and_login.md) |
+|:-----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------------:|

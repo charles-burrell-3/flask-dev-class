@@ -1,3 +1,6 @@
+| [← Previous: Lesson 2.1](01-web.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.3 →](03-routing.md) |
+|:------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------:|
+
 ## Lesson 2.2: Your first Flask app
 
 ### What you'll learn
@@ -174,3 +177,6 @@ Now `make run` starts your app.
 - Can you explain what the `@app.route` line does?
 - What's debug mode, and why should you never use it on a real site?
 - Is your first Flask commit in `git log --oneline`?
+
+| [← Previous: Lesson 2.1](01-web.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.3 →](03-routing.md) |
+|:------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------:|

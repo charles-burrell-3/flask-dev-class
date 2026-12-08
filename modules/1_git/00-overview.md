@@ -11,6 +11,17 @@ You'll use both for the rest of the course. Learn them now, and every line
 of TaskTrail you write afterwards is already backed up and recoverable.
 It's the same order professionals work in.
 
+## The lessons
+
+| Lesson | Topic                                                                 | You'll install    |
+|--------|-----------------------------------------------------------------------|-------------------|
+| 1.1    | [Git, your project's time machine](01-git_basics.md)                  | Git               |
+| 1.2    | [GitHub, sharing and backing up your work](02-github.md)              | `gh` (GitHub CLI) |
+| 1.3    | [Protecting `main` and working through pull requests](03-rulesets.md) | Nothing           |
+| 1.4    | [Undoing mistakes and exploring history](04-reversions.md)            | Nothing           |
+| 1.5    | [Keeping a changelog](05-changelog.md)                                | Nothing           |
+| 1.6    | [Review and checkpoint](06-review.md)                                 | Nothing           |
+
 ## Before you start
 
 You should have finished Module 0. A quick way to check is to open a
@@ -40,4 +51,5 @@ search the exact error, then ask in the course community.
 - The branch, commit, push, pull request and merge loop you'll use all
   course
 - The ability to undo mistakes and look back through your history
+- A `CHANGELOG.md` summarizing the changes for each checkpoint tag
 - Your work tagged `checkpoint-01`

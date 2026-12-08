@@ -1,3 +1,6 @@
+| [← Previous: Lesson 2.2](02-flask.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.4 →](04-request_response.md) |
+|:--------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------:|
+
 ## Lesson 2.3: Routing in depth
 
 ### What you'll learn
@@ -112,3 +115,6 @@ and `url_for` alongside `Flask`.)
   404?
 - Why is `url_for` better than writing the address by hand?
 - Did you see the redirect (a 302 followed by a 200) in your Network tab?
+
+| [← Previous: Lesson 2.2](02-flask.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.4 →](04-request_response.md) |
+|:--------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------:|

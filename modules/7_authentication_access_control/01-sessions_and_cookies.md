@@ -1,3 +1,6 @@
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.2 →](02-password_hashing_and_the_user-model.md) |
+|:----------------------------------|:------------------------------------------------:|----------------------------------------------------------------:|
+
 # Lesson 7.1: Sessions and cookies
 
 ## What you'll learn
@@ -299,3 +302,6 @@ cookie. To build a login, the note will say "this is user 7", and so you need a
 `User` to put there. In Lesson 7.2 you'll create the `User` model, store passwords
 safely (it turns out you must never store them as typed), and use a migration to tie
 the projects and tags you already have to their owners.
+
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.2 →](02-password_hashing_and_the_user-model.md) |
+|:----------------------------------|:------------------------------------------------:|----------------------------------------------------------------:|

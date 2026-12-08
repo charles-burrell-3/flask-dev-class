@@ -1,3 +1,6 @@
+| [← Previous: Lesson 6.6](06-migrations.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.8 →](08-review.md) |
+|:-------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+
 # Lesson 6.7: Wiring CRUD to the database
 
 ## What you'll learn
@@ -517,3 +520,6 @@ TaskTrail now keeps its data. In the last lesson of the module, you'll finish
 properly: tidy up, test it from top to bottom, review your work as a pull request,
 and merge it. You'll tag `checkpoint-06`, and update your README for everything
 you've built.
+
+| [← Previous: Lesson 6.6](06-migrations.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.8 →](08-review.md) |
+|:-------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|

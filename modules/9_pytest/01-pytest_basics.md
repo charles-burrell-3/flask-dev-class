@@ -1,3 +1,6 @@
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.2 →](02-code_coverage.md) |
+|:----------------------------------|:------------------------------------------------:|------------------------------------------:|
+
 # Lesson 9.1: pytest basics
 
 ## What you'll learn
@@ -306,3 +309,6 @@ You now have a handful of tests, but how much of TaskTrail do they actually cove
 almost none of it. In Lesson 9.2 you'll measure that with **code coverage**: a report that shows
 exactly which lines your tests have run, and which they've never touched. You'll set a minimum of 80%
 that the build must reach, and learn strategies for getting there.
+
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.2 →](02-code_coverage.md) |
+|:----------------------------------|:------------------------------------------------:|------------------------------------------:|

@@ -1,3 +1,6 @@
+| [← Previous: Lesson 0.6](06-uv.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.8 →](08-shell.md) |
+|:-----------------------------------|:------------------------------:|:------------------------------------------------:|----------------------------------:|
+
 ## Lesson 0.7: Your first Python file
 
 ### What you'll learn
@@ -101,3 +104,6 @@ later.
 - Does `uv run hello.py` print your greeting?
 - Are `goals.md` and `setup-notes.md` inside `tasktrail/notes/`?
 - Did the four warm-ups run and print what you expected?
+
+| [← Previous: Lesson 0.6](06-uv.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.8 →](08-shell.md) |
+|:-----------------------------------|:------------------------------:|:------------------------------------------------:|----------------------------------:|

@@ -1,3 +1,6 @@
+| [← Previous: Lesson 5.1](01-relational_concepts.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.3 →](03-updates_deletes_and_constraints.md) |
+|:----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------------------------:|
+
 # Lesson 5.2: SQL basics on SQLite
 
 ## What you'll learn
@@ -280,15 +283,15 @@ SELECT title, status FROM tasks WHERE status = 'todo';
 Note that SQL uses a single `=` for comparison. Here are the operators you'll
 use most:
 
-| Operator | Meaning | Example |
-| --- | --- | --- |
-| `=` | Equal to | `status = 'done'` |
-| `<>` | Not equal to | `status <> 'done'` |
-| `<`, `<=`, `>`, `>=` | Comparisons | `priority <= 2` |
-| `AND`, `OR`, `NOT` | Combine conditions | `status = 'todo' AND priority = 1` |
-| `IN (...)` | Matches any in a list | `status IN ('todo', 'in_progress')` |
-| `BETWEEN a AND b` | In a range | `priority BETWEEN 1 AND 2` |
-| `LIKE` | Matches a text pattern | `title LIKE 'B%'` |
+| Operator             | Meaning                | Example                             |
+|----------------------|------------------------|-------------------------------------|
+| `=`                  | Equal to               | `status = 'done'`                   |
+| `<>`                 | Not equal to           | `status <> 'done'`                  |
+| `<`, `<=`, `>`, `>=` | Comparisons            | `priority <= 2`                     |
+| `AND`, `OR`, `NOT`   | Combine conditions     | `status = 'todo' AND priority = 1`  |
+| `IN (...)`           | Matches any in a list  | `status IN ('todo', 'in_progress')` |
+| `BETWEEN a AND b`    | In a range             | `priority BETWEEN 1 AND 2`          |
+| `LIKE`               | Matches a text pattern | `title LIKE 'B%'`                   |
 
 In a `LIKE` pattern, `%` means "any number of characters", so `'B%'` means
 "starts with B", and `'%flask%'` means "contains flask". (`LIKE` ignores upper
@@ -491,3 +494,6 @@ Right now our database trusts everything you tell it. A task could point at a
 project that doesn't exist, have a priority of 99, or a status of "banana". In
 Lesson 5.3 you'll learn to change and delete data safely, and to add
 **constraints** so the database itself refuses bad data.
+
+| [← Previous: Lesson 5.1](01-relational_concepts.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.3 →](03-updates_deletes_and_constraints.md) |
+|:----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------------------------:|

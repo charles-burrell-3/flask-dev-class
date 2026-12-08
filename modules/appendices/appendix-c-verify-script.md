@@ -1,3 +1,6 @@
+| [← Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------:|
+
 # Appendix C: The Staged Verify Script
 
 `verify_env.py` checks only what the course has installed so far. Students
@@ -232,3 +235,6 @@ database is up to date (`make upgrade`), that the sample data is loaded
 (`make seed`), or that private routes redirect when logged out. Lesson 6.8
 and lesson 7.6 have students check those by hand, and Module 9 replaces the
 last of them with automated tests.
+
+| [← Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------:|

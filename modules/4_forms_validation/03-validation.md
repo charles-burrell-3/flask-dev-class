@@ -1,3 +1,6 @@
+| [← Previous: Lesson 4.2](02-wtf_forms.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.4 →](04-post_redirect_get_and_flash.md) |
+|:------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------------:|
+
 # Lesson 4.3: Validation
 
 ## What you'll learn
@@ -449,3 +452,6 @@ shows a box and vanishes into the terminal, and reloading the page sends it
 again. In Lesson 4.4 you'll finally **save** projects and tasks (in memory,
 for now), and learn the Post/Redirect/Get pattern and flash messages, so
 that every successful submission ends cleanly.
+
+| [← Previous: Lesson 4.2](02-wtf_forms.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.4 →](04-post_redirect_get_and_flash.md) |
+|:------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------------:|

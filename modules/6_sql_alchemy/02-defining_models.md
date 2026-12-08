@@ -1,3 +1,6 @@
+| [← Previous: Lesson 6.1](01-from_sql_to_orm.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.3 →](03-creating_and_querying.md) |
+|:------------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------:|
+
 # Lesson 6.2: Defining models
 
 ## What you'll learn
@@ -390,7 +393,7 @@ the next lesson, throwing the database away costs you nothing yet.
 | `db.create_all()` runs, but a new column isn't in the table                                                                  | `create_all()` never alters an existing table                                                 | Delete `instance/tasktrail.db` and run it again. Lesson 6.6 shows the proper way                        |
 | `.tables` shows nothing                                                                                                      | `create_all()` wasn't run, or ran against a different file                                    | Run it in the shell, and check `db.engine.url` points at `instance/tasktrail.db`                        |
 | `sqlalchemy.exc.OperationalError: ... already exists`                                                                        | Tables were created outside SQLAlchemy, for example by running a Module 5 script on this file | Delete `instance/tasktrail.db` and start again. Keep `practice.db` and `instance/tasktrail.db` separate |
-| `TypeError: unsupported operand type(s) for \                                                                                | : 'type' and 'NoneType'`                                                                      | An older Python version that can't read `str \                                                          | None` | Run `uv run python --version`. You need Python 3.10 or newer |
+| `TypeError: unsupported operand type(s) for \|: 'type' and 'NoneType'`                                                       | An older Python version that can't read `str \| None`                                         | Run `uv run python --version`. You need Python 3.10 or newer                                            |
 | The printed SQL looks different from the lesson                                                                              | SQLAlchemy and SQLite versions vary a little                                                  | Look for the same columns, `NOT NULL`s and constraints. Spacing and quoting don't matter                |
 
 ## Check yourself
@@ -410,3 +413,6 @@ You have tables, and they're empty. In Lesson 6.3 you'll put data into them thro
 the session, ask for it back with `select()`, and turn on the SQL echo, so you can
 watch every statement SQLAlchemy sends. Then you'll write a seed script to load
 TaskTrail's sample data, and make the project pages read from the database.
+
+| [← Previous: Lesson 6.1](01-from_sql_to_orm.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.3 →](03-creating_and_querying.md) |
+|:------------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------:|

@@ -11,6 +11,18 @@ app, learn how routes and requests work, lay out the project properly, and
 practice reading errors, which is the skill that will save you the most
 time in this whole course.
 
+## The lessons
+
+| Lesson | Topic                                                                    | You'll install |
+|--------|--------------------------------------------------------------------------|----------------|
+| 2.1    | [How the web works](01-web.md)                                           | Nothing        |
+| 2.2    | [Your first Flask app](02-flask.md)                                      | Flask          |
+| 2.3    | [Routing in depth](03-routing.md)                                        | Nothing        |
+| 2.4    | [Requests and responses](04-request_response.md)                         | Nothing        |
+| 2.5    | [Project structure, configuration and a README](05-project_structure.md) | Nothing        |
+| 2.6    | [Reading errors and debugging](06-errors_debugging.md)                   | Nothing        |
+| 2.7    | [Review and checkpoint](07-review.md)                                    | Nothing        |
+
 ## Before you start
 
 You should have finished Module 1. A quick way to check is to open a

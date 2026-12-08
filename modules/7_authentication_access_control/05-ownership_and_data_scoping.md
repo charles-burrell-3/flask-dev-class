@@ -1,3 +1,6 @@
+| [← Previous: Lesson 7.4](04-protecting_routes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.6 →](06-review.md) |
+|:--------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+
 # Lesson 7.5: Ownership and data scoping
 
 ## What you'll learn
@@ -71,16 +74,16 @@ Garden project's id is 4. (If yours differ, check with
 Now, as **ada**, try to reach **grace's** project. Work through this list, and write
 down what happens in each case:
 
-| #   | As `ada`, try...                                                    | What you hope             | What happens now? |
-|-----|---------------------------------------------------------------------|---------------------------|-------------------|
-| 1   | The project list (`/projects`)                                      | Only ada's three projects |                   |
-| 2   | View Garden: `/projects/4`                                          | A 404 page                |                   |
-| 3   | Edit Garden: `/projects/4/edit`, then save                          | A 404 page                |                   |
-| 4   | Delete Garden: `/projects/4/delete`, then confirm                   | A 404 page                |                   |
-| 5   | Add a task to Garden: `/projects/4/tasks/new`                       | A 404 page                |                   |
-| 6   | Edit a Garden task: `/projects/4/tasks/7/edit` (use a real task id) | A 404 page                |                   |
-| 7   | Delete a Garden task: `/projects/4/tasks/7/delete`                  | A 404 page                |                   |
-| 8   | Create a new project                                                | It belongs to ada         |                   |
+| # | As `ada`, try...                                                    | What you hope             | What happens now? |
+|---|---------------------------------------------------------------------|---------------------------|-------------------|
+| 1 | The project list (`/projects`)                                      | Only ada's three projects |                   |
+| 2 | View Garden: `/projects/4`                                          | A 404 page                |                   |
+| 3 | Edit Garden: `/projects/4/edit`, then save                          | A 404 page                |                   |
+| 4 | Delete Garden: `/projects/4/delete`, then confirm                   | A 404 page                |                   |
+| 5 | Add a task to Garden: `/projects/4/tasks/new`                       | A 404 page                |                   |
+| 6 | Edit a Garden task: `/projects/4/tasks/7/edit` (use a real task id) | A 404 page                |                   |
+| 7 | Delete a Garden task: `/projects/4/tasks/7/delete`                  | A 404 page                |                   |
+| 8 | Create a new project                                                | It belongs to ada         |                   |
 
 (To find a Garden task's id, run `sqlite3 instance/tasktrail.db "SELECT id, title,
 project_id FROM tasks;"`.) Then do it the other way round, as **grace** against ada's
@@ -283,16 +286,16 @@ id 6, which belongs to her), not ada's. Check with
 Now repeat **every** test from Step 1, with fresh eyes. You should be able to fill the
 last column of your table with a boring answer. As `ada`:
 
-| #   | Try...                       | Expected now                           |
-|-----|------------------------------|----------------------------------------|
-| 1   | `/projects`                  | Only ada's three projects              |
-| 2   | `/projects/4`                | 404                                    |
-| 3   | `/projects/4/edit`           | 404                                    |
-| 4   | `/projects/4/delete`         | 404                                    |
-| 5   | `/projects/4/tasks/new`      | 404                                    |
-| 6   | `/projects/4/tasks/7/edit`   | 404                                    |
-| 7   | `/projects/4/tasks/7/delete` | 404                                    |
-| 8   | Create a new project         | It's owned by ada (check in `sqlite3`) |
+| # | Try...                       | Expected now                           |
+|---|------------------------------|----------------------------------------|
+| 1 | `/projects`                  | Only ada's three projects              |
+| 2 | `/projects/4`                | 404                                    |
+| 3 | `/projects/4/edit`           | 404                                    |
+| 4 | `/projects/4/delete`         | 404                                    |
+| 5 | `/projects/4/tasks/new`      | 404                                    |
+| 6 | `/projects/4/tasks/7/edit`   | 404                                    |
+| 7 | `/projects/4/tasks/7/delete` | 404                                    |
+| 8 | Create a new project         | It's owned by ada (check in `sqlite3`) |
 
 Then **swap the roles**, and have `grace` try ada's projects. Also, try these extras:
 
@@ -404,3 +407,6 @@ Authentication and ownership are done, and they're the hard part. In the last le
 the module, you'll check your work against the common mistakes (forgetting to scope one
 route, trusting `next`, leaving the secret key in the code), walk through the whole
 app one more time, review your own pull request, and tag `checkpoint-07`.
+
+| [← Previous: Lesson 7.4](04-protecting_routes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.6 →](06-review.md) |
+|:--------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|

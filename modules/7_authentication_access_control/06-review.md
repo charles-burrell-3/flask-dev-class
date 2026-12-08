@@ -1,3 +1,6 @@
+| [← Previous: Lesson 7.5](05-ownership_and_data_scoping.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+
 # Lesson 7.6: Review and checkpoint
 
 ## What you'll learn
@@ -99,7 +102,7 @@ module, but you should recognise them in other people's code, and your own, in f
 | **`GET /logout`**                                   | Any page can log users out                         | `POST` with CSRF                                                              |
 | **Secrets in the code**                             | Anyone who sees the repository can forge sessions  | **Not yet avoided**. See below                                                |
 | **Secrets in the session**                          | Anyone can read the cookie                         | We store only the user's id                                                   |
-| **Marking user text `\                              | safe`**                                            | Cross-site scripting                                                          | We never did. Search for it |
+| **Marking user text `\|safe`**                      | Cross-site scripting                               | We never did. Search for it                                                   |
 | **`SameSite` and `Secure` cookie flags**            | Cookies leak to other sites or plain HTTP          | `SameSite=Lax` is set. `Secure` arrives with HTTPS in Module 12               |
 
 ### The one that isn't fixed yet
@@ -298,16 +301,33 @@ Then check:
 - **Commit messages:** Would they make sense to a stranger in six months?
 
 If you find problems, fix them on your branch, commit and push. The pull request updates
-by itself. When you're satisfied, click **Merge pull request**, and confirm.
+by itself.
+
+## Update `CHANGELOG.md`
+
+Before merging, review your Module 7 commits with
+`git log checkpoint-06..HEAD --oneline` and add a `## [checkpoint-07]` section at the
+top of `CHANGELOG.md` summarizing the relevant changes (`User` model and migration,
+password hashing, registration/login/logout with Flask-Login, route protection,
+ownership scoping, and `docs/security-holes.md`). Commit and push `CHANGELOG.md` to
+`module-07`:
+
+```
+git add CHANGELOG.md
+git commit -m "Update CHANGELOG.md for checkpoint-07"
+git push
+```
+
+When you're satisfied, click **Merge pull request**, and confirm.
 
 ## Tag it
 
-Bring the merged work back to your computer, and mark it:
+Bring the merged work back to your computer, and create and push an annotated tag:
 
 ```
 git switch main
 git pull
-git tag checkpoint-07
+git tag -a checkpoint-07 -m "Module 7: User accounts, password hashing, Flask-Login, and ownership scoping"
 git push origin checkpoint-07
 git branch -d module-07
 ```
@@ -329,6 +349,183 @@ and compare it with yours. You don't need to match it. Look at:
 Treat differences as things to learn from. If you ever get stuck in a later module, you
 can start from the reference checkpoint.
 
+## Live demo
+
+Be ready to walk your instructor through a 3–5 minute live demo of your
+Module 7 work:
+
+1. In a logged-out browser window, visit `/projects` and show that it redirects
+   to `/login` with `?next=...`.
+2. Log in as two different users (such as `ada` and `grace`, using a normal
+   window and a private window), create a project as one user, and paste its
+   URL into the other user's browser to prove it returns **404**.
+3. Query the `users` table in `sqlite3 instance/tasktrail.db` to show that
+   passwords are stored as salted hashes rather than plain text.
+4. Explain the difference between authentication and authorization, and why
+   returning `404` instead of `403` prevents leaking another user's data.
+
+## Written review
+
+Create the `docs/` folder if you don't already have one, then copy the template
+below into `docs/module-7-review.txt` and write your own answers under each
+question:
+
+```text
+# Module 7 Review
+
+Lesson 7.1: Sessions and cookies
+- Why is HTTP called "stateless"? What problem does that cause?
+  Answer:
+
+- What does a cookie let a server do?
+  Answer:
+
+- Where does Flask keep the data of a session?
+  Answer:
+
+- Can a user read it? Can they change it? What exactly stops them?
+  Answer:
+
+- What are the three parts of the cookie, and what's each one for?
+  Answer:
+
+- What does the `SECRET_KEY` sign? What could an attacker do who learned it?
+  Answer:
+
+- Why shouldn't you put a password, or any secret, in the session?
+  Answer:
+
+- What does `HttpOnly` protect against?
+  Answer:
+
+
+Lesson 7.2: Password hashing and the `User` model
+- Why must a password never be stored as it was typed?
+  Answer:
+
+- What's a hash, and why can't you go backwards from one?
+  Answer:
+
+- What does a salt do? What does it protect against?
+  Answer:
+
+- Why use a slow hash like scrypt, and not SHA-256?
+  Answer:
+
+- Why is there no way to get a user's old password back?
+  Answer:
+
+- What do `set_password` and `check_password` do, and why are they the only two places that deal with passwords?
+  Answer:
+
+- Why doesn't `Task` have a `user_id` column?
+  Answer:
+
+- Why can't a new `NOT NULL` owner column simply be added to a table that has rows? What are the three ways out, and which did we choose?
+  Answer:
+
+- Why does the placeholder user have a password hash of `!`?
+  Answer:
+
+
+Lesson 7.3: Registration and login
+- What does Flask-Login do, and what does it leave for you?
+  Answer:
+
+- What goes into the session when someone logs in? Why is that safe to store there?
+  Answer:
+
+- What's the `user_loader` for? When does Flask-Login call it?
+  Answer:
+
+- Why does the login page give the same message for a wrong email and a wrong password?
+  Answer:
+
+- Why is logout a `POST` and not a link?
+  Answer:
+
+- Why do we store emails in lower case?
+  Answer:
+
+- Why does the password field have a *maximum* length?
+  Answer:
+
+- What stops two people registering the same email at the same moment?
+  Answer:
+
+- After this lesson, what can a logged-out visitor still do that they shouldn't?
+  Answer:
+
+
+Lesson 7.4: Protecting routes
+- What does `@login_required` do when an anonymous visitor reaches the route?
+  Answer:
+
+- Why does the order of `@app.route` and `@login_required` matter?
+  Answer:
+
+- Which of your routes are public, and why? What's the rule for new routes?
+  Answer:
+
+- What's an open redirect? Write an example of an attack on it.
+  Answer:
+
+- Why is `safe_next_url` a safelist, and not a blocklist?
+  Answer:
+
+- Why are `//evil.example` and `/\evil.example` dangerous, even though they start with a slash?
+  Answer:
+
+- Why do we fall back to the project list, and not show an error, when `next` is unsafe?
+  Answer:
+
+- What does `@login_required` *not* protect you from?
+  Answer:
+
+
+Lesson 7.5: Ownership and data scoping
+- What is an insecure direct object reference? How would an attacker use one?
+  Answer:
+
+- Why do the pages "work" even though they contain this bug?
+  Answer:
+
+- What's the rule for every query that touches a user's data?
+  Answer:
+
+- Why did we change `get_project_or_404`, and not each of the six routes?
+  Answer:
+
+- Why does `store.py` take the user as an argument, and not use `current_user` itself?
+  Answer:
+
+- Why do ownership failures give a `404` and not a `403`?
+  Answer:
+
+- Why is `add_tag_to_task` safer than `add_tag(task, tag)`?
+  Answer:
+
+- What does it mean for security code to "fail closed"?
+  Answer:
+
+- Why isn't using random ids a fix?
+  Answer:
+```
+
+When you've answered every question, commit and push `docs/module-7-review.txt`
+to GitHub (include it in your module pull request, or open a short pull request
+if you've already merged):
+
+```
+git add docs/module-7-review.txt
+git commit -m "Add Module 7 written review answers"
+git push
+```
+
+Once it is on `main`, open `docs/module-7-review.txt` on GitHub (for
+example, `https://github.com/<your-username>/tasktrail/blob/main/docs/module-7-review.txt`)
+and send that link to your instructor.
+
 ## Check yourself and finish
 
 You've finished Module 7 when you can tick off every line:
@@ -341,17 +538,8 @@ You've finished Module 7 when you can tick off every line:
 - [ ] `next` can't send anyone to another site
 - [ ] `docs/security-holes.md` lists the holes you found and fixed
 - [ ] Your README lists the sample accounts and the known limitations
-- [ ] You reviewed and merged your pull request, and `checkpoint-07` is on GitHub
-
-And you should be able to answer these without looking anything up:
-
-- What's the difference between authentication and authorization?
-- How does a server remember who you are over HTTP?
-- Why are passwords hashed with a salt, and with a slow algorithm?
-- What is an IDOR, and how did you fix it?
-- Why 404, not 403?
-- What's an open redirect?
-- Why is the `SECRET_KEY` in your code a problem?
+- [ ] `CHANGELOG.md` includes a `checkpoint-07` summary, committed and pushed
+- [ ] You reviewed and merged your pull request, and the annotated tag `checkpoint-07` is on GitHub
 
 ### If something goes wrong
 
@@ -379,3 +567,6 @@ plain sight. In Module 8 you'll reorganise: split the routes into **blueprints**
 the app with an **application factory**, and move every secret and setting out of the
 code into **environment variables**, which finally fixes the problem we've been warning
 you about since Module 3.
+
+| [← Previous: Lesson 7.5](05-ownership_and_data_scoping.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

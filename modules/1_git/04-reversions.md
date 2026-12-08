@@ -1,3 +1,6 @@
+| [← Previous: Lesson 1.3](03-rulesets.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 1.5 →](05-changelog.md) |
+|:-----------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------:|
+
 ## Lesson 1.4: Undoing mistakes and exploring history
 
 ### What you'll learn
@@ -128,3 +131,6 @@ git switch -c undo-practice
 - Why is `git revert` safe to use on work you've pushed?
 - Where does the undone commit go after a revert?
 - Can you say which two commands to avoid for now, and why?
+
+| [← Previous: Lesson 1.3](03-rulesets.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 1.5 →](05-changelog.md) |
+|:-----------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------:|

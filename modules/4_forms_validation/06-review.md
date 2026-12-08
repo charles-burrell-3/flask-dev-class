@@ -1,3 +1,6 @@
+| [← Previous: Lesson 4.5](05-edit_and_delete.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+
 # Lesson 4.6: Review and checkpoint
 
 ## What you'll learn
@@ -47,19 +50,19 @@ You'll get a table with three columns: the **endpoint** (the function name),
 the **methods**, and the **rule** (the address). After this module you
 should see these, plus a few more:
 
-| Endpoint | Methods | Rule |
-| --- | --- | --- |
-| `home` | GET | `/` |
-| `about` | GET | `/about` |
-| `project_list` | GET | `/projects` |
-| `project_new` | GET, POST | `/projects/new` |
-| `project_detail` | GET | `/projects/<int:project_id>` |
-| `project_edit` | GET, POST | `/projects/<int:project_id>/edit` |
-| `project_delete` | GET, POST | `/projects/<int:project_id>/delete` |
-| `task_new` | GET, POST | `/projects/<int:project_id>/tasks/new` |
-| `task_edit` | GET, POST | `/projects/<int:project_id>/tasks/<int:task_id>/edit` |
-| `task_delete` | GET, POST | `/projects/<int:project_id>/tasks/<int:task_id>/delete` |
-| `static` | GET | `/static/<path:filename>` |
+| Endpoint         | Methods   | Rule                                                    |
+|------------------|-----------|---------------------------------------------------------|
+| `home`           | GET       | `/`                                                     |
+| `about`          | GET       | `/about`                                                |
+| `project_list`   | GET       | `/projects`                                             |
+| `project_new`    | GET, POST | `/projects/new`                                         |
+| `project_detail` | GET       | `/projects/<int:project_id>`                            |
+| `project_edit`   | GET, POST | `/projects/<int:project_id>/edit`                       |
+| `project_delete` | GET, POST | `/projects/<int:project_id>/delete`                     |
+| `task_new`       | GET, POST | `/projects/<int:project_id>/tasks/new`                  |
+| `task_edit`      | GET, POST | `/projects/<int:project_id>/tasks/<int:task_id>/edit`   |
+| `task_delete`    | GET, POST | `/projects/<int:project_id>/tasks/<int:task_id>/delete` |
+| `static`         | GET       | `/static/<path:filename>`                               |
 
 (Flask also adds HEAD and OPTIONS to the methods automatically. You can
 ignore those.)
@@ -127,17 +130,17 @@ app and start it again** so you begin with fresh sample data, then do this:
 Now try to **break it**. Real users, and attackers, do things you didn't
 plan for. Try each of these, and decide whether the result is acceptable:
 
-| Try this | What a good app does |
-| --- | --- |
-| A project name of 81 characters | Shows the length error |
-| A project name that is only spaces | Shows the "give it a name" error |
-| A name like `<script>alert(1)</script>` | Shows it as plain text, with no pop-up, everywhere it appears: the list, the page, and the flash message |
-| A task title with emoji, or accents | Works fine |
-| Priority `0`, `4`, `-1`, `2.5`, `abc` | Shows an error, never saves it |
-| Two browser tabs: delete a project in one, then submit a task form for it in the other | A 404 page, not a crash |
-| Visit `/projects/abc` or `/projects/-1` | A 404 page |
-| Double-click the submit button very fast | At most one extra item, and nothing broken. (A real fix is a database constraint, later.) |
-| Leave the form open for more than an hour, then submit | A message about an expired token |
+| Try this                                                                               | What a good app does                                                                                     |
+|----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------|
+| A project name of 81 characters                                                        | Shows the length error                                                                                   |
+| A project name that is only spaces                                                     | Shows the "give it a name" error                                                                         |
+| A name like `<script>alert(1)</script>`                                                | Shows it as plain text, with no pop-up, everywhere it appears: the list, the page, and the flash message |
+| A task title with emoji, or accents                                                    | Works fine                                                                                               |
+| Priority `0`, `4`, `-1`, `2.5`, `abc`                                                  | Shows an error, never saves it                                                                           |
+| Two browser tabs: delete a project in one, then submit a task form for it in the other | A 404 page, not a crash                                                                                  |
+| Visit `/projects/abc` or `/projects/-1`                                                | A 404 page                                                                                               |
+| Double-click the submit button very fast                                               | At most one extra item, and nothing broken. (A real fix is a database constraint, later.)                |
+| Leave the form open for more than an hour, then submit                                 | A message about an expired token                                                                         |
 
 If something breaks (an error page, a crash, or a result that makes no
 sense), you've found a bug. Fix the ones that are quick to fix, and write the
@@ -228,17 +231,34 @@ Then check, file by file:
   made-up development `SECRET_KEY`, which is fine for now.
 
 If you find problems, fix them on your branch, commit, and push. The pull
-request updates by itself. When you're satisfied, click **Merge pull
-request**, and confirm.
+request updates by itself.
+
+## Update `CHANGELOG.md`
+
+Before merging, review your Module 4 commits with
+`git log checkpoint-03..HEAD --oneline` and add a `## [checkpoint-04]` section
+at the top of `CHANGELOG.md` summarizing the relevant changes (Flask-WTF
+forms, CSRF protection, input validation, Post/Redirect/Get with flash
+messages, and create/edit/delete flows). Commit and push `CHANGELOG.md` to
+`module-04`:
+
+```
+git add CHANGELOG.md
+git commit -m "Update CHANGELOG.md for checkpoint-04"
+git push
+```
+
+When you're satisfied, click **Merge pull request**, and confirm.
 
 ## Tag it
 
-Bring the merged work back to your computer, then mark it:
+Bring the merged work back to your computer, then create and push an annotated
+tag with a summary message:
 
 ```
 git switch main
 git pull
-git tag checkpoint-04
+git tag -a checkpoint-04 -m "Module 4: Flask-WTF forms, CSRF protection, validation, and CRUD flows"
 git push origin checkpoint-04
 ```
 
@@ -258,6 +278,146 @@ course page) and compare it with yours. You don't need to match it. Look for:
 Treat differences as things to learn from, not as mistakes. If you ever get
 stuck in a later module, you can start from the reference checkpoint.
 
+## Live demo
+
+Be ready to walk your instructor through a 3–5 minute live demo of your
+Module 4 work:
+
+1. Start TaskTrail with `make run` and demonstrate creating a new project,
+   then adding, editing, and deleting a task — pointing out the flash messages
+   and URL redirects.
+2. Submit an invalid form (such as an empty required field or a past due date
+   on a new task) to show validation error messages displayed next to the
+   fields without saving bad data.
+3. Inspect a form in browser dev tools to point out the hidden CSRF token, and
+   enter HTML tags (like `<b>test</b>`) into a title to show it renders safely
+   as plain text.
+4. Explain in your own words why POST routes redirect instead of rendering a
+   template directly (Post/Redirect/Get).
+
+## Written review
+
+Create the `docs/` folder if you don't already have one, then copy the template
+below into `docs/module-4-review.txt` and write your own answers under each
+question:
+
+```text
+# Module 4 Review
+
+Lesson 4.1: HTML forms and POST
+- What's the difference between GET and POST, and when do you use each?
+  Answer:
+
+- Which form attribute determines the name your Python code uses to read a value?
+  Answer:
+
+- What does `request.form.get("name", "")` do that `request.form["name"]` doesn't?
+  Answer:
+
+- Why does reloading a page after a POST show a warning?
+  Answer:
+
+- In your own words: what is CSRF, and what stops it?
+  Answer:
+
+- Did the `evil.html` page manage to submit to your app? What does that tell you?
+  Answer:
+
+
+Lesson 4.2: Flask-WTF forms
+- Can you explain what a form class is, and how it saves you work compared with writing HTML by hand?
+  Answer:
+
+- What are the two conditions for `validate_on_submit()` to return `True`?
+  Answer:
+
+- What does `{{ form.hidden_tag() }}` add to the page, and why does a forged request fail without it?
+  Answer:
+
+- Why does the CSRF token need a `SECRET_KEY`?
+  Answer:
+
+- What did `evil.html` do the first time, and what did it do after this lesson? Why?
+  Answer:
+
+
+Lesson 4.3: Validation
+- Why does the server validate, even if the browser does too?
+  Answer:
+
+- What's the difference between `DataRequired` and `InputRequired`, and when did we need the second one?
+  Answer:
+
+- What does `Optional()` do when the field is empty?
+  Answer:
+
+- How does Flask-WTF know to run `validate_due` without you calling it?
+  Answer:
+
+- Why did we make `NewTaskForm` a subclass, rather than putting the past-date rule in `TaskForm`?
+  Answer:
+
+- Where do the error messages in `field.errors` come from?
+  Answer:
+
+
+Lesson 4.4: Post/Redirect/Get, flash messages and saving data
+- What goes wrong if a route shows a page directly after a successful POST?
+  Answer:
+
+- Can you describe Post/Redirect/Get in three steps?
+  Answer:
+
+- Why do you **not** redirect when validation fails?
+  Answer:
+
+- How does a flash message get from one request to the next?
+  Answer:
+
+- Why does `store.py` use `PROJECTS.append(...)` instead of reassigning the list?
+  Answer:
+
+- Why is it useful to keep the data-handling code in its own file?
+  Answer:
+
+- What happens to your data when the app restarts, and why?
+  Answer:
+
+
+Lesson 4.5: Edit and delete flows
+- What does CRUD stand for, and which letter did this lesson add?
+  Answer:
+
+- What does `ProjectForm(data=project)` do, and why do the user's changes win over the stored data on submit?
+  Answer:
+
+- Why does deleting need a confirmation step and a POST, and not just a link?
+  Answer:
+
+- What does `CSRFProtect(app)` do that `hidden_tag()` alone doesn't?
+  Answer:
+
+- Why do we look for a task *inside its project* rather than searching every task?
+  Answer:
+
+- Why is there a separate `NewTaskForm`?
+  Answer:
+```
+
+When you've answered every question, commit and push `docs/module-4-review.txt`
+to GitHub (include it in your module pull request, or open a short pull request
+if you've already merged):
+
+```
+git add docs/module-4-review.txt
+git commit -m "Add Module 4 written review answers"
+git push
+```
+
+Once it is on `main`, open `docs/module-4-review.txt` on GitHub (for
+example, `https://github.com/<your-username>/tasktrail/blob/main/docs/module-4-review.txt`)
+and send that link to your instructor.
+
 ## Check yourself and finish
 
 You've finished Module 4 when you can tick off every line:
@@ -272,7 +432,8 @@ You've finished Module 4 when you can tick off every line:
 - [ ] Forged requests (like `evil.html`) are rejected
 - [ ] HTML typed into a field is shown as plain text everywhere
 - [ ] Your README lists the features and the limitations
-- [ ] You reviewed, merged and tagged: `checkpoint-04` is on GitHub
+- [ ] `CHANGELOG.md` includes a `checkpoint-04` summary, committed and pushed
+- [ ] You reviewed, merged, and pushed the annotated tag `checkpoint-04` to GitHub
 
 ### If something goes wrong
 
@@ -294,3 +455,6 @@ its data vanishes when it restarts. In Module 5 you'll learn **SQL**, the
 language databases speak, and practice it on its own. Then in Module 6 you'll
 bring a real database into TaskTrail, so that what people create is still
 there tomorrow.
+
+| [← Previous: Lesson 4.5](05-edit_and_delete.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

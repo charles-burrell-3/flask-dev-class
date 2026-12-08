@@ -1,3 +1,6 @@
+| [← Previous: Lesson 4.4](04-post_redirect_get_and_flash.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.6 →](06-review.md) |
+|:------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+
 # Lesson 4.5: Edit and delete flows
 
 ## What you'll learn
@@ -600,3 +603,6 @@ Work through each of these, and check the flash message each time:
 You've got a complete set of create, read, update and delete flows, running
 on in-memory data. In Lesson 4.6, the last in this module, you'll tidy up,
 review your own work, open a pull request, and tag `checkpoint-04`.
+
+| [← Previous: Lesson 4.4](04-post_redirect_get_and_flash.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.6 →](06-review.md) |
+|:------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|

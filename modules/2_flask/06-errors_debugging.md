@@ -1,3 +1,6 @@
+| [← Previous: Lesson 2.5](05-project_structure.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.7 →](07-review.md) |
+|:--------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+
 ## Lesson 2.6: Reading errors and debugging
 
 ### What you'll learn
@@ -138,3 +141,6 @@ it out of the project. It's served its purpose.
 - Can you explain which part of a traceback to read first?
 - Can you name which error goes with a missing import, and which with a
   function that returns nothing?
+
+| [← Previous: Lesson 2.5](05-project_structure.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.7 →](07-review.md) |
+|:--------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|

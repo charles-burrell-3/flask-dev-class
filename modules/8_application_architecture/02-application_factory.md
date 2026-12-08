@@ -1,3 +1,6 @@
+| [← Previous: Lesson 8.1](01-blueprints.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 8.3 →](03-configuration_and_secrets.md) |
+|:-------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------------------:|
+
 # Lesson 8.2: The application factory
 
 ## What you'll learn
@@ -321,3 +324,6 @@ git commit -m "Wrap app setup in a create_app factory"
 The factory still has settings written straight into it, including a secret key that's in your
 code, and in your **public** repo. In Lesson 8.3 you'll move settings into configuration classes and a
 `.env` file that Git never sees, and replace that placeholder key with a real, random one.
+
+| [← Previous: Lesson 8.1](01-blueprints.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 8.3 →](03-configuration_and_secrets.md) |
+|:-------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------------------:|

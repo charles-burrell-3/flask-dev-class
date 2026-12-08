@@ -1,3 +1,6 @@
+| [← Previous: Lesson 5.2](02-sql.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.4 →](04-joins_and_aggregation.md) |
+|:------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------:|
+
 # Lesson 5.3: Updates, deletes and constraints
 
 ## What you'll learn
@@ -156,14 +159,14 @@ the rule, the database refuses it and reports an error, and nothing changes.
 You've already used two: `PRIMARY KEY` and `NOT NULL`. Here's the full set
 you'll use:
 
-| Constraint | What it enforces |
-| --- | --- |
-| `PRIMARY KEY` | The column is unique and never empty, and identifies the row |
-| `NOT NULL` | The column must always have a value |
-| `UNIQUE` | No two rows may have the same value in this column |
-| `CHECK (condition)` | The condition must be true for every row |
-| `DEFAULT value` | If you don't supply a value, use this one |
-| `FOREIGN KEY` | The value must match a row in another table |
+| Constraint          | What it enforces                                             |
+|---------------------|--------------------------------------------------------------|
+| `PRIMARY KEY`       | The column is unique and never empty, and identifies the row |
+| `NOT NULL`          | The column must always have a value                          |
+| `UNIQUE`            | No two rows may have the same value in this column           |
+| `CHECK (condition)` | The condition must be true for every row                     |
+| `DEFAULT value`     | If you don't supply a value, use this one                    |
+| `FOREIGN KEY`       | The value must match a row in another table                  |
 
 (`DEFAULT` isn't a rule exactly, since it doesn't refuse anything, but it
 belongs here because it's declared the same way.)
@@ -546,3 +549,6 @@ Your database now protects itself, but you've only ever looked at one table at
 a time. The point of a relational database is that you can ask questions that
 span several. In Lesson 5.4 you'll learn **joins**, to combine tasks with their
 projects (and their users), and **aggregation**, to count and summarize them.
+
+| [← Previous: Lesson 5.2](02-sql.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.4 →](04-joins_and_aggregation.md) |
+|:------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------:|

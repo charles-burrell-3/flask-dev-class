@@ -1,3 +1,6 @@
+| [← Previous: Lesson 4.3](03-validation.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.5 →](05-edit_and_delete.md) |
+|:-------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------:|
+
 # Lesson 4.4: Post/Redirect/Get, flash messages and saving data
 
 ## What you'll learn
@@ -346,3 +349,6 @@ You can create projects and tasks now. But a real app needs to let people fix
 typos and remove things too. In Lesson 4.5 you'll build **edit** and
 **delete**: pre-filling a form with existing data, and deleting safely with
 a POST and a confirmation step.
+
+| [← Previous: Lesson 4.3](03-validation.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.5 →](05-edit_and_delete.md) |
+|:-------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------:|

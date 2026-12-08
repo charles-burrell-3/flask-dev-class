@@ -34,16 +34,16 @@ By the end of this module you'll be able to:
 
 ## The lessons
 
-| Lesson | Topic                                           | You'll install                     |
-|--------|-------------------------------------------------|------------------------------------|
-| 6.1    | From SQL to ORM: connecting Flask to a database | Flask-SQLAlchemy and Flask-Migrate |
-| 6.2    | Defining models                                 | Nothing                            |
-| 6.3    | Creating and querying                           | Nothing                            |
-| 6.4    | Relationships (one-to-many)                     | Nothing                            |
-| 6.5    | Many-to-many: tags                              | Nothing                            |
-| 6.6    | Migrations with Flask-Migrate                   | Nothing                            |
-| 6.7    | Wiring CRUD to the database                     | Nothing                            |
-| 6.8    | Review and checkpoint                           | Nothing                            |
+| Lesson | Topic                                                                    | You'll install                     |
+|--------|--------------------------------------------------------------------------|------------------------------------|
+| 6.1    | [From SQL to ORM: connecting Flask to a database](01-from_sql_to_orm.md) | Flask-SQLAlchemy and Flask-Migrate |
+| 6.2    | [Defining models](02-defining_models.md)                                 | Nothing                            |
+| 6.3    | [Creating and querying](03-creating_and_querying.md)                     | Nothing                            |
+| 6.4    | [Relationships (one-to-many)](04-relationships.md)                       | Nothing                            |
+| 6.5    | [Many-to-many: tags](05-many_to_many_tags.md)                            | Nothing                            |
+| 6.6    | [Migrations with Flask-Migrate](06-migrations.md)                        | Nothing                            |
+| 6.7    | [Wiring CRUD to the database](07-wiring.md)                              | Nothing                            |
+| 6.8    | [Review and checkpoint](08-review.md)                                    | Nothing                            |
 
 Work through them in order. You'll tag `checkpoint-06a` at the end of Lesson 6.4
 (as a place to rejoin if you fall behind) and `checkpoint-06` at the end of

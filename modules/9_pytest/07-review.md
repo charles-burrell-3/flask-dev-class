@@ -1,3 +1,6 @@
+| [← Previous: Lesson 9.6](06-linting_with_ruff.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+
 # Lesson 9.7: Review and checkpoint
 
 ## What you'll learn
@@ -298,17 +301,32 @@ Then check:
 - **Commit messages:** Would they make sense to a stranger in six months? Look for any commit named
   `TEMPORARY:`, and check the threshold was restored.
 
-If you find problems, fix them on your branch, commit and push. The pull request updates by itself. When
-you're satisfied, click **Merge pull request**, and confirm.
+If you find problems, fix them on your branch, commit and push. The pull request updates by itself.
+
+## Update `CHANGELOG.md`
+
+Before merging, review all commits since `checkpoint-07` (covering both Module 8 and Module 9) with
+`git log checkpoint-07..HEAD --oneline` and add a `## [checkpoint-09]` section at the top of `CHANGELOG.md`
+summarizing the relevant changes (blueprints, `create_app()` factory, environment-based config and secrets,
+`pytest` suite with fixtures, 80% coverage gate, `ruff` linting, and pre-commit hooks). Commit and push
+`CHANGELOG.md` to `module-09`:
+
+```
+git add CHANGELOG.md
+git commit -m "Update CHANGELOG.md for checkpoint-09"
+git push
+```
+
+When you're satisfied, click **Merge pull request**, and confirm.
 
 ## Tag it
 
-Bring the merged work back to your computer, and mark it:
+Bring the merged work back to your computer, and create and push an annotated tag:
 
 ```
 git switch main
 git pull
-git tag checkpoint-09
+git tag -a checkpoint-09 -m "Modules 8-9: Blueprints, app factory, config/secrets, pytest suite, coverage gate, and ruff"
 git push origin checkpoint-09
 git branch -d module-09
 ```
@@ -330,6 +348,221 @@ yours. You don't need to match it. Look at:
 Treat differences as things to learn from. If you get stuck in a later module, you can start from the
 reference checkpoint.
 
+## Live demo
+
+Be ready to walk your instructor through a 3–5 minute live demo of your
+Module 9 work:
+
+1. Run `make test`, `make coverage`, and `make lint` live in your terminal,
+   showing all tests passing, coverage at or above the **80%** gate, and `ruff`
+   reporting zero issues.
+2. Open `tests/conftest.py` and an ownership test, and explain how the fixtures
+   isolate each test with a fresh in-memory SQLite database.
+3. Temporarily break a route or ownership check (or introduce a small lint
+   error), run `make test` or `make lint` to show it catching the bug, then
+   restore the file with `git restore` and show everything passing again.
+4. Explain what your pre-commit hook runs and why it runs in that order.
+
+## Written review
+
+Create the `docs/` folder if you don't already have one, then copy the template
+below into `docs/module-9-review.txt` and write your own answers under each
+question:
+
+```text
+# Module 9 Review
+
+Lesson 9.1: pytest basics
+- What does a pytest test look like? What three naming conventions does it rely on?
+  Answer:
+
+- What's the difference between a passing test and a failing one?
+  Answer:
+
+- When a test fails, what do the `>` and `E` lines tell you?
+  Answer:
+
+- How do you run just one test? How do you run tests matching a word?
+  Answer:
+
+- What does `parametrize` do, and when would you use it?
+  Answer:
+
+- Why is `safe_next_url` an easy function to test?
+  Answer:
+
+- Why must you see a test fail at least once?
+  Answer:
+
+- Why is `pytest` a *dev* dependency?
+  Answer:
+
+
+Lesson 9.2: Code coverage
+- What does code coverage measure? What does it *not* measure?
+  Answer:
+
+- Why can a test with no `assert` still raise coverage? Why is that a problem?
+  Answer:
+
+- What does `fail_under = 80` do? What happens to the command when coverage is below it?
+  Answer:
+
+- What does `branch = true` add?
+  Answer:
+
+- What do green, red and yellow lines mean in the HTML report?
+  Answer:
+
+- Name three strategies for raising coverage honestly.
+  Answer:
+
+- Why is lowering `fail_under` to pass the build the wrong fix?
+  Answer:
+
+- Why do we keep `make test` and `make coverage` separate?
+  Answer:
+
+- Which files are fair to omit from coverage, and which never are? Why does omitting carry a risk?
+  Answer:
+
+- What does a `pre-commit` hook do when a test fails? What does `--no-verify` do?
+  Answer:
+
+- Why does the hook run `pytest` and not the coverage gate?
+  Answer:
+
+- What are the steps for lowering the threshold responsibly? What makes the change "temporary"?
+  Answer:
+
+
+Lesson 9.3: The test client and fixtures
+- What's a fixture? How does a test ask for one?
+  Answer:
+
+- What does `yield` do inside a fixture?
+  Answer:
+
+- Why does `conftest.py` have a special name?
+  Answer:
+
+- How does `client` get its app? Why does each test get a fresh one?
+  Answer:
+
+- Why is the `assert` on the database URI in the `app` fixture there?
+  Answer:
+
+- What are the three most useful parts of a response?
+  Answer:
+
+- Why check the page's text, as well as its status code?
+  Answer:
+
+- How did you prove that tests don't affect each other, or your real data?
+  Answer:
+
+- What does the parametrized private-pages test protect against?
+  Answer:
+
+
+Lesson 9.4: Testing registration and login
+- How does `client.post` send form data? What does `follow_redirects` change?
+  Answer:
+
+- Why does the `logged_in_client` fixture stay logged in? What's in the client that remembers?
+  Answer:
+
+- Why search `page_text(response)` and not the raw HTML?
+  Answer:
+
+- Why test that a wrong password and an unknown email give the same message?
+  Answer:
+
+- What does `test_login_never_redirects_to_another_website` protect against?
+  Answer:
+
+- Why must logout be a `POST`, and how does a test prove it?
+  Answer:
+
+- Why test *failures* (bad input, duplicate email) as carefully as successes?
+  Answer:
+
+- How can you tell whether a test would catch a real bug?
+  Answer:
+
+
+Lesson 9.5: Testing CRUD and ownership
+- What are the two promises that TaskTrail's tests protect?
+  Answer:
+
+- Why is one long scenario test acceptable for CRUD?
+  Answer:
+
+- Why do we check the *database*, as well as the page?
+  Answer:
+
+- What does `db.session.expire_all()` do? When do you need it?
+  Answer:
+
+- Why is there a second client, and why does it keep its own cookies?
+  Answer:
+
+- Why does the ownership test expect a `404`, and not a `200` or a `403`?
+  Answer:
+
+- Why check that ada's project is unchanged, and not only that grace got a `404`?
+  Answer:
+
+- Why does the list page need its own ownership test?
+  Answer:
+
+- How did you prove the tests catch a real bug?
+  Answer:
+
+
+Lesson 9.6: Linting with ruff
+- What is a linter, and what does it check that tests can't?
+  Answer:
+
+- What do `F401`, `I001` and `F821` mean? Which of those can `--fix` repair?
+  Answer:
+
+- What does `[*]` beside a rule mean in the report?
+  Answer:
+
+- What's the difference between a safe and an unsafe fix? Why did `--unsafe-fixes` leave `len(items)` in the code?
+  Answer:
+
+- Why preview with `--diff`, and read `git diff` after `--fix`?
+  Answer:
+
+- Why does the `ruff` hook come before the `pytest` hook?
+  Answer:
+
+- Why does a commit fail when the hook *fixed* something?
+  Answer:
+
+- When is `# noqa` acceptable? What must it always include?
+  Answer:
+
+- Why is deleting a rule from `select` a worse fix than fixing the code?
+  Answer:
+```
+
+When you've answered every question, commit and push `docs/module-9-review.txt`
+to GitHub (include it in your module pull request, or open a short pull request
+if you've already merged):
+
+```
+git add docs/module-9-review.txt
+git commit -m "Add Module 9 written review answers"
+git push
+```
+
+Once it is on `main`, open `docs/module-9-review.txt` on GitHub (for
+example, `https://github.com/<your-username>/tasktrail/blob/main/docs/module-9-review.txt`)
+and send that link to your instructor.
+
 ## Check yourself and finish
 
 You've finished Module 9 (and checkpointed Module 8) when you can tick off every line:
@@ -341,18 +574,8 @@ You've finished Module 9 (and checkpointed Module 8) when you can tick off every
 - [ ] You have tests for pages, registration, login, logout, a full CRUD flow, and ownership
 - [ ] A fresh copy builds from the README, including the `.env`
 - [ ] The README lists the new commands and the `.env` step
-- [ ] You reviewed and merged your pull request, and `checkpoint-09` is on GitHub
-
-And you should be able to answer these without looking anything up:
-
-- What does a fixture do, and why does each test get its own app and database?
-- What does code coverage tell you, and what can't it tell you?
-- Why must the gate not be lowered to get a build through? When is a temporary change acceptable?
-- Which files are fair to omit from coverage, and which never are?
-- How do you test that one user can't see another user's data? Why is a `404` the right answer?
-- What does a linter find that tests can't? What's the difference between a safe and an unsafe fix?
-- What does the pre-commit hook run, and in what order? Why?
-- Why does `create_app("testing")` make testing possible?
+- [ ] `CHANGELOG.md` includes a `checkpoint-09` summary, committed and pushed
+- [ ] You reviewed and merged your pull request, and the annotated tag `checkpoint-09` is on GitHub
 
 ## If something goes wrong
 
@@ -381,3 +604,6 @@ everywhere, and then run it next to a real **PostgreSQL** database with Docker C
 `psycopg` driver, tune your settings so the same code can talk to either database, and finish with
 `checkpoint-10`. The `.env` file and the `create_app()` factory you built in Module 8 are exactly what makes
 that possible.
+
+| [← Previous: Lesson 9.6](06-linting_with_ruff.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
