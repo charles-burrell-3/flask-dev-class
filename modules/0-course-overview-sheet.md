@@ -128,6 +128,8 @@ Stuck? Please ask. Everyone gets stuck, and a good question is the fastest way o
   - [Lesson 10.3: Run, debug and inspect](10_docker/03-run_debug_and-inspect.md)
   - [Lesson 10.4: Docker Compose](10_docker/04-docker_compose.md)
   - [Lesson 10.5: PostgreSQL in a container](10_docker/05-postgresql.md)
+  - [Lesson 10.6: Migrations, seed data and persistence](10_docker/06-migrations_and_persistence.md)
+  - [Lesson 10.7: Review and checkpoint](10_docker/07-review.md)
 - **Appendices**
   - [Appendix A: TaskTrail Specification](appendices/appendix-a-tasktrail-spec.md)
   - [Appendix B: Install Reference](appendices/appendix-b-install-reference.md)

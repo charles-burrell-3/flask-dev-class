@@ -1,5 +1,5 @@
-| [← Previous: Lesson 10.4](04-docker_compose.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 10.4](04-docker_compose.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 10.6 →](06-migrations_and_persistence.md) |
+|:------------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------------:|
 
 # Lesson 10.5: PostgreSQL in a container
 
@@ -474,5 +474,5 @@ The app and the database are running side by side, and they can talk, but the da
 **migrations** against Postgres, load the **seed data**, log in to a TaskTrail that's really running on PostgreSQL, and prove its data **survives**
 `down` and `up`. You'll also meet the small differences between SQLite and Postgres that your tests didn't catch.
 
-| [← Previous: Lesson 10.4](04-docker_compose.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 10.4](04-docker_compose.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 10.6 →](06-migrations_and_persistence.md) |
+|:------------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------------:|

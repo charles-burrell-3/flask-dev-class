@@ -1,66 +1,38 @@
-![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
-[![linting: pylint](https://img.shields.io/badge/linting-pylint-yellowgreen)](https://github.com/pylint-dev/pylint)
-![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)
-# Class
+# Modern Web Application and Deployment
 
-## Purpose
+A self-paced, hands-on course that takes you from an empty folder to a tested, containerized, multi-user web application (**TaskTrail**) ready for deployment. You build one real project from start to finish in small, guided steps on macOS (Terminal) or Windows (PowerShell).
 
+Start here: **[Course Overview & Full Table of Contents](modules/0-course-overview-sheet.md)**
 
-## Prerequisites
-All of these prerequisites can be installed and managed via a package manager (see Package Managers below):
-* [Python](https://www.python.org/) (3.13)
-* [Make](https://www.gnu.org/software/make/)
-* [Git Command Line Client](https://git-scm.com/downloads)
-* [UV](https://docs.astral.sh/uv/)
-* [Terraform](https://www.hashicorp.com/en/products/terraform)
+## Course Modules (So Far)
 
-### Package managers
-The following are the recommended package managers for local development platforms:
-* MacOS: [Homebrew](https://brew.sh/)
-* Windows:[Chocolatey](https://chocolatey.org/)
-* Linux: [Homebrew](https://brew.sh/)
-  * Many Linux distros come with their own package managers built-in (`yum`, `apt-get`, etc.), but Homebrew will usually have all the required up-to-date versions of required dependencies.
+| Module                                                             | Title                                   | Summary                                                                                                                                                                                                                         |
+|--------------------------------------------------------------------|-----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [Module 0](modules/0_setup/00-setup.md)                            | Getting Set Up                          | Orient to the course, learn terminal basics, install a package manager (Homebrew or Chocolatey), Python 3, VS Code, `uv`, and `make`, and verify your setup with `verify_env.py`.                                               |
+| [Module 1](modules/1_git/00-overview.md)                           | Git and GitHub                          | Install Git and `gh`, publish your repository to GitHub, protect `main` with a branch ruleset, practice branches, pull requests, and safe reverts, maintain `CHANGELOG.md`, and push annotated checkpoint tags.                 |
+| [Module 2](modules/2_flask/00-overview.md)                         | Your First Flask App                    | Learn how HTTP requests and responses work, install Flask, build initial routes, organize the `src/tasktrail` layout with a README, and practice reading tracebacks and debugging errors.                                       |
+| [Module 3](modules/3_html_jinja_bootstrap/00-overview.md)          | Jinja Templates, HTML/CSS and Bootstrap | Replace plain-text responses with Jinja templates, shared layouts, HTML/CSS fundamentals, responsive Bootstrap 5.3 components, flash messages, and custom error pages.                                                          |
+| [Module 4](modules/4_forms_validation/00-overview.md)              | Forms and Validation                    | Build create, edit, and delete flows for projects and tasks using HTML forms, Flask-WTF, CSRF protection, input validation, and the Post/Redirect/Get pattern.                                                                  |
+| [Module 5](modules/5_databases/00-overview.md)                     | SQL Fundamentals                        | Design TaskTrail's relational schema (ER diagram) and write SQL by hand in SQLite: tables, constraints, `UPDATE`/`DELETE`, `JOIN`s, `GROUP BY`, many-to-many join tables, and indexes.                                          |
+| [Module 6](modules/6_sql_alchemy/00-overview.md)                   | SQLAlchemy and Migrations               | Move TaskTrail from in-memory lists to persistent SQLite storage using SQLAlchemy 2.0 models, one-to-many and many-to-many relationships, Flask-Migrate schema migrations, and a seed script.                                   |
+| [Module 7](modules/7_authentication_access_control/00-overview.md) | Authentication and Access Control       | Implement sessions and cookies, salted password hashing, a `User` model, registration/login/logout with Flask-Login, route protection, and strict per-user ownership scoping to prevent IDOR and open redirects.                |
+| [Module 8](modules/8_application_architecture/00-overview.md)      | Application Architecture                | Refactor TaskTrail into modular Flask blueprints (`main`, `auth`, `projects`, `tasks`), adopt the `create_app()` application factory, and move configuration and secrets out of code into environment variables and `.env`.     |
+| [Module 9](modules/9_pytest/00-overview.md)                        | Testing with pytest                     | Build an automated `pytest` suite with isolated in-memory database fixtures, test auth/CRUD/ownership flows, enforce an 80% code coverage gate with `pytest-cov`, lint with `ruff`, and automate checks via `pre-commit` hooks. |
+| [Module 10](modules/10_docker/00-overview.md)                      | Docker, Compose and PostgreSQL          | Package TaskTrail with a `Dockerfile` and `.dockerignore`, run and debug containers, orchestrate the app and PostgreSQL together with Docker Compose and persistent volumes, and verify everything from a fresh clone.          |
 
-## Setup
-* Clone repository:
-* At project root, run the following commands:
-  * Set up the environment and install the packages: `./setup.sh`
-  * Connect to the Virtual environment: `source ./venv/bin/activate`
+*Upcoming modules:* **Module 11** (Terraform / Infrastructure as Code) and **Module 12** (Production Deployment).
 
-## Local development
-Run the following `make` targets at the root of the directory:
+## Reference Appendices
 
-| target       | description                                                                   |
-|--------------|-------------------------------------------------------------------------------|
-| install      | Initial installation of all dependencies                                      |
-| update       | Updates dependencies. Run this if you've made any changes to the `Pipfile`    |
-| test         | Runs all unit tests and displays the test coverage report if all tests pass   |
-| lint         | Runs linting on project                                                       |
-| infra-plan   | Runs `terraform plan` for infrastructure resources                            |
-| run-flask    | Runs the application locally in a non-Dockerized environment                  |
-| build-docker | Starts a local docker registry, builds and pushes a local docker image        |
-| run-docker   | Runs the project inside of a docker container                                 |
-| shutdown     | Shuts down and removes from registry all running containers, removes registry |
-| bounce       | Executes `shutdown` and then `run-docker`                                     |
+- [Appendix A: TaskTrail Specification](modules/appendices/appendix-a-tasktrail-spec.md)
+- [Appendix B: Install Reference](modules/appendices/appendix-b-install-reference.md)
+- [Appendix C: The Staged Verify Script](modules/appendices/appendix-c-verify-script.md)
+- [Appendix D: Troubleshooting Guide](modules/appendices/appendix-d-troubleshooting.md)
+- [Appendix E: External Resources Reference](modules/appendices/appendix-e-external-resources.md)
 
-## Resetting Virtual Environment
-If for any reason you need to resent venv, execute the following commands:
-* Disconnect from the virtual environment: `deactivate`
-* Reset the project: `./reset.sh`
+## Instructor & Contact Information
 
-## Development and Distribution
-* After making changes that require new dependencies, run `make update`
-* To ensure that the code meets minimum Python Code requirements, run `make lint` and correct any deficiencies.
-* To ensure minimum code coverage, run `make test`
-* To contribute changes, put new code into a separate branch, push and create a Pull Request for review.
-* Once changes have been approved:
-  * Create a new git tag:
-  * Update the version using semantic versioning:
-    * **Major**: Increment this if introducing changes that makes breaking changes to existing interfaces
-      * When this is incremented, both `Minor` and `Patch` are set to `0`
-    * **Minor**: Increment this if adding new functionality that does *not* affect existing interfaces
-      * When this is incremented, `patch` is set to `0`
-    * **Patch**: Increment this when *only* addressing issues
-  * Update the `version` value in `build.py` to the same one as specified in the Git tag
-  * Update the `version` value in `Makefile` to match the Git tag
-  * Run `make dist` to distribute the code to where it needs to be.
+**Charles Burrell** is a US Navy veteran with a degree in Informatics from the University of Washington. Over 20 years he has worked at more than half a dozen companies, and he built this course to share what he has learned along the way.
+
+- **Email:** [deltafront@gmail.com](mailto:deltafront@gmail.com)
+- **Discord:** [https://discord.gg/3H8EXZNKn](https://discord.gg/3H8EXZNKn) (discuss issues and ask for help)

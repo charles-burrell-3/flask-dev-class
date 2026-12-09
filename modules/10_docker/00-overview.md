@@ -41,15 +41,15 @@ By the end of this module you'll be able to:
 
 ## The lessons
 
-| Lesson | Topic                                                 | You'll install                    |
-|--------|-------------------------------------------------------|-----------------------------------|
-| 10.1   | [Container concepts](01-container_concepts.md)        | Docker Desktop                    |
-| 10.2   | [A Dockerfile for TaskTrail](02-dockerfile.md)        | Nothing                           |
-| 10.3   | [Run, debug and inspect](03-run_debug_and-inspect.md) | Nothing                           |
-| 10.4   | [Docker Compose](04-docker_compose.md)                | Nothing                           |
-| 10.5   | [PostgreSQL in a container](05-postgresql.md)         | `psycopg` (the PostgreSQL driver) |
-| 10.6   | Migrations, seed data and persistence                 | Nothing                           |
-| 10.7   | Review and checkpoint                                 | Nothing                           |
+| Lesson | Topic                                                                     | You'll install                    |
+|--------|---------------------------------------------------------------------------|-----------------------------------|
+| 10.1   | [Container concepts](01-container_concepts.md)                            | Docker Desktop                    |
+| 10.2   | [A Dockerfile for TaskTrail](02-dockerfile.md)                            | Nothing                           |
+| 10.3   | [Run, debug and inspect](03-run_debug_and-inspect.md)                     | Nothing                           |
+| 10.4   | [Docker Compose](04-docker_compose.md)                                    | Nothing                           |
+| 10.5   | [PostgreSQL in a container](05-postgresql.md)                             | `psycopg` (the PostgreSQL driver) |
+| 10.6   | [Migrations, seed data and persistence](06-migrations_and_persistence.md) | Nothing                           |
+| 10.7   | [Review and checkpoint](07-review.md)                                     | Nothing                           |
 
 Work through them in order. There are two tags in this module: **`checkpoint-10a`** after Lesson 10.2,
 when your image builds and runs, and **`checkpoint-10`** at the end.
