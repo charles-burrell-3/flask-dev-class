@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Audit course markdown files for external URLs and installed tools/packages
+missing from `modules/appendices/appendix-e-external-resources.md`.
+
+Usage:
+    .venv/bin/python3 .agents/skills/update-external-resources/scripts/audit_external_resources.py [--check]
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+from urllib.parse import urlparse
+
+DEFAULT_MODULES_DIR = Path("modules")
+DEFAULT_APPENDIX = Path("modules/appendices/appendix-e-external-resources.md")
+
+URL_RE = re.compile(r"https?://[^\s)\]>\"'`]+")
+UV_ADD_RE = re.compile(r"^\s*uv\s+add\s+(.+)$")
+BREW_INSTALL_RE = re.compile(r"^\s*brew\s+install\s+(.+)$")
+CHOCO_INSTALL_RE = re.compile(r"^\s*choco\s+install\s+(.+)$")
+
+IGNORED_HOSTS = {
+    "localhost",
+    "127.0.0.1",
+    "0.0.0.0",
+    "example.com",
+    "yoursite",
+}
+
+IGNORED_HOST_SUFFIXES = (
+    ".example",
+    ".local",
+    ".invalid",
+    ".test",
+)
+
+IGNORED_PATH_SUBSTRINGS = (
+    "your-username",
+    "<",
+    ">",
+)
+
+# Map install package aliases to canonical search terms in Appendix E
+PACKAGE_ALIASES = {
+    "visual-studio-code": "visual studio code",
+    "vscode": "visual studio code",
+    "db-browser-for-sqlite": "db browser for sqlite",
+    "sqlitebrowser": "db browser for sqlite",
+    "docker-desktop": "docker",
+    "docker": "docker",
+    "hashicorp/tap/terraform": "terraform",
+    "gh": "github cli",
+    "sqlite": "sqlite",
+    "python": "python 3",
+    "make": "gnu make",
+    "psycopg": "psycopg",
+}
+
+
+def normalize_url(raw: str) -> str:
+    return raw.rstrip(".,;:!?").rstrip("/")
+
+
+def is_placeholder_url(url: str) -> bool:
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if not host:
+        return True
+    if host in IGNORED_HOSTS or host.startswith("172.") or host.startswith("192.168.") or host.startswith("10."):
+        return True
+    if any(host.endswith(suffix) for suffix in IGNORED_HOST_SUFFIXES):
+        return True
+    if any(sub in url for sub in IGNORED_PATH_SUBSTRINGS):
+        return True
+    return False
+
+
+def module_label_from_path(rel_path: Path) -> str:
+    parts = rel_path.parts
+    if not parts:
+        return str(rel_path)
+    top = parts[0]
+    m = re.match(r"^(\d+)_", top)
+    if m:
+        return f"Module {m.group(1)}"
+    if top == "appendices":
+        return rel_path.stem
+    return "Course Overview"
+
+
+def extract_packages_from_tokens(arg_str: str) -> list[str]:
+    pkgs: list[str] = []
+    for tok in arg_str.split():
+        cleaned = tok.strip("\"'")
+        if not cleaned or cleaned.startswith("-") or cleaned.startswith("<") or cleaned.startswith("#"):
+            continue
+        # Strip extras like psycopg[binary] or version pins like flask>=3.0
+        base = re.split(r"[\[\]=<>!~]", cleaned, maxsplit=1)[0].strip()
+        if not base or "<" in base or ">" in base:
+            continue
+        pkgs.append(base.lower())
+    return pkgs
+
+
+def scan_course(modules_dir: Path, appendix_path: Path) -> tuple[dict[str, list[str]], dict[str, list[str]]]:
+    urls: dict[str, list[str]] = defaultdict(list)
+    packages: dict[str, list[str]] = defaultdict(list)
+    appendix_resolved = appendix_path.resolve()
+
+    for md_path in sorted(modules_dir.rglob("*.md")):
+        if md_path.resolve() == appendix_resolved:
+            continue
+        rel = md_path.relative_to(modules_dir)
+        mod_label = module_label_from_path(rel)
+        text = md_path.read_text(encoding="utf-8")
+
+        for lineno, line in enumerate(text.splitlines(), 1):
+            loc = f"{rel.as_posix()}:{lineno} ({mod_label})"
+
+            for m in URL_RE.finditer(line):
+                u = normalize_url(m.group(0))
+                if not is_placeholder_url(u):
+                    urls[u].append(loc)
+
+            for pattern in (UV_ADD_RE, BREW_INSTALL_RE, CHOCO_INSTALL_RE):
+                pm = pattern.match(line)
+                if pm:
+                    for pkg in extract_packages_from_tokens(pm.group(1)):
+                        packages[pkg].append(loc)
+
+    return urls, packages
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Find external URLs and installed tools/packages missing from Appendix E."
+    )
+    parser.add_argument(
+        "--modules-dir",
+        default=str(DEFAULT_MODULES_DIR),
+        help="Path to the modules directory (default: modules)",
+    )
+    parser.add_argument(
+        "--appendix",
+        default=str(DEFAULT_APPENDIX),
+        help="Path to the external resources appendix (default: modules/appendices/appendix-e-external-resources.md)",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Exit non-zero if any untracked external URLs or installed packages are found",
+    )
+    args = parser.parse_args()
+
+    modules_dir = Path(args.modules_dir).resolve()
+    appendix_path = Path(args.appendix).resolve()
+    if not appendix_path.is_file():
+        print(f"ERROR: Appendix file not found: {appendix_path}", file=sys.stderr)
+        return 1
+
+    appendix_text = appendix_path.read_text(encoding="utf-8")
+    appendix_lower = appendix_text.lower()
+    appendix_urls = {normalize_url(m.group(0)).lower() for m in URL_RE.finditer(appendix_text)}
+
+    found_urls, found_packages = scan_course(modules_dir, appendix_path)
+
+    missing_urls: list[tuple[str, list[str]]] = []
+    for url, locs in sorted(found_urls.items()):
+        if url.lower() not in appendix_urls:
+            missing_urls.append((url, locs))
+
+    missing_packages: list[tuple[str, list[str]]] = []
+    for pkg, locs in sorted(found_packages.items()):
+        needle = PACKAGE_ALIASES.get(pkg, pkg)
+        if needle not in appendix_lower:
+            missing_packages.append((pkg, locs))
+
+    if not missing_urls and not missing_packages:
+        print(
+            f"OK: {appendix_path.name} covers all {len(found_urls)} external URL(s) "
+            f"and {len(found_packages)} installed tool/package reference(s)."
+        )
+        return 0
+
+    if missing_urls:
+        print(f"Missing external URLs ({len(missing_urls)}):")
+        for url, locs in missing_urls:
+            sample = ", ".join(locs[:3])
+            extra = f" (+{len(locs) - 3} more)" if len(locs) > 3 else ""
+            print(f"  - {url}  [{sample}{extra}]")
+
+    if missing_packages:
+        print(f"Missing installed tools/packages ({len(missing_packages)}):")
+        for pkg, locs in missing_packages:
+            sample = ", ".join(locs[:3])
+            extra = f" (+{len(locs) - 3} more)" if len(locs) > 3 else ""
+            print(f"  - {pkg}  [{sample}{extra}]")
+
+    return 1 if args.check else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

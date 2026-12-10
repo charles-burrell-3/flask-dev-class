@@ -1,3 +1,6 @@
+| [← Previous: Lesson 0.1](01-welcome.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.3 →](03-package_manager.md) |
+|:----------------------------------------|:------------------------------:|:------------------------------------------------:|--------------------------------------------:|
+
 ## Lesson 0.2: The terminal, just enough
 
 ### What you'll learn
@@ -145,3 +148,6 @@ Make a folder called `practice`. Go into it, create two files with `echo`,
 list them, show one with `cat`, then go back up and confirm with `pwd` that
 you're where you started. Don't worry if you have to look back at the
 table. That's what it's there for.
+
+| [← Previous: Lesson 0.1](01-welcome.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.3 →](03-package_manager.md) |
+|:----------------------------------------|:------------------------------:|:------------------------------------------------:|--------------------------------------------:|

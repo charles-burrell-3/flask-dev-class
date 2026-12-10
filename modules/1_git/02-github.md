@@ -1,3 +1,6 @@
+| [← Previous: Lesson 1.1](01-git_basics.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 1.3 →](03-rulesets.md) |
+|:-------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------:|
+
 ## Lesson 1.2: GitHub, sharing and backing up your work
 
 ### What you'll learn
@@ -122,3 +125,6 @@ cleaning up the history.
 - Does your commit show under your own username?
 - Can you explain why the repository is public, and what you must never
   commit to it?
+
+| [← Previous: Lesson 1.1](01-git_basics.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 1.3 →](03-rulesets.md) |
+|:-------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------:|

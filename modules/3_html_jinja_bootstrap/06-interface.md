@@ -1,3 +1,6 @@
+| [← Previous: Lesson 3.5](05-flash_error.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.7 →](07-review.md) |
+|:--------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+
 ## Lesson 3.6: Build the TaskTrail interface
 
 ### What you'll learn
@@ -210,7 +213,7 @@ the `<html>` tag).
 | `ZeroDivisionError` or `UndefinedError` in a template | You divided by zero for the empty project        | Use the `if total else 0` guard                                      |
 | The progress bar doesn't move                         | The width isn't being set                        | Check `style="width: {{ percent }}%"` and that `percent` is a number |
 | The count is always 0                                 | The status text doesn't match                    | The status values are exactly `todo`, `in_progress`, `done`          |
-| `TypeError` about a `list` in the template            | You forgot to turn the filter result into a list | Add `                                                                |list` before `|length` |
+| `TypeError` about a `list` in the template            | You forgot to turn the filter result into a list | Add `\|list` before `\|length`                                       |
 | Cards have uneven heights                             | Missing `h-100` on the cards                     | Add `h-100` to each `card`                                           |
 | Too much going on in one template                     | The logic has crept into the page                | Move calculations into the route or a macro                          |
 
@@ -220,3 +223,6 @@ the `<html>` tag).
 - Does your empty project look intentional, not broken?
 - Can you explain how `selectattr` counts the done tasks?
 - Did you look at your pages on a narrow window?
+
+| [← Previous: Lesson 3.5](05-flash_error.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.7 →](07-review.md) |
+|:--------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|

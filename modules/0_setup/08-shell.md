@@ -1,3 +1,6 @@
+| [← Previous: Lesson 0.7](07-python.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.9 →](09-make.md) |
+|:---------------------------------------|:------------------------------:|:------------------------------------------------:|---------------------------------:|
+
 ## Lesson 0.8: Simple shell scripts
 
 ### What you'll learn
@@ -205,3 +208,6 @@ is a small ancestor of the verification script you'll use in lesson 0.10.
 - Can you point to the variable, the loop and the condition in your
   tool-checking script, and say how each would look in Python?
 - Can you explain what stopping on the first failure protects you from?
+
+| [← Previous: Lesson 0.7](07-python.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.9 →](09-make.md) |
+|:---------------------------------------|:------------------------------:|:------------------------------------------------:|---------------------------------:|

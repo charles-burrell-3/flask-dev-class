@@ -1,3 +1,6 @@
+| [← Previous: Lesson 0.3](03-package_manager.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.5 →](05-python_vs_code.md) |
+|:------------------------------------------------|:------------------------------:|:------------------------------------------------:|-------------------------------------------:|
+
 ## Lesson 0.4: Installing Homebrew or Chocolatey
 
 ### What you'll learn
@@ -143,3 +146,6 @@ you an afternoon.
   newly opened terminal?
 - Can you explain why you had to reopen the terminal?
 - Did you look up Python, uv and VS Code, and write down their versions?
+
+| [← Previous: Lesson 0.3](03-package_manager.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.5 →](05-python_vs_code.md) |
+|:------------------------------------------------|:------------------------------:|:------------------------------------------------:|-------------------------------------------:|

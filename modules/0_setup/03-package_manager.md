@@ -1,3 +1,6 @@
+| [← Previous: Lesson 0.2](02-terminal.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.4 →](04-install_package_manager.md) |
+|:-----------------------------------------|:------------------------------:|:------------------------------------------------:|----------------------------------------------------:|
+
 ## Lesson 0.3: Why use a package manager
 
 ### What you'll learn
@@ -74,3 +77,6 @@ package manager command:
 - How would you do the same thing on a second computer?
 
 Keep your notes. You'll add to them in the next lessons.
+
+| [← Previous: Lesson 0.2](02-terminal.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.4 →](04-install_package_manager.md) |
+|:-----------------------------------------|:------------------------------:|:------------------------------------------------:|----------------------------------------------------:|

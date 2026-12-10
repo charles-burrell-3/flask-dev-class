@@ -1,3 +1,6 @@
+| [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.2 →](02-terminal.md) |
+|:-------------------------------|:------------------------------------------------:|-------------------------------------:|
+
 ## Lesson 0.1: Welcome to the course
 
 ### What you'll learn
@@ -84,3 +87,6 @@ Keep it handy. You'll save it as a file in lesson 0.7, and it's a lovely
 thing to look back on when you finish. Plenty of people feel nervous about
 the command line, databases, or keeping up. That's completely normal, and
 this course is built to help with exactly those worries.
+
+| [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.2 →](02-terminal.md) |
+|:-------------------------------|:------------------------------------------------:|-------------------------------------:|

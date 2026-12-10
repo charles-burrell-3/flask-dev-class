@@ -1,3 +1,6 @@
+| [← Previous: Lesson 2.4](04-request_response.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.6 →](06-errors_debugging.md) |
+|:-------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------:|
+
 ## Lesson 2.5: Project structure, configuration and a README
 
 ### What you'll learn
@@ -203,3 +206,6 @@ folder. It was only a test.
 - Does your README include the project name, author, contact information,
   description, installation instructions and `make` targets?
 - Did the app run from a fresh clone, using only your README?
+
+| [← Previous: Lesson 2.4](04-request_response.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.6 →](06-errors_debugging.md) |
+|:-------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------:|

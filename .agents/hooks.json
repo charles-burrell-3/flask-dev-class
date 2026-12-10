@@ -1,0 +1,11 @@
+{
+  "course-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "../.venv/bin/python3 ./hooks/on_session_start.py",
+        "timeout": 15
+      }
+    ]
+  }
+}

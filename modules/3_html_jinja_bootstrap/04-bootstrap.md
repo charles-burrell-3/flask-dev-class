@@ -1,3 +1,6 @@
+| [← Previous: Lesson 3.3](03-html_css.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.5 →](05-flash_error.md) |
+|:-----------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------:|
+
 ## Lesson 3.4: Styling with Bootstrap
 
 ### What you'll learn
@@ -286,3 +289,6 @@ badges, buttons and alerts: `primary`, `secondary`, `success`, `danger`,
 - Can you read `mb-3`, `py-4` and `col-md-6` and say what each does?
 - Where would you look to find out how to add a progress bar?
 - Why is Bootstrap linked before your own stylesheet?
+
+| [← Previous: Lesson 3.3](03-html_css.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.5 →](05-flash_error.md) |
+|:-----------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------:|

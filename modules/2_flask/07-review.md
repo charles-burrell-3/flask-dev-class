@@ -1,3 +1,6 @@
+| [← Previous: Lesson 2.6](06-errors_debugging.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+
 ## Lesson 2.7: Review and checkpoint
 
 ### What you'll learn
@@ -50,14 +53,30 @@ colleague had sent it to you. Ask yourself:
 - Would someone understand each commit message?
 
 If you spot something, fix it, commit and push again. The PR updates by
-itself. When you're happy, click **Merge pull request**.
+itself.
+
+### Update `CHANGELOG.md`
+
+Before merging, review your Module 2 commits with
+`git log checkpoint-01..HEAD --oneline` and add a `## [checkpoint-02]` section
+at the top of `CHANGELOG.md` summarizing the relevant changes (Flask app,
+routes, `src/tasktrail` layout, README, and bug fixes). Commit and push
+`CHANGELOG.md` to your branch so it is included in the pull request:
+
+```
+git add CHANGELOG.md
+git commit -m "Update CHANGELOG.md for checkpoint-02"
+git push
+```
+
+When you're happy with the pull request, click **Merge pull request**.
 
 ### Bring it home and mark it
 
 ```
 git switch main
 git pull
-git tag checkpoint-02
+git tag -a checkpoint-02 -m "Module 2: First Flask app, routes, project layout, and README"
 git push origin checkpoint-02
 ```
 
@@ -79,6 +98,119 @@ Treat differences as things to learn from, not as mistakes. And if you're
 ever lost in a later module, you can copy that module's reference checkpoint
 and carry on from there.
 
+### Live demo
+
+Be ready to walk your instructor through a 3–5 minute live demo of your
+Module 2 work:
+
+1. Start TaskTrail from a clean terminal with `make run` and open
+   `http://127.0.0.1:8000` in your browser.
+2. Visit `/`, `/about`, `/projects`, `/projects/1`, `/echo?name=<your-name>`,
+   and your redirect route while keeping the browser **Network** tab open so
+   you can point out `200`, `302`, and `404` status codes.
+3. Open `src/tasktrail/` and `README.md` in VS Code and briefly walk through
+   your project layout.
+4. Explain in your own words what happens between typing a URL in the browser
+   and Flask returning a response.
+
+### Written review
+
+Create the `docs/` folder if you don't already have one, then copy the template
+below into `docs/module-2-review.txt` and write your own answers under each
+question:
+
+```text
+# Module 2 Review
+
+Lesson 2.1: How the web works
+- Can you explain what a request and a response are?
+  Answer:
+
+- What do 200, 404 and 500 mean?
+  Answer:
+
+- What's the difference between a `GET` and a `POST`?
+  Answer:
+
+- Can you find a request's status code in your browser's Network tab?
+  Answer:
+
+
+Lesson 2.2: Your first Flask app
+- Does `http://127.0.0.1:8000` show your greeting, and `/about` show your new page?
+  Answer:
+
+- Can you explain what the `@app.route` line does?
+  Answer:
+
+- What's debug mode, and why should you never use it on a real site?
+  Answer:
+
+- Is your first Flask commit in `git log --oneline`?
+  Answer:
+
+
+Lesson 2.3: Routing in depth
+- Can you say what `<int:project_id>` does, and why `/projects/abc` gives a 404?
+  Answer:
+
+- Why is `url_for` better than writing the address by hand?
+  Answer:
+
+- Did you see the redirect (a 302 followed by a 200) in your Network tab?
+  Answer:
+
+
+Lesson 2.4: Requests and responses
+- What does `request.args` hold, and how is it different from `request.form`?
+  Answer:
+
+- What status codes did your three test routes return?
+  Answer:
+
+- Can you explain what `jsonify` does?
+  Answer:
+
+
+Lesson 2.5: Project structure, configuration and a README
+- Do `src/tasktrail/templates`, `src/tasktrail/static` and `tests` exist, with `tests` at the same level as `src`, and are they in your repository?
+  Answer:
+
+- Can you explain why secrets don't go in your code?
+  Answer:
+
+- Does your README include the project name, author, contact information, description, installation instructions and `make` targets?
+  Answer:
+
+- Did the app run from a fresh clone, using only your README?
+  Answer:
+
+
+Lesson 2.6: Reading errors and debugging
+- Did all five addresses work, with five separate fix commits in `git log --oneline`?
+  Answer:
+
+- Can you explain which part of a traceback to read first?
+  Answer:
+
+- Can you name which error goes with a missing import, and which with a function that returns nothing?
+  Answer:
+```
+
+When you've answered every question, commit and push `docs/module-2-review.txt`
+to GitHub (include it in your module pull request, or open a short pull request
+if you've already merged):
+
+```
+git add docs/module-2-review.txt
+git commit -m "Add Module 2 written review answers"
+git push
+```
+
+Once it is on `main`, open `docs/module-2-review.txt` on GitHub (for
+example, `https://github.com/<your-username>/tasktrail/blob/main/docs/module-2-review.txt`)
+and send that link to your instructor.
+
 ### Check yourself and finish
 
 You've finished Module 2 when you can tick off every line:
@@ -92,7 +224,8 @@ You've finished Module 2 when you can tick off every line:
       `/projects/<number>`, `/echo` and a redirect
 - [ ] Your README has all six parts and worked on a fresh clone
 - [ ] You fixed all five bugs in the repair lab
-- [ ] You merged a pull request and tagged `checkpoint-02`
+- [ ] `CHANGELOG.md` includes a `checkpoint-02` summary, committed and pushed
+- [ ] You merged a pull request and pushed the annotated tag `checkpoint-02`
 - [ ] You can explain a request and a response, and what a status code is
 
 ### What's next
@@ -101,3 +234,6 @@ Great work. You now have a workflow you'll use for the rest of the course,
 and the first real pages of TaskTrail. In Module 3 you'll make those pages
 look good, using templates, so your app produces proper web pages instead of
 plain text.
+
+| [← Previous: Lesson 2.6](06-errors_debugging.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

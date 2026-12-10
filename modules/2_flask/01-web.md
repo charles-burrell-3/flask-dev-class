@@ -1,3 +1,6 @@
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.2 →](02-flask.md) |
+|:----------------------------------|:------------------------------------------------:|----------------------------------:|
+
 ## Lesson 2.1: How the web works
 
 ### What you'll learn
@@ -90,3 +93,6 @@ should end up with nine findings.
 - What do 200, 404 and 500 mean?
 - What's the difference between a `GET` and a `POST`?
 - Can you find a request's status code in your browser's Network tab?
+
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.2 →](02-flask.md) |
+|:----------------------------------|:------------------------------------------------:|----------------------------------:|

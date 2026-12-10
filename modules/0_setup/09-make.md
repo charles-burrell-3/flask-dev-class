@@ -1,3 +1,6 @@
+| [← Previous: Lesson 0.8](08-shell.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.10 →](10-verify.md) |
+|:--------------------------------------|:------------------------------:|:------------------------------------------------:|------------------------------------:|
+
 ## Lesson 0.9: Automating with make
 
 ### What you'll learn
@@ -137,3 +140,6 @@ Then:
 - Can you explain the difference between a script and a Makefile?
 - Did four targets run, including one you wrote?
 - Can you explain what `missing separator` means and how to fix it?
+
+| [← Previous: Lesson 0.8](08-shell.md) | [Module Overview](00-setup.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 0.10 →](10-verify.md) |
+|:--------------------------------------|:------------------------------:|:------------------------------------------------:|------------------------------------:|

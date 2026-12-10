@@ -1,3 +1,6 @@
+| [← Previous: Lesson 1.2](02-github.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 1.4 →](04-reversions.md) |
+|:---------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------:|
+
 ## Lesson 1.3: Protecting `main` and working through pull requests
 
 ### What you'll learn
@@ -184,3 +187,6 @@ request when the module is done.
 - Does `main` on your computer match `main` on GitHub after `git pull`?
 - Can you explain why we require a pull request even when approvals are set
   to 0?
+
+| [← Previous: Lesson 1.2](02-github.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 1.4 →](04-reversions.md) |
+|:---------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------:|

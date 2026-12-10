@@ -1,3 +1,6 @@
+| [← Previous: Lesson 3.4](04-bootstrap.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.6 →](06-interface.md) |
+|:------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------:|
+
 ## Lesson 3.5: Flash messages and error pages
 
 ### What you'll learn
@@ -171,3 +174,6 @@ debug mode takes over for errors. Remove the test route afterwards.
 - Why is the key in our code only OK for now?
 - What does the `, 404` after `render_template` do?
 - Do your flash messages disappear when you reload?
+
+| [← Previous: Lesson 3.4](04-bootstrap.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.6 →](06-interface.md) |
+|:------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------:|

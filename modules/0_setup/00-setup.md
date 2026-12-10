@@ -56,6 +56,21 @@ Nothing else gets installed yet. No Git, no Docker, no database. Each tool
 arrives in the module that needs it, so you're never installing something
 you can't use yet. Git, for example, comes right at the start of Module 1.
 
+## The lessons
+
+| Lesson | Topic                                                              | You'll install                           |
+|--------|--------------------------------------------------------------------|------------------------------------------|
+| 0.1    | [Welcome to the course](01-welcome.md)                             | Nothing                                  |
+| 0.2    | [The terminal, just enough](02-terminal.md)                        | Nothing                                  |
+| 0.3    | [Why use a package manager](03-package_manager.md)                 | Nothing                                  |
+| 0.4    | [Installing Homebrew or Chocolatey](04-install_package_manager.md) | Homebrew (macOS) or Chocolatey (Windows) |
+| 0.5    | [Installing Python 3 and VS Code](05-python_vs_code.md)            | Python 3, VS Code, Python extension      |
+| 0.6    | [Meet uv](06-uv.md)                                                | `uv`                                     |
+| 0.7    | [Your first Python file](07-python.md)                             | Nothing                                  |
+| 0.8    | [Simple shell scripts](08-shell.md)                                | Nothing                                  |
+| 0.9    | [Automating with make](09-make.md)                                 | `make` (Windows only)                    |
+| 0.10   | [Verify your setup](10-verify.md)                                  | Nothing                                  |
+
 ## Before you start
 
 Make sure you have:
