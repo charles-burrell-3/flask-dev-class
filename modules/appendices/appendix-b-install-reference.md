@@ -1,6 +1,3 @@
-| [← Course Overview](../0-course-overview-sheet.md) |
-|:--------------------------------------------------:|
-
 # Appendix B: Install Reference
 
 Every application is installed with Homebrew (macOS) or Chocolatey
@@ -125,15 +122,18 @@ Add libraries from inside your project folder. `uv add` installs the
 library into the project's `.venv`, and records it in `pyproject.toml` and
 `uv.lock`. Commit all three changes; there is no `requirements.txt`.
 
-| Module | Lesson | Command                                 | What it's for                                                       |
-|--------|--------|-----------------------------------------|---------------------------------------------------------------------|
-| 2      | 2.2    | `uv add flask`                          | The web framework (brings Werkzeug, Jinja and Click with it)        |
-| 4      | 4.2    | `uv add flask-wtf`                      | Forms, validation and CSRF protection (brings WTForms)              |
-| 6      | 6.1    | `uv add flask-sqlalchemy flask-migrate` | The ORM (brings SQLAlchemy) and migrations (brings Alembic)         |
-| 7      | 7.3    | `uv add flask-login email-validator`    | Logins, and the email check that WTForms' `Email()` validator needs |
-| 8      | 8.3    | `uv add python-dotenv`                  | Loading settings from a `.env` file                                 |
-| 9      | 9.1    | `uv add --dev pytest`                   | Testing (a development-only dependency)                             |
-| 10     | 10.1   | `uv add "psycopg[binary]"`              | The PostgreSQL driver                                               |
+| Module | Lesson | Command | What it's for |
+| --- | --- | --- | --- |
+| 2 | 2.2 | `uv add flask` | The web framework (brings Werkzeug, Jinja and Click with it) |
+| 4 | 4.2 | `uv add flask-wtf` | Forms, validation and CSRF protection (brings WTForms) |
+| 6 | 6.1 | `uv add flask-sqlalchemy flask-migrate` | The ORM (brings SQLAlchemy) and migrations (brings Alembic) |
+| 7 | 7.3 | `uv add flask-login email-validator` | Logins, and the email check that WTForms' `Email()` validator needs |
+| 8 | 8.3 | `uv add python-dotenv` | Loading settings from a `.env` file |
+| 9 | 9.1 | `uv add --dev pytest` | Testing (a development-only dependency) |
+| 9 | 9.2 | `uv add --dev pytest-cov` | Code coverage reports (also development-only) |
+| 9 | 9.2 | `uv add --dev pre-commit` | Runs checks before every commit (also development-only) |
+| 9 | 9.6 | `uv add --dev ruff` | The linter and auto-fixer (also development-only) |
+| 10 | 10.5 | `uv add "psycopg[binary]"` | The PostgreSQL driver |
 
 Lesson numbers for Modules 8 to 10 follow the current plan, and may move if
 those modules are reorganized.
@@ -208,6 +208,45 @@ a WSL shell: they keep using PowerShell.
 Instructors should check Docker's current licensing terms for the
 organization running the course.
 
+## Module 11: Google Cloud CLI (`gcloud`)
+
+Installed in Lesson 11.2. (Terraform moves to Module 12 and keeps its
+instructions below, which still carry the old module number until the
+renumbering is done.)
+
+macOS Terminal:
+
+```bash
+brew update && brew install --cask gcloud-cli
+```
+
+Google documents this cask as community-maintained. Update the tool with
+`gcloud components update`, not with Homebrew.
+
+The cask depends on Homebrew's `python@3.14` and, as its last step, builds a
+private Python environment for `gcloud` with it. If that Python is missing or
+broken, the install fails with `virtualenv create ... exited with 126` and
+`python@3.14/libexec/bin/python: No such file or directory`. The remedy is
+`brew reinstall python@3.14`, then `brew reinstall --cask gcloud-cli`. If that
+still fails, install by hand from Google's site (archive, then `install.sh`), which can install a suitable Python itself. The steps are in Lesson 11.2.
+
+Windows PowerShell (Administrator):
+
+```powershell
+choco install gcloudsdk -y
+```
+
+The Chocolatey package name comes from memory and has not been checked against
+the current Chocolatey listing, so confirm it with `choco search gcloud`. If it
+is missing, use Google's interactive Windows installer from the Google Cloud CLI
+install page instead.
+
+Close and reopen the terminal, then confirm:
+
+```
+gcloud --version
+```
+
 ## Module 11: Terraform
 
 Homebrew's main repository no longer carries Terraform, so macOS students
@@ -241,9 +280,9 @@ commands. The course uses Terraform; mention OpenTofu as an alternative.
 Decided once the hosting platform is chosen. Record the install command
 for the platform's command-line tool here, for both systems.
 
-| System  | Command                           |
-|---------|-----------------------------------|
-| macOS   | `brew install <PLATFORM-CLI>`     |
+| System | Command |
+| --- | --- |
+| macOS | `brew install <PLATFORM-CLI>` |
 | Windows | `choco install <PLATFORM-CLI> -y` |
 
 Gunicorn is never run on student machines. It runs inside the Docker
@@ -252,18 +291,15 @@ installs it into the image, so students do not run `uv add gunicorn` locally.
 
 ## Everyday package manager commands
 
-| Task           | Homebrew                | Chocolatey (Administrator)  |
-|----------------|-------------------------|-----------------------------|
-| Search         | `brew search <name>`    | `choco search <name>`       |
-| Details        | `brew info <name>`      | `choco info <name>`         |
-| Install        | `brew install <name>`   | `choco install <name> -y`   |
-| List installed | `brew list`             | `choco list`                |
-| Upgrade one    | `brew upgrade <name>`   | `choco upgrade <name> -y`   |
-| Upgrade all    | `brew upgrade`          | `choco upgrade all -y`      |
-| Remove         | `brew uninstall <name>` | `choco uninstall <name> -y` |
+| Task | Homebrew | Chocolatey (Administrator) |
+| --- | --- | --- |
+| Search | `brew search <name>` | `choco search <name>` |
+| Details | `brew info <name>` | `choco info <name>` |
+| Install | `brew install <name>` | `choco install <name> -y` |
+| List installed | `brew list` | `choco list` |
+| Upgrade one | `brew upgrade <name>` | `choco upgrade <name> -y` |
+| Upgrade all | `brew upgrade` | `choco upgrade all -y` |
+| Remove | `brew uninstall <name>` | `choco uninstall <name> -y` |
 
 Tell students not to run "upgrade all" during the course. A surprise Python
 or Docker upgrade mid-module costs more lab time than it saves.
-
-| [← Course Overview](../0-course-overview-sheet.md) |
-|:--------------------------------------------------:|

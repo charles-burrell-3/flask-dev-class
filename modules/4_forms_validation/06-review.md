@@ -434,6 +434,7 @@ You've finished Module 4 when you can tick off every line:
 - [ ] Your README lists the features and the limitations
 - [ ] `CHANGELOG.md` includes a `checkpoint-04` summary, committed and pushed
 - [ ] You reviewed, merged, and pushed the annotated tag `checkpoint-04` to GitHub
+- [ ] You completed the [Checkpoint 1 Quiz (Modules 0–4)](../../quizzes/checkpoint-1-quiz.md) and submitted your answers to your instructor
 
 ### If something goes wrong
 

@@ -576,6 +576,7 @@ You've finished Module 9 (and checkpointed Module 8) when you can tick off every
 - [ ] The README lists the new commands and the `.env` step
 - [ ] `CHANGELOG.md` includes a `checkpoint-09` summary, committed and pushed
 - [ ] You reviewed and merged your pull request, and the annotated tag `checkpoint-09` is on GitHub
+- [ ] You completed the [Checkpoint 2 Quiz (Modules 5–9)](../../quizzes/checkpoint-2-quiz.md) and submitted your answers to your instructor
 
 ## If something goes wrong
 

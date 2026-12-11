@@ -130,9 +130,13 @@ Stuck? Please ask. Everyone gets stuck, and a good question is the fastest way o
   - [Lesson 10.5: PostgreSQL in a container](10_docker/05-postgresql.md)
   - [Lesson 10.6: Migrations, seed data and persistence](10_docker/06-migrations_and_persistence.md)
   - [Lesson 10.7: Review and checkpoint](10_docker/07-review.md)
+- **[Module 11: Google Cloud foundations](11_google_cloud/00-overview.md)**
+  - [Lesson 11.1: The big picture](11_google_cloud/01-big_picture.md)
+  - [Lesson 11.2: Projects, billing and APIs](11_google_cloud/02-billing_and_apis.md)
 - **Appendices**
   - [Appendix A: TaskTrail Specification](appendices/appendix-a-tasktrail-spec.md)
   - [Appendix B: Install Reference](appendices/appendix-b-install-reference.md)
   - [Appendix C: The Staged Verify Script](appendices/appendix-c-verify-script.md)
   - [Appendix D: Troubleshooting](appendices/appendix-d-troubleshooting.md)
   - [Appendix E: External Resources Reference](appendices/appendix-e-external-resources.md)
+  - [Appendix F: Google Cloud (`gcloud`) US Regions Reference](appendices/appendix-f-gcp-us-regions.md)
