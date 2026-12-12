@@ -3,12 +3,12 @@
 [![Discord](https://img.shields.io/badge/Discord-Join%20Course%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/3H8EXZNKn)
 ![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows-lightgrey?style=for-the-badge)
 
-Self-paced, hands-on software engineering courses built around real projects you design, test, package, and deploy from scratch.
+Self-paced, hands-on software engineering courses built around real projects you design, test, package, and deployment from scratch.
 
 ## Available Courses
 
-| Course | Description | Start Here |
-|--------|-------------|------------|
+| Course                                                                    | Description                                                                                                                                                                | Start Here                                                                         |
+|---------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
 | [Modern Web Application and Deployment](courses/modern-web-dev/README.md) | Build, test, containerize, and deploy **TaskTrail**, a multi-user Flask + PostgreSQL web application (Modules 0–11 available, plus Appendices A–F and Checkpoint Quizzes). | [Course Overview & TOC](courses/modern-web-dev/modules/0-course-overview-sheet.md) |
 
 ## Repository Layout
