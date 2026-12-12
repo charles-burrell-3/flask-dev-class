@@ -43,15 +43,26 @@ def main() -> int:
             repo_root = candidate
 
     python_bin = Path(sys.executable)
-    modules_dir = repo_root / "modules"
+    courses_dir = repo_root / "courses"
+    if courses_dir.is_dir():
+        course_dirs = sorted(p for p in courses_dir.glob("*") if p.is_dir() and (p / "modules").is_dir())
+    else:
+        course_dirs = [repo_root] if (repo_root / "modules").is_dir() else []
 
-    mod_dirs = sorted(p for p in modules_dir.glob("[0-9]*_*") if p.is_dir()) if modules_dir.is_dir() else []
-    lesson_count = sum(
-        len([p for p in m.glob("[0-9][0-9]-*.md") if not p.name.startswith("00-")])
-        for m in mod_dirs
-    )
-    app_dir = modules_dir / "appendices"
-    app_count = len(list(app_dir.glob("*.md"))) if app_dir.is_dir() else 0
+    mod_count = 0
+    lesson_count = 0
+    app_count = 0
+    for cdir in course_dirs:
+        mdir = cdir / "modules"
+        mods = sorted(p for p in mdir.glob("[0-9]*_*") if p.is_dir())
+        mod_count += len(mods)
+        lesson_count += sum(
+            len([p for p in m.glob("[0-9][0-9]-*.md") if not p.name.startswith("00-")])
+            for m in mods
+        )
+        adir = mdir / "appendices"
+        if adir.is_dir():
+            app_count += len(list(adir.glob("*.md")))
 
     warnings: list[str] = []
 
@@ -83,8 +94,8 @@ def main() -> int:
     )
 
     user_md = (
-        f"**Course Workspace Ready** — {len(mod_dirs)} modules, {lesson_count} lessons, {app_count} appendices "
-        f"| Model: `{model_name}`\n"
+        f"**Course Workspace Ready** — {len(course_dirs)} course(s), {mod_count} modules, "
+        f"{lesson_count} lessons, {app_count} appendices | Model: `{model_name}`\n"
         f"- **Status:** {status_line}\n"
         f"- **Workspace skills:** `format-module`, `format-appendices`, `update-external-resources`"
     )

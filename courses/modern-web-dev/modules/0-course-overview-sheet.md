@@ -27,7 +27,7 @@ This is a self-paced course that takes you from an empty folder to a real web ap
 The course is divided into modules, and each module into short lessons. Every lesson follows the same pattern: what you'll learn, the steps, an "If something goes wrong" table, a "Check yourself" list, and a note on what's next. You work at your own pace, on macOS (Terminal) or Windows (PowerShell).
 
 ## Your instructor
-<img src="../images/cafe_dumonde.jpeg" alt="Alt text" width="300" />
+<img src="../../../shared/images/cafe_dumonde.jpeg" alt="Alt text" width="300" />
 
 **Charles Burrell** is a US Navy veteran with a degree in Informatics from the University of Washington. Over 20 years he has worked at more than half a dozen companies, and he built this course to share what he has learned along the way.
 
@@ -133,6 +133,8 @@ Stuck? Please ask. Everyone gets stuck, and a good question is the fastest way o
 - **[Module 11: Google Cloud foundations](11_google_cloud/00-overview.md)**
   - [Lesson 11.1: The big picture](11_google_cloud/01-big_picture.md)
   - [Lesson 11.2: Projects, billing and APIs](11_google_cloud/02-billing_and_apis.md)
+  - [Lesson 11.3: IAM and service accounts](11_google_cloud/03-iam_and_service_accounts.md)
+  - [Lesson 11.4: Artifact Registry and Cloud Run](11_google_cloud/04-artifact_registry_and_cloud_run.md)
 - **Appendices**
   - [Appendix A: TaskTrail Specification](appendices/appendix-a-tasktrail-spec.md)
   - [Appendix B: Install Reference](appendices/appendix-b-install-reference.md)

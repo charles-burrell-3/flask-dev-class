@@ -383,30 +383,25 @@ def verify_appendices(
     return errors
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Add Course Overview nav tables to appendices, reformat tables, and refresh the main TOC."
-    )
-    parser.add_argument(
-        "files",
-        nargs="*",
-        help="Optional specific appendix file(s) to format (defaults to all *.md in modules/appendices/)",
-    )
-    parser.add_argument(
-        "--appendices-dir",
-        default="modules/appendices",
-        help="Path to the appendices directory (default: modules/appendices)",
-    )
-    parser.add_argument("--check", action="store_true", help="Verify only; exit non-zero if changes or errors exist")
-    args = parser.parse_args()
+def discover_appendices_dirs(course: str | None, explicit_dir: str | None) -> list[Path]:
+    if explicit_dir:
+        return [Path(explicit_dir).resolve()]
+    if course:
+        return [(Path("courses") / course / "modules" / "appendices").resolve()]
+    found = sorted(p.resolve() for p in Path("courses").glob("*/modules/appendices") if p.is_dir())
+    if found:
+        return found
+    return [Path("modules/appendices").resolve()]
 
-    appendices_dir = Path(args.appendices_dir).resolve()
-    targets = resolve_targets(args.files, appendices_dir)
+
+def process_appendices_dir(appendices_dir: Path, raw_files: list[str], check_only: bool) -> int:
+    targets = resolve_targets(raw_files, appendices_dir)
     if not targets:
         print(f"No appendix files found in {appendices_dir}", file=sys.stderr)
         return 1
 
     modules_root = targets[0].parent.parent
+    course_label = modules_root.parent.name if modules_root.parent.parent.name == "courses" else modules_root.name
     main_overview = (modules_root / "0-course-overview-sheet.md").resolve()
     nav = build_appendix_nav_table()
     changed_files: list[str] = []
@@ -417,7 +412,7 @@ def main() -> int:
         updated = reformat_tables_in_text(updated, ap.name)
         if updated != orig:
             changed_files.append(ap.name)
-            if not args.check:
+            if not check_only:
                 ap.write_text(updated, encoding="utf-8")
 
     if main_overview.is_file():
@@ -425,28 +420,68 @@ def main() -> int:
         main_updated = update_main_overview_toc(modules_root, main_overview)
         if main_updated != main_orig:
             changed_files.append(main_overview.name)
-            if not args.check:
+            if not check_only:
                 main_overview.write_text(main_updated, encoding="utf-8")
 
     errors = verify_appendices(targets, modules_root, main_overview)
-    if args.check:
+    if check_only:
         if changed_files:
-            print(f"Would modify {len(changed_files)} file(s): {', '.join(changed_files)}")
+            print(f"[{course_label}] Would modify {len(changed_files)} file(s): {', '.join(changed_files)}")
         if errors:
             for err in errors:
-                print(f"ERROR: {err}", file=sys.stderr)
+                print(f"[{course_label}] ERROR: {err}", file=sys.stderr)
         if changed_files or errors:
             return 1
-        print(f"OK: {len(targets)} appendix file(s) and main overview TOC passed all checks.")
+        print(f"OK [{course_label}]: {len(targets)} appendix file(s) and main overview TOC passed all checks.")
         return 0
 
-    print(f"Formatted {len(targets)} appendix file(s): {len(changed_files)} file(s) updated.")
+    print(f"Formatted [{course_label}] {len(targets)} appendix file(s): {len(changed_files)} file(s) updated.")
     if errors:
         for err in errors:
-            print(f"ERROR: {err}", file=sys.stderr)
+            print(f"[{course_label}] ERROR: {err}", file=sys.stderr)
         return 1
-    print(f"Verified {len(targets)} appendix file(s) and main overview TOC: 0 errors.")
+    print(f"Verified [{course_label}] {len(targets)} appendix file(s) and main overview TOC: 0 errors.")
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Add Course Overview nav tables to appendices, reformat tables, and refresh the main TOC."
+    )
+    parser.add_argument(
+        "files",
+        nargs="*",
+        help="Optional specific appendix file(s) to format (defaults to all *.md in each course's modules/appendices/)",
+    )
+    parser.add_argument(
+        "--course",
+        default=None,
+        help="Optional course folder name under courses/ (e.g. modern-web-dev)",
+    )
+    parser.add_argument(
+        "--appendices-dir",
+        default=None,
+        help="Optional explicit path to an appendices directory",
+    )
+    parser.add_argument("--check", action="store_true", help="Verify only; exit non-zero if changes or errors exist")
+    args = parser.parse_args()
+
+    # If explicit file paths were provided without --appendices-dir/--course, group by parent dir
+    if args.files and not args.appendices_dir and not args.course and all(Path(f).is_file() for f in args.files):
+        by_dir: dict[Path, list[str]] = {}
+        for f in args.files:
+            p = Path(f).resolve()
+            by_dir.setdefault(p.parent, []).append(str(p))
+        rc = 0
+        for d, flist in sorted(by_dir.items()):
+            rc |= process_appendices_dir(d, flist, args.check)
+        return rc
+
+    dirs = discover_appendices_dirs(args.course, args.appendices_dir)
+    rc = 0
+    for d in dirs:
+        rc |= process_appendices_dir(d, args.files, args.check)
+    return rc
 
 
 if __name__ == "__main__":

@@ -10,14 +10,18 @@ description: >-
 
 # Update External Resources Appendix
 
-Keeps `modules/appendices/appendix-e-external-resources.md` (*Appendix E: External Resources Reference*) up to date whenever new external links, libraries, tools, CDNs, or services are added anywhere in the course.
+Keeps `courses/<course>/modules/appendices/appendix-e-external-resources.md` (*Appendix E: External Resources Reference*) up to date whenever new external links, libraries, tools, CDNs, or services are added anywhere in a course.
 
 ## Procedure
 
 1. **Audit the course for untracked external resources:**
 
    ```bash
+   # Audit all courses under courses/*/
    .venv/bin/python3 .agents/skills/update-external-resources/scripts/audit_external_resources.py
+
+   # Or audit a specific course
+   .venv/bin/python3 .agents/skills/update-external-resources/scripts/audit_external_resources.py --course modern-web-dev
    ```
 
    Helper script: [audit_external_resources.py](./scripts/audit_external_resources.py)
@@ -50,7 +54,7 @@ Keeps `modules/appendices/appendix-e-external-resources.md` (*Appendix E: Extern
 4. **Format the appendix and refresh the main TOC** using the `format-appendices` skill script:
 
    ```bash
-   .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py modules/appendices/appendix-e-external-resources.md
+   .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py courses/<course>/modules/appendices/appendix-e-external-resources.md
    ```
 
 5. **Verify complete coverage and formatting:**

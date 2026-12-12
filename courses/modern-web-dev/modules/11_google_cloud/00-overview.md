@@ -49,15 +49,15 @@ By the end of this module you'll be able to:
 
 ## The lessons
 
-| Lesson | Topic | You'll install |
-| --- | --- | --- |
-| 11.1 | The big picture: TaskTrail's architecture on Google Cloud | Nothing |
-| 11.2 | Projects, billing and APIs (manual setup) | Google Cloud CLI (`gcloud`) |
-| 11.3 | IAM and service accounts | Nothing |
-| 11.4 | Artifact Registry and Cloud Run | Nothing |
-| 11.5 | Cloud SQL and Secret Manager | Nothing |
-| 11.6 | Cloud Build and GitHub (manual setup) | Nothing |
-| 11.7 | The setup checklist, and the handoff to Terraform | Nothing |
+| Lesson | Topic                                                                          | You'll install              |
+|--------|--------------------------------------------------------------------------------|-----------------------------|
+| 11.1   | [The big picture: TaskTrail's architecture on Google Cloud](01-big_picture.md) | Nothing                     |
+| 11.2   | [Projects, billing and APIs (manual setup)](02-billing_and_apis.md)            | Google Cloud CLI (`gcloud`) |
+| 11.3   | [IAM and service accounts](03-iam_and_service_accounts.md)                     | Nothing                     |
+| 11.4   | [Artifact Registry and Cloud Run](04-artifact_registry_and_cloud_run.md)       | Nothing                     |
+| 11.5   | Cloud SQL and Secret Manager                                                   | Nothing                     |
+| 11.6   | Cloud Build and GitHub (manual setup)                                          | Nothing                     |
+| 11.7   | The setup checklist, and the handoff to Terraform                              | Nothing                     |
 
 Work through them in order. This module ends with the tag **`checkpoint-11`**, which marks a project that's ready for Terraform to take over.
 
@@ -76,15 +76,15 @@ git switch -c module-11
 Each lesson has two parts: **what it is** (the idea, with a picture where one helps, and how it fits TaskTrail) and, where one is needed, **what you do by hand** (the manual
 steps, in the console and with `gcloud`). Here's where the manual steps fall:
 
-| Manual step | Lesson | Why it can't be automated |
-| --- | --- | --- |
-| Create or choose a Google account, and add a payment method to a billing account | 11.2 | It's your identity and your money |
-| Create the project, and link billing | 11.2 | Terraform needs a project to exist before it can run |
-| Set a budget alert | 11.2 | You want it in place *before* anything costs money |
-| Install `gcloud`, and sign in | 11.2 | The tools need credentials to start with |
-| Enable the handful of APIs Terraform needs to bootstrap itself | 11.2 | Terraform can't enable the API it needs in order to enable APIs |
-| Authorize Cloud Build to use your GitHub repository | 11.6 | It's an interactive consent on GitHub's website, and Google documents that the app must be installed by hand |
-| Create a storage bucket for Terraform's state | 11.7 | Terraform has to keep its notes somewhere before it can create anything |
+| Manual step                                                                      | Lesson | Why it can't be automated                                                                                    |
+|----------------------------------------------------------------------------------|--------|--------------------------------------------------------------------------------------------------------------|
+| Create or choose a Google account, and add a payment method to a billing account | 11.2   | It's your identity and your money                                                                            |
+| Create the project, and link billing                                             | 11.2   | Terraform needs a project to exist before it can run                                                         |
+| Set a budget alert                                                               | 11.2   | You want it in place *before* anything costs money                                                           |
+| Install `gcloud`, and sign in                                                    | 11.2   | The tools need credentials to start with                                                                     |
+| Enable the handful of APIs Terraform needs to bootstrap itself                   | 11.2   | Terraform can't enable the API it needs in order to enable APIs                                              |
+| Authorize Cloud Build to use your GitHub repository                              | 11.6   | It's an interactive consent on GitHub's website, and Google documents that the app must be installed by hand |
+| Create a storage bucket for Terraform's state                                    | 11.7   | Terraform has to keep its notes somewhere before it can create anything                                      |
 
 Everything else (the registry, the database, the secrets, the Cloud Run service, the service accounts, the build trigger) comes from Terraform.
 
@@ -100,13 +100,13 @@ They follow three rules:
 
 What they cover:
 
-| Lesson | Optional hands-on |
-| --- | --- |
-| 11.2 | A tour of the console: the project, billing, the API library, and the cost reports |
-| 11.3 | Create a throwaway service account, give it a role, look at it in IAM, and delete it |
-| 11.4 | Create an Artifact Registry repository, push the `tasktrail` image to it, run it on Cloud Run, open its address, and delete both |
-| 11.5 | Create a secret in Secret Manager, read it back with `gcloud`, and delete it. Look at the Cloud SQL creation page *without* creating anything |
-| 11.6 | Look at a build in Cloud Build's history, and read a build config file, without setting up a trigger |
+| Lesson | Optional hands-on                                                                                                                             |
+|--------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| 11.2   | A tour of the console: the project, billing, the API library, and the cost reports                                                            |
+| 11.3   | Create a throwaway service account, give it a role, look at it in IAM, and delete it                                                          |
+| 11.4   | Create an Artifact Registry repository, push the `tasktrail` image to it, run it on Cloud Run, open its address, and delete both              |
+| 11.5   | Create a secret in Secret Manager, read it back with `gcloud`, and delete it. Look at the Cloud SQL creation page *without* creating anything |
+| 11.6   | Look at a build in Cloud Build's history, and read a build config file, without setting up a trigger                                          |
 
 ## Ideas to carry through the module
 

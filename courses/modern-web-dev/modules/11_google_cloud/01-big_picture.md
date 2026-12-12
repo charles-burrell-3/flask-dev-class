@@ -1,3 +1,6 @@
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.2 →](02-billing_and_apis.md) |
+|:----------------------------------|:------------------------------------------------:|----------------------------------------------:|
+
 # Lesson 11.1: The big picture
 
 ## What you'll learn
@@ -33,7 +36,7 @@ So we'll start with the whole thing, and then spend the rest of the module zoomi
 
 Here's TaskTrail on Google Cloud. Take a minute with it before you read on. Follow the arrows with your finger.
 
-![TaskTrail's architecture on Google Cloud: a user's browser reaches a Cloud Run service, which talks to Cloud SQL and Secret Manager. A git push to GitHub triggers Cloud Build, which pushes an image to Artifact Registry and deploys it to Cloud Run.](../../images/architecture.svg)
+![TaskTrail's architecture on Google Cloud: a user's browser reaches a Cloud Run service, which talks to Cloud SQL and Secret Manager. A git push to GitHub triggers Cloud Build, which pushes an image to Artifact Registry and deploys it to Cloud Run.](../../images/architecture.png)
 
 A few things to notice straight away:
 
@@ -167,13 +170,13 @@ The answers are just below, so cover them up and try first.
 
 **What breaks?**
 
-| #   | What goes wrong                   | Where                         | What you'd notice                                                                                                                                           |
-|-----|-----------------------------------|-------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1   | Wrong database password           | Arrow 2 (and arrow 3's value) | The site loads, but pages that use the database fail with an authentication error in the logs                                                               |
-| 2   | Missing **Cloud SQL Client** role | Arrow 2                       | The container starts, but connecting to the database is refused as a permissions error                                                                      |
-| 3   | Typo in `Dockerfile`              | Arrow B                       | The build fails in Cloud Build. Nothing is deployed, so users still see the *previous* revision, which is the safe outcome                                  |
-| 4   | Not allowed to deploy             | Arrow C                       | The build succeeds and the image reaches the registry, but no new revision appears. The old version keeps running                                           |
-| 5   | Port mismatch                     | Arrow 1                       | Cloud Run starts the container but can't reach your app, so the new revision never becomes healthy. This is the cloud version of Lesson 10.3's "wrong port" |
+| # | What goes wrong                   | Where                         | What you'd notice                                                                                                                                           |
+|---|-----------------------------------|-------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1 | Wrong database password           | Arrow 2 (and arrow 3's value) | The site loads, but pages that use the database fail with an authentication error in the logs                                                               |
+| 2 | Missing **Cloud SQL Client** role | Arrow 2                       | The container starts, but connecting to the database is refused as a permissions error                                                                      |
+| 3 | Typo in `Dockerfile`              | Arrow B                       | The build fails in Cloud Build. Nothing is deployed, so users still see the *previous* revision, which is the safe outcome                                  |
+| 4 | Not allowed to deploy             | Arrow C                       | The build succeeds and the image reaches the registry, but no new revision appears. The old version keeps running                                           |
+| 5 | Port mismatch                     | Arrow 1                       | Cloud Run starts the container but can't reach your app, so the new revision never becomes healthy. This is the cloud version of Lesson 10.3's "wrong port" |
 
 **Where would it go?** In **Secret Manager**, as a new secret. The **runtime service account** would need permission to read it (the Secret Accessor role, on that secret). The
 key never goes in the image, in Git or in `.env.example`.
@@ -271,3 +274,6 @@ git push -u origin module-11
 
 In **Lesson 11.2** you start building. You'll create your Google Cloud **project**, link **billing**, and set a **budget alert** so a mistake can't turn into a surprise
 bill. Then you'll install the **`gcloud`** command-line tool, sign in, and enable the handful of **APIs** that Terraform needs to get started.
+
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.2 →](02-billing_and_apis.md) |
+|:----------------------------------|:------------------------------------------------:|----------------------------------------------:|

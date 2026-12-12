@@ -1,3 +1,6 @@
+| [← Previous: Lesson 11.1](01-big_picture.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.3 →](03-iam_and_service_accounts.md) |
+|:---------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------------------:|
+
 # Lesson 11.2: Projects, billing and APIs
 
 ## What you'll learn
@@ -32,19 +35,19 @@ Make sure you're on your `module-11` branch.
 
 You've met these words in Lesson 11.1. Here's how they fit together.
 
-| Idea | What it is | A way to think about it |
-| --- | --- | --- |
-| **Project** | The container for your resources, permissions and settings | A folder that everything you build lives in |
-| **Billing account** | The payment method that pays for usage | The credit card behind the folder |
-| **API** | A service's front door. Each Google Cloud service is switched on or off, per project | A light switch for each service, in each project |
+| Idea                | What it is                                                                           | A way to think about it                          |
+|---------------------|--------------------------------------------------------------------------------------|--------------------------------------------------|
+| **Project**         | The container for your resources, permissions and settings                           | A folder that everything you build lives in      |
+| **Billing account** | The payment method that pays for usage                                               | The credit card behind the folder                |
+| **API**             | A service's front door. Each Google Cloud service is switched on or off, per project | A light switch for each service, in each project |
 
 A project has three names, and it's worth knowing which is which, because you'll use them differently:
 
-| Name | Example | Can you change it? |
-| --- | --- | --- |
-| **Project name** | `TaskTrail` | Yes. It's only a label for people |
-| **Project ID** | `tasktrail-charles-4821` | **No.** It's permanent and must be unique across *all* of Google Cloud. You'll type it in commands and Terraform files |
-| **Project number** | `123456789012` | No. Google assigns it. Some settings need it |
+| Name               | Example                  | Can you change it?                                                                                                     |
+|--------------------|--------------------------|------------------------------------------------------------------------------------------------------------------------|
+| **Project name**   | `TaskTrail`              | Yes. It's only a label for people                                                                                      |
+| **Project ID**     | `tasktrail-charles-4821` | **No.** It's permanent and must be unique across *all* of Google Cloud. You'll type it in commands and Terraform files |
+| **Project number** | `123456789012`           | No. Google assigns it. Some settings need it                                                                           |
 
 A project ID has 6 to 30 characters, may use lowercase letters, digits and hyphens, and must start with a letter. Because it can't be changed and has to be unique, pick something that's
 yours: a short version of the course name, your name or initials, and a few digits.
@@ -353,10 +356,10 @@ Every Google Cloud service in a project has to be switched on first. Terraform w
 gcloud services enable serviceusage.googleapis.com cloudresourcemanager.googleapis.com
 ```
 
-| API | Why Terraform needs it |
-| --- | --- |
-| `serviceusage.googleapis.com` | The **Service Usage API**. It's how APIs get switched on and off, which is exactly what Terraform will ask it to do |
-| `cloudresourcemanager.googleapis.com` | The **Cloud Resource Manager API**. It's how project settings and permissions are read and changed |
+| API                                   | Why Terraform needs it                                                                                              |
+|---------------------------------------|---------------------------------------------------------------------------------------------------------------------|
+| `serviceusage.googleapis.com`         | The **Service Usage API**. It's how APIs get switched on and off, which is exactly what Terraform will ask it to do |
+| `cloudresourcemanager.googleapis.com` | The **Cloud Resource Manager API**. It's how project settings and permissions are read and changed                  |
 
 This can take a minute. Check:
 
@@ -575,3 +578,6 @@ Google keeps a deleted project for a recovery period before removing it for good
 
 You have a project, a payment method, a budget alert and a way to sign in. Now it's time to decide *who is allowed to do what*. In **Lesson 11.3** you'll learn how **IAM** works
 (principals, roles and permissions), why software gets its own **service account**, and which accounts TaskTrail will need: one for the running app and one for Cloud Build.
+
+| [← Previous: Lesson 11.1](01-big_picture.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.3 →](03-iam_and_service_accounts.md) |
+|:---------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------------------:|

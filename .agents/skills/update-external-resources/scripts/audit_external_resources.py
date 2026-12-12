@@ -40,6 +40,8 @@ IGNORED_HOST_SUFFIXES = (
 
 IGNORED_PATH_SUBSTRINGS = (
     "your-username",
+    "abc123xyz",
+    "...",
     "<",
     ">",
 )
@@ -135,31 +137,38 @@ def scan_course(modules_dir: Path, appendix_path: Path) -> tuple[dict[str, list[
     return urls, packages
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Find external URLs and installed tools/packages missing from Appendix E."
-    )
-    parser.add_argument(
-        "--modules-dir",
-        default=str(DEFAULT_MODULES_DIR),
-        help="Path to the modules directory (default: modules)",
-    )
-    parser.add_argument(
-        "--appendix",
-        default=str(DEFAULT_APPENDIX),
-        help="Path to the external resources appendix (default: modules/appendices/appendix-e-external-resources.md)",
-    )
-    parser.add_argument(
-        "--check",
-        action="store_true",
-        help="Exit non-zero if any untracked external URLs or installed packages are found",
-    )
-    args = parser.parse_args()
+def discover_course_targets(
+    course: str | None,
+    modules_dir_arg: str | None,
+    appendix_arg: str | None,
+) -> list[tuple[str, Path, Path]]:
+    if modules_dir_arg or appendix_arg:
+        mdir = Path(modules_dir_arg or "modules").resolve()
+        ap = Path(appendix_arg).resolve() if appendix_arg else (mdir / "appendices/appendix-e-external-resources.md").resolve()
+        label = mdir.parent.name if mdir.parent.parent.name == "courses" else mdir.name
+        return [(label, mdir, ap)]
 
-    modules_dir = Path(args.modules_dir).resolve()
-    appendix_path = Path(args.appendix).resolve()
+    if course:
+        mdir = (Path("courses") / course / "modules").resolve()
+        ap = (mdir / "appendices/appendix-e-external-resources.md").resolve()
+        return [(course, mdir, ap)]
+
+    targets: list[tuple[str, Path, Path]] = []
+    for cdir in sorted(p for p in Path("courses").glob("*") if p.is_dir()):
+        mdir = (cdir / "modules").resolve()
+        ap = (mdir / "appendices/appendix-e-external-resources.md").resolve()
+        if mdir.is_dir() and ap.is_file():
+            targets.append((cdir.name, mdir, ap))
+    if targets:
+        return targets
+
+    mdir = DEFAULT_MODULES_DIR.resolve()
+    return [(mdir.name, mdir, DEFAULT_APPENDIX.resolve())]
+
+
+def audit_single_course(label: str, modules_dir: Path, appendix_path: Path, check_only: bool) -> int:
     if not appendix_path.is_file():
-        print(f"ERROR: Appendix file not found: {appendix_path}", file=sys.stderr)
+        print(f"[{label}] ERROR: Appendix file not found: {appendix_path}", file=sys.stderr)
         return 1
 
     appendix_text = appendix_path.read_text(encoding="utf-8")
@@ -181,26 +190,59 @@ def main() -> int:
 
     if not missing_urls and not missing_packages:
         print(
-            f"OK: {appendix_path.name} covers all {len(found_urls)} external URL(s) "
+            f"OK [{label}]: {appendix_path.name} covers all {len(found_urls)} external URL(s) "
             f"and {len(found_packages)} installed tool/package reference(s)."
         )
         return 0
 
     if missing_urls:
-        print(f"Missing external URLs ({len(missing_urls)}):")
+        print(f"[{label}] Missing external URLs ({len(missing_urls)}):")
         for url, locs in missing_urls:
             sample = ", ".join(locs[:3])
             extra = f" (+{len(locs) - 3} more)" if len(locs) > 3 else ""
             print(f"  - {url}  [{sample}{extra}]")
 
     if missing_packages:
-        print(f"Missing installed tools/packages ({len(missing_packages)}):")
+        print(f"[{label}] Missing installed tools/packages ({len(missing_packages)}):")
         for pkg, locs in missing_packages:
             sample = ", ".join(locs[:3])
             extra = f" (+{len(locs) - 3} more)" if len(locs) > 3 else ""
             print(f"  - {pkg}  [{sample}{extra}]")
 
-    return 1 if args.check else 0
+    return 1 if check_only else 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Find external URLs and installed tools/packages missing from Appendix E."
+    )
+    parser.add_argument(
+        "--course",
+        default=None,
+        help="Optional course folder name under courses/ (e.g. modern-web-dev)",
+    )
+    parser.add_argument(
+        "--modules-dir",
+        default=None,
+        help="Optional explicit path to a modules directory",
+    )
+    parser.add_argument(
+        "--appendix",
+        default=None,
+        help="Optional explicit path to the external resources appendix",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Exit non-zero if any untracked external URLs or installed packages are found",
+    )
+    args = parser.parse_args()
+
+    targets = discover_course_targets(args.course, args.modules_dir, args.appendix)
+    rc = 0
+    for label, mdir, ap in targets:
+        rc |= audit_single_course(label, mdir, ap, args.check)
+    return rc
 
 
 if __name__ == "__main__":

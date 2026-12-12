@@ -165,6 +165,12 @@ def resolve_module_dir(arg: str) -> Path:
     p = Path(arg)
     if p.is_dir():
         return p.resolve()
+    course_matches = sorted(m for m in Path("courses").glob(f"*/modules/{arg}") if m.is_dir())
+    if len(course_matches) == 1:
+        return course_matches[0].resolve()
+    if len(course_matches) > 1:
+        opts = ", ".join(m.as_posix() for m in course_matches)
+        raise ValueError(f"Ambiguous module name '{arg}'; specify full path: {opts}")
     alt = Path("modules") / arg
     if alt.is_dir():
         return alt.resolve()

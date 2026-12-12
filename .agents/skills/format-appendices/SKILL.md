@@ -11,7 +11,7 @@ description: >-
 
 # Format Course Appendices
 
-Applies consistent back-navigation links, Markdown table formatting, and main TOC synchronization to appendix files under `modules/appendices/`.
+Applies consistent back-navigation links, Markdown table formatting, and main TOC synchronization to appendix files under `courses/<course>/modules/appendices/`.
 
 ## What This Skill Applies
 
@@ -28,14 +28,17 @@ Applies consistent back-navigation links, Markdown table formatting, and main TO
 
 ## Procedure
 
-1. **Run the formatting script** on all appendices (or pass one or more specific appendix filenames/paths):
+1. **Run the formatting script** on all courses' appendices (or pass `--course <slug>` or specific appendix paths):
 
    ```bash
-   # Format all appendices
+   # Format appendices across all courses under courses/*/modules/appendices/
    .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py
 
+   # Or format a single course's appendices
+   .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py --course modern-web-dev
+
    # Or format specific newly added appendix file(s)
-   .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py modules/appendices/appendix-d-troubleshooting.md
+   .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py courses/modern-web-dev/modules/appendices/appendix-f-gcp-us-regions.md
    ```
 
    Helper script: [format_appendices.py](./scripts/format_appendices.py)

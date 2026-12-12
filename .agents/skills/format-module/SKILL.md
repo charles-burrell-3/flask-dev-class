@@ -14,7 +14,7 @@ description: >-
 
 # Format Course Module
 
-Applies consistent navigation, table-of-contents links, and Markdown table formatting to a single course module directory (e.g., `modules/10_docker`).
+Applies consistent navigation, table-of-contents links, and Markdown table formatting to a single course module directory (e.g., `courses/modern-web-dev/modules/10_docker`).
 
 ## What This Skill Applies
 
@@ -44,10 +44,10 @@ Applies consistent navigation, table-of-contents links, and Markdown table forma
 
 ## Procedure
 
-1. **Run the formatting script** on the target module (accepts `modules/<dir>` or `<dir>`):
+1. **Run the formatting script** on the target module (accepts `courses/<course>/modules/<dir>` or `<dir>` when unique):
 
    ```bash
-   .venv/bin/python3 .agents/skills/format-module/scripts/format_module.py <module_dir>
+   .venv/bin/python3 .agents/skills/format-module/scripts/format_module.py courses/<course>/modules/<module_dir>
    ```
 
    Helper script: [format_module.py](./scripts/format_module.py)
