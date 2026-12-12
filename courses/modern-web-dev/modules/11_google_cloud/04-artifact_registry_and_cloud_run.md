@@ -1,6 +1,3 @@
-| [← Previous: Lesson 11.3](03-iam_and_service_accounts.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
-
 # Lesson 11.4: Artifact Registry and Cloud Run
 
 ## What you'll learn
@@ -225,6 +222,33 @@ docker build --platform linux/amd64 -t YOUR_REGION-docker.pkg.dev/YOUR_PROJECT_I
 
 Use your own region and project ID. The image name is the full path you learned above.
 
+**A shortcut: a Makefile target.** That command is long, and you'll type it again in later modules. Add this to your `Makefile`, with a real Tab before each command line, not spaces:
+
+```makefile
+TAG ?= v1
+IMAGE = $(REGION)-docker.pkg.dev/$(PROJECT)/tasktrail/web:$(TAG)
+
+docker-build-amd64:
+	$(if $(REGION),,$(error Set REGION and PROJECT, for example: make docker-build-amd64 REGION=us-central1 PROJECT=my-project-id))
+	$(if $(PROJECT),,$(error Set REGION and PROJECT, for example: make docker-build-amd64 REGION=us-central1 PROJECT=my-project-id))
+	docker build --platform linux/amd64 -t $(IMAGE) .
+```
+
+Run it by giving your own values on the command line:
+
+```
+make docker-build-amd64 REGION=YOUR_REGION PROJECT=YOUR_PROJECT_ID
+```
+
+What it does:
+
+- **`--platform linux/amd64`** builds for the processor Cloud Run uses, whatever your own computer is.
+- **`$(IMAGE)`** puts together the full image path from the pieces you learned above. `TAG` defaults to `v1`, and you can change it with `TAG=v2`.
+- **The two `$(if ...)` lines** stop the build with a clear message if you forget `REGION` or `PROJECT`, instead of building an image with a broken name.
+- **Why the values aren't written into the file:** your repository is public, and your project ID identifies your account (Lesson 11.2). Passing them on the command line keeps them out of the `Makefile`.
+
+This target only *builds*. You still push with the `docker push` command in the next step. The image it makes has the same name you'd get from the longer command, so the rest of the lesson works unchanged.
+
 ### 5. Push it
 
 ```
@@ -267,12 +291,12 @@ gcloud run deploy tasktrail \
 
 What each setting does:
 
-| Flag                      | Why                                                                                            |
-|---------------------------|------------------------------------------------------------------------------------------------|
-| `--port=8000`             | Cloud Run talks to port 8000 instead of the default 8080                                       |
-| `--allow-unauthenticated` | Makes the service public: the `allUsers` binding from this lesson                              |
-| `--max-instances=1`       | The safety cap                                                                                 |
-| `--set-env-vars`          | `TASKTRAIL_ENV=production` picks the production settings, and `SECRET_KEY` satisfies the check |
+| Flag | Why |
+| --- | --- |
+| `--port=8000` | Cloud Run talks to port 8000 instead of the default 8080 |
+| `--allow-unauthenticated` | Makes the service public: the `allUsers` binding from this lesson |
+| `--max-instances=1` | The safety cap |
+| `--set-env-vars` | `TASKTRAIL_ENV=production` picks the production settings, and `SECRET_KEY` satisfies the check |
 
 `gcloud` may ask to confirm the region, or whether to allow unauthenticated access, so answer yes. A few moments later it prints a **Service URL**.
 
@@ -371,22 +395,24 @@ git push
 
 ## If something goes wrong
 
-| What you see                                                                                | Likely cause                                                       | What to do                                                                                                                      |
-|---------------------------------------------------------------------------------------------|--------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
-| `API [artifactregistry.googleapis.com] not enabled`                                         | The API isn't switched on                                          | `gcloud services enable artifactregistry.googleapis.com run.googleapis.com`                                                     |
-| `docker push` says `denied` or `unauthorized`                                               | Docker isn't signed in to the registry                             | Run `gcloud auth configure-docker YOUR_REGION-docker.pkg.dev` again. Check the region matches the one in the image name         |
-| `name unknown: Repository "tasktrail" not found`                                            | The repository doesn't exist, or the region or project ID is wrong | `gcloud artifacts repositories list`, and check the image path spelling                                                         |
-| The image path looks wrong                                                                  | A piece is missing                                                 | It must be `REGION-docker.pkg.dev/PROJECT_ID/REPOSITORY/IMAGE:TAG`. Compare yours piece by piece                                |
-| `exec format error` in the logs, or the revision won't start                                | The image was built for `arm64` (Apple silicon)                    | Rebuild with `--platform linux/amd64`, push again, and redeploy                                                                 |
-| `Container failed to start and listen on the port defined by the PORT environment variable` | The port is wrong, or the server only listens on `localhost`       | Redeploy with `--port=8000`. Check the Dockerfile still has `--host 0.0.0.0`                                                    |
-| The revision starts, then stops straight away                                               | The app crashed on startup                                         | `gcloud run services logs read tasktrail --region=YOUR_REGION`. A `SECRET_KEY is not set` message means the variable is missing |
-| `Permission denied` on `run deploy`                                                         | You aren't signed in as the project's owner                        | `gcloud auth list`, `gcloud config list`                                                                                        |
-| The page loads, but registering or logging in fails                                         | There's no database yet                                            | Expected. Lesson 11.5 adds one                                                                                                  |
-| `403 Forbidden` when opening the URL                                                        | The service isn't public                                           | Redeploy with `--allow-unauthenticated`. If an organisation policy blocks it, you'll see an error saying so                     |
-| The first request is slow                                                                   | A cold start                                                       | Normal when the service has scaled to zero. Don't pay for a minimum instance just for this                                      |
-| I can't see the service in the console                                                      | The wrong project or region is selected                            | Check the project selector at the top of the console                                                                            |
-| `gcloud run services delete` says the service isn't found                                   | It's already deleted, or the wrong region                          | `gcloud run services list --region=YOUR_REGION`                                                                                 |
-| I'm worried I left something running                                                        | A forgotten service or repository                                  | `gcloud run services list` and `gcloud artifacts repositories list` should both be empty                                        |
+| What you see | Likely cause | What to do |
+| --- | --- | --- |
+| `API [artifactregistry.googleapis.com] not enabled` | The API isn't switched on | `gcloud services enable artifactregistry.googleapis.com run.googleapis.com` |
+| `docker push` says `denied` or `unauthorized` | Docker isn't signed in to the registry | Run `gcloud auth configure-docker YOUR_REGION-docker.pkg.dev` again. Check the region matches the one in the image name |
+| `name unknown: Repository "tasktrail" not found` | The repository doesn't exist, or the region or project ID is wrong | `gcloud artifacts repositories list`, and check the image path spelling |
+| The image path looks wrong | A piece is missing | It must be `REGION-docker.pkg.dev/PROJECT_ID/REPOSITORY/IMAGE:TAG`. Compare yours piece by piece |
+| `exec format error` in the logs, or the revision won't start | The image was built for `arm64` (Apple silicon) | Rebuild with `make docker-build-amd64 ...` (or `--platform linux/amd64`), push again, and redeploy |
+| `Makefile:...: *** missing separator` | The recipe lines start with spaces instead of a Tab | Replace the leading spaces with one real Tab |
+| `*** Set REGION and PROJECT ...` | You ran the target without the two values | Add `REGION=... PROJECT=...` to the command |
+| `Container failed to start and listen on the port defined by the PORT environment variable` | The port is wrong, or the server only listens on `localhost` | Redeploy with `--port=8000`. Check the Dockerfile still has `--host 0.0.0.0` |
+| The revision starts, then stops straight away | The app crashed on startup | `gcloud run services logs read tasktrail --region=YOUR_REGION`. A `SECRET_KEY is not set` message means the variable is missing |
+| `Permission denied` on `run deploy` | You aren't signed in as the project's owner | `gcloud auth list`, `gcloud config list` |
+| The page loads, but registering or logging in fails | There's no database yet | Expected. Lesson 11.5 adds one |
+| `403 Forbidden` when opening the URL | The service isn't public | Redeploy with `--allow-unauthenticated`. If an organisation policy blocks it, you'll see an error saying so |
+| The first request is slow | A cold start | Normal when the service has scaled to zero. Don't pay for a minimum instance just for this |
+| I can't see the service in the console | The wrong project or region is selected | Check the project selector at the top of the console |
+| `gcloud run services delete` says the service isn't found | It's already deleted, or the wrong region | `gcloud run services list --region=YOUR_REGION` |
+| I'm worried I left something running | A forgotten service or repository | `gcloud run services list` and `gcloud artifacts repositories list` should both be empty |
 
 ## Check yourself
 
@@ -406,6 +432,3 @@ git push
 
 The app has somewhere to run, but nothing to remember with. In **Lesson 11.5** you'll meet **Cloud SQL**, Google's managed PostgreSQL, and **Secret Manager**, and see how the Cloud Run service reaches the database through the `/cloudsql` socket
 without the database being exposed to the world. You'll also decide the instance size and cost, and learn why a small paid instance is a better plan than the free trial.
-
-| [← Previous: Lesson 11.3](03-iam_and_service_accounts.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
