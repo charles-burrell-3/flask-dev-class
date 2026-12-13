@@ -1,3 +1,6 @@
+| [← Previous: Lesson 11.4](04-artifact_registry_and_cloud_run.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.6 →](06-cloud_build_and_github.md) |
+|:-----------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------------:|
+
 # Lesson 11.5: Cloud SQL and Secret Manager
 
 ## What you'll learn
@@ -396,3 +399,6 @@ git push
 
 One piece is left in the diagram: the whole left-hand side, where a `git push` turns into a running service. In **Lesson 11.6** you'll learn about **Cloud Build** and its **triggers**, and then do the **second manual step** of the module: authorising Google Cloud to
 read your GitHub repository by installing the Cloud Build GitHub App and creating a connection. It's a consent screen that no script can click for you, which is exactly why it's done by hand.
+
+| [← Previous: Lesson 11.4](04-artifact_registry_and_cloud_run.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.6 →](06-cloud_build_and_github.md) |
+|:-----------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------------:|

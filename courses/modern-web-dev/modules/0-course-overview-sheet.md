@@ -135,6 +135,9 @@ Stuck? Please ask. Everyone gets stuck, and a good question is the fastest way o
   - [Lesson 11.2: Projects, billing and APIs](11_google_cloud/02-billing_and_apis.md)
   - [Lesson 11.3: IAM and service accounts](11_google_cloud/03-iam_and_service_accounts.md)
   - [Lesson 11.4: Artifact Registry and Cloud Run](11_google_cloud/04-artifact_registry_and_cloud_run.md)
+  - [Lesson 11.5: Cloud SQL and Secret Manager](11_google_cloud/05-cloud_sql_and_secret_manager.md)
+  - [Lesson 11.6: Cloud Build and GitHub](11_google_cloud/06-cloud_build_and_github.md)
+  - [Lesson 11.7: Setup checklist and handoff](11_google_cloud/07-review.md)
 - **Appendices**
   - [Appendix A: TaskTrail Specification](appendices/appendix-a-tasktrail-spec.md)
   - [Appendix B: Install Reference](appendices/appendix-b-install-reference.md)

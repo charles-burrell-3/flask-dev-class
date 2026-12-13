@@ -55,9 +55,9 @@ By the end of this module you'll be able to:
 | 11.2   | [Projects, billing and APIs (manual setup)](02-billing_and_apis.md)            | Google Cloud CLI (`gcloud`) |
 | 11.3   | [IAM and service accounts](03-iam_and_service_accounts.md)                     | Nothing                     |
 | 11.4   | [Artifact Registry and Cloud Run](04-artifact_registry_and_cloud_run.md)       | Nothing                     |
-| 11.5   | Cloud SQL and Secret Manager                                                   | Nothing                     |
-| 11.6   | Cloud Build and GitHub (manual setup)                                          | Nothing                     |
-| 11.7   | The setup checklist, and the handoff to Terraform                              | Nothing                     |
+| 11.5   | [Cloud SQL and Secret Manager](05-cloud_sql_and_secret_manager.md)             | Nothing                     |
+| 11.6   | [Cloud Build and GitHub (manual setup)](06-cloud_build_and_github.md)          | Nothing                     |
+| 11.7   | [The setup checklist, and the handoff to Terraform](07-review.md)              | Nothing                     |
 
 Work through them in order. This module ends with the tag **`checkpoint-11`**, which marks a project that's ready for Terraform to take over.
 
