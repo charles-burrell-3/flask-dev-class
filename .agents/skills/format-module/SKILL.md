@@ -14,7 +14,7 @@ description: >-
 
 # Format Course Module
 
-Applies consistent navigation, table-of-contents links, and Markdown table formatting to a single course module directory (e.g., `courses/modern-web-dev/modules/10_docker`).
+Applies consistent navigation, table-of-contents links, and Markdown table formatting to a single course module directory (e.g., `courses/modern-web-dev/modules/10-docker`).
 
 ## What This Skill Applies
 
@@ -30,7 +30,7 @@ Applies consistent navigation, table-of-contents links, and Markdown table forma
 3. **Reformat Tables (all `.md` files in the module)**
    - Aligns all column pipes and separator rows across every Markdown table in the module (matching PyCharm's `Reformat Table` style), skipping fenced code blocks and respecting escaped pipes (`\|`).
 4. **Main Course Overview TOC (`modules/0-course-overview-sheet.md`)**
-   - Regenerates the `## Table of Contents` section linking every module overview, every lesson in each module, and every appendix under `modules/appendices/`.
+   - Regenerates the `## Table of Contents` section linking every module overview, every lesson in each module, and every appendix under `courses/<course>/appendices/`.
 5. **Tag & `CHANGELOG.md` Compliance (any lesson that creates a Git tag)**
    - Verifies that every lesson running `git tag <tag>` also:
      - Instructs the learner to review commits since the previous tag (`git log <prev-tag>..HEAD --oneline`), add a `## [<tag>]` summary section to `CHANGELOG.md`, and commit & push `CHANGELOG.md` (on their feature branch before merging a PR to `main`).

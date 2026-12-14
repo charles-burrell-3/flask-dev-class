@@ -54,13 +54,17 @@ def main() -> int:
     app_count = 0
     for cdir in course_dirs:
         mdir = cdir / "modules"
-        mods = sorted(p for p in mdir.glob("[0-9]*_*") if p.is_dir())
+        mods = sorted(
+            p for p in mdir.iterdir() if p.is_dir() and p.name[0].isdigit() and ("_" in p.name or "-" in p.name)
+        )
         mod_count += len(mods)
         lesson_count += sum(
             len([p for p in m.glob("[0-9][0-9]-*.md") if not p.name.startswith("00-")])
             for m in mods
         )
-        adir = mdir / "appendices"
+        adir = cdir / "appendices"
+        if not adir.is_dir():
+            adir = mdir / "appendices"
         if adir.is_dir():
             app_count += len(list(adir.glob("*.md")))
 

@@ -1,54 +1,101 @@
-# Modern Web Application and Deployment
+# Modern Web Development with Python: Course Materials
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20Course%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/3H8EXZNKn)
-![Modules](https://img.shields.io/badge/Modules-0--11%20Available-2EA44F?style=for-the-badge)
-![Platforms](https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows-lightgrey?style=for-the-badge)
+This folder holds the instructor and student materials for a bootcamp course in
+modern web development. Students build one application, TaskTrail, from first
+route to deployed, containerized product. Every file is plain markdown written
+to convert cleanly to PDF.
 
-![Python](https://img.shields.io/badge/Python-3.13+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
-![Ruff](https://img.shields.io/badge/Ruff-D7FF64?style=for-the-badge&logo=ruff&logoColor=black)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![uv](https://img.shields.io/badge/uv-DE5FE9?style=for-the-badge&logo=uv&logoColor=white)
+## Files, in reading order
 
-A self-paced, hands-on course that takes you from an empty folder to a tested, containerized, multi-user web application (**TaskTrail**) ready for deployment. You build one real project from start to finish in small, guided steps on macOS (Terminal) or Windows (PowerShell).
+| File                                  | Contents                                                             |
+|---------------------------------------|----------------------------------------------------------------------|
+| `00-course-overview.md`               | Goals, principles, module map, install timeline                      |
+| `01-module-00-setup.md`               | Terminal, package managers, Python, uv, VS Code, shell scripts, make |
+| `02-module-01-git-github.md`          | Git, GitHub, protected `main`, pull requests, undoing mistakes       |
+| `03-module-02-flask-fundamentals.md`  | Your first Flask app: routes, requests, project layout               |
+| `04-module-03-jinja-and-bootstrap.md` | Templates, inheritance, Bootstrap                                    |
+| `05-module-04-forms.md`               | Forms, validation, Flask-WTF                                         |
+| `06-module-05-sql.md`                 | Relational concepts and SQL on SQLite                                |
+| `07-module-06-sqlalchemy.md`          | Models, relationships, migrations                                    |
+| `08-module-07-authentication.md`      | Sessions, login, access control                                      |
+| `09-module-08-architecture.md`        | Blueprints, app factory, configuration                               |
+| `10-module-09-testing.md`             | pytest and the Flask test client                                     |
+| `11-module-10-docker.md`              | Docker, Compose, PostgreSQL                                          |
+| `12-module-11-terraform.md`           | Infrastructure as code with Terraform                                |
+| `13-module-12-deployment.md`          | Production server and hosting platform                               |
+| `14-module-13-final-sprint.md`        | Remaining features, quality pass, demo                               |
+| `appendix-a-tasktrail-spec.md`        | Product spec, data model, rubric                                     |
+| `appendix-b-install-reference.md`     | Every install command, by module                                     |
+| `appendix-c-verify-script.md`         | The staged `verify_env.py` script                                    |
+| `appendix-d-troubleshooting.md`       | Common failures and fixes                                            |
+| `appendix-e-instructor-guide.md`      | Reference repo, assessment, open items                               |
+| `appendix-f-cloud-service-map.md`     | Google Cloud services and their AWS and Azure equivalents            |
 
-Start here: **[Course Overview & Full Table of Contents](modules/0-course-overview-sheet.md)**
+## Decisions these files assume
 
-## Course Modules (So Far)
+- **Python:** Python 3, the current stable release from the package manager.
+  The verify script enforces a floor (3.10) that you can change in one place.
+- **Shell:** Terminal on macOS and PowerShell on Windows. Every command is
+  shown for both. WSL is not used by students.
+- **Package managers:** Homebrew (macOS) and Chocolatey (Windows) install
+  every application.
+- **Just-in-time installs:** A tool is installed in the module that first
+  needs it, and only then. Module 0 installs the minimum to start, and Git arrives in Module 1.
+- **Docker:** All machines can run Docker. There is no fallback plan.
+- **Local port:** 8000 everywhere, including Docker. This avoids the macOS
+  AirPlay conflict on port 5000.
+- **Hosting platform:** Google Cloud (Cloud Run, Cloud SQL, Secret Manager,
+  Artifact Registry and Cloud Build), built with Terraform. Appendix F maps
+  each service to its AWS and Azure equivalent.
+- **Hours:** Not allocated yet, by request.
 
-| Module                                                             | Title                                   | Summary                                                                                                                                                                                                                         |
-|--------------------------------------------------------------------|-----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [Module 0](modules/0_setup/00-setup.md)                            | Getting Set Up                          | Orient to the course, learn terminal basics, install a package manager (Homebrew or Chocolatey), Python 3, VS Code, `uv`, and `make`, and verify your setup with `verify_env.py`.                                               |
-| [Module 1](modules/1_git/00-overview.md)                           | Git and GitHub                          | Install Git and `gh`, publish your repository to GitHub, protect `main` with a branch ruleset, practice branches, pull requests, and safe reverts, maintain `CHANGELOG.md`, and push annotated checkpoint tags.                 |
-| [Module 2](modules/2_flask/00-overview.md)                         | Your First Flask App                    | Learn how HTTP requests and responses work, install Flask, build initial routes, organize the `src/tasktrail` layout with a README, and practice reading tracebacks and debugging errors.                                       |
-| [Module 3](modules/3_html_jinja_bootstrap/00-overview.md)          | Jinja Templates, HTML/CSS and Bootstrap | Replace plain-text responses with Jinja templates, shared layouts, HTML/CSS fundamentals, responsive Bootstrap 5.3 components, flash messages, and custom error pages.                                                          |
-| [Module 4](modules/4_forms_validation/00-overview.md)              | Forms and Validation                    | Build create, edit, and delete flows for projects and tasks using HTML forms, Flask-WTF, CSRF protection, input validation, and the Post/Redirect/Get pattern.                                                                  |
-| [Module 5](modules/5_databases/00-overview.md)                     | SQL Fundamentals                        | Design TaskTrail's relational schema (ER diagram) and write SQL by hand in SQLite: tables, constraints, `UPDATE`/`DELETE`, `JOIN`s, `GROUP BY`, many-to-many join tables, and indexes.                                          |
-| [Module 6](modules/6_sql_alchemy/00-overview.md)                   | SQLAlchemy and Migrations               | Move TaskTrail from in-memory lists to persistent SQLite storage using SQLAlchemy 2.0 models, one-to-many and many-to-many relationships, Flask-Migrate schema migrations, and a seed script.                                   |
-| [Module 7](modules/7_authentication_access_control/00-overview.md) | Authentication and Access Control       | Implement sessions and cookies, salted password hashing, a `User` model, registration/login/logout with Flask-Login, route protection, and strict per-user ownership scoping to prevent IDOR and open redirects.                |
-| [Module 8](modules/8_application_architecture/00-overview.md)      | Application Architecture                | Refactor TaskTrail into modular Flask blueprints (`main`, `auth`, `projects`, `tasks`), adopt the `create_app()` application factory, and move configuration and secrets out of code into environment variables and `.env`.     |
-| [Module 9](modules/9_pytest/00-overview.md)                        | Testing with pytest                     | Build an automated `pytest` suite with isolated in-memory database fixtures, test auth/CRUD/ownership flows, enforce an 80% code coverage gate with `pytest-cov`, lint with `ruff`, and automate checks via `pre-commit` hooks. |
-| [Module 10](modules/10_docker/00-overview.md)                      | Docker, Compose and PostgreSQL          | Package TaskTrail with a `Dockerfile` and `.dockerignore`, run and debug containers, orchestrate the app and PostgreSQL together with Docker Compose and persistent volumes, and verify everything from a fresh clone.          |
-| [Module 11](modules/11_google_cloud/00-overview.md)                | Google Cloud Deployment                 | Set up a Google Cloud project with billing and APIs, configure IAM and service accounts, push container images to Artifact Registry, and deploy TaskTrail to Cloud Run.                                                         |
+## Conventions
 
-*Upcoming:* Remaining Module 11 lessons and Module 12.
+- Commands appear twice: once for macOS Terminal, once for Windows
+  PowerShell. If a block is not labelled, it works on both.
+- Text in angle brackets, such as `<your-username>`, is a placeholder.
+- Each lesson lists: install now (if anything), goals, teach and demo, lab,
+  and deliverable.
+- "Deliberate breakage" labs give students a broken project to repair.
 
-## Reference Appendices
+## Converting to PDF
 
-- [Appendix A: TaskTrail Specification](modules/appendices/appendix-a-tasktrail-spec.md)
-- [Appendix B: Install Reference](modules/appendices/appendix-b-install-reference.md)
-- [Appendix C: The Staged Verify Script](modules/appendices/appendix-c-verify-script.md)
-- [Appendix D: Troubleshooting Guide](modules/appendices/appendix-d-troubleshooting.md)
-- [Appendix E: External Resources Reference](modules/appendices/appendix-e-external-resources.md)
-- [Appendix F: Google Cloud (`gcloud`) US Regions Reference](modules/appendices/appendix-f-gcp-us-regions.md)
+Install Pandoc and a LaTeX engine once, using the course's own package
+managers.
 
-## Instructor & Contact Information
+macOS Terminal:
 
-**Charles Burrell** is a US Navy veteran with a degree in Informatics from the University of Washington. Over 20 years he has worked at more than half a dozen companies, and he built this course to share what he has learned along the way.
+```bash
+brew install pandoc
+brew install --cask basictex
+```
 
-- **Email:** [deltafront@gmail.com](mailto:deltafront@gmail.com)
-- **Discord:** [https://discord.gg/3H8EXZNKn](https://discord.gg/3H8EXZNKn) (discuss issues and ask for help)
+Windows PowerShell:
+
+```powershell
+choco install pandoc miktex -y
+```
+
+Restart the terminal, then convert one file:
+
+```
+pandoc 03-module-02-flask-fundamentals.md -o module-02.pdf --pdf-engine=xelatex --toc
+```
+
+Convert the whole set into one PDF.
+
+macOS Terminal:
+
+```bash
+pandoc *.md -o course.pdf --pdf-engine=xelatex --toc
+```
+
+Windows PowerShell:
+
+```powershell
+pandoc (Get-ChildItem *.md).Name -o course.pdf --pdf-engine=xelatex --toc
+```
+
+Code lines are kept short so they wrap cleanly. Look over the first PDF
+before converting everything, and adjust margins with
+`-V geometry:margin=1in` if needed.

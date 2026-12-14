@@ -86,7 +86,7 @@ def module_label_from_path(rel_path: Path) -> str:
     if not parts:
         return str(rel_path)
     top = parts[0]
-    m = re.match(r"^(\d+)_", top)
+    m = re.match(r"^(\d+)[_-]", top)
     if m:
         return f"Module {m.group(1)}"
     if top == "appendices":
@@ -113,26 +113,32 @@ def scan_course(modules_dir: Path, appendix_path: Path) -> tuple[dict[str, list[
     packages: dict[str, list[str]] = defaultdict(list)
     appendix_resolved = appendix_path.resolve()
 
-    for md_path in sorted(modules_dir.rglob("*.md")):
-        if md_path.resolve() == appendix_resolved:
-            continue
-        rel = md_path.relative_to(modules_dir)
-        mod_label = module_label_from_path(rel)
-        text = md_path.read_text(encoding="utf-8")
+    scan_roots = [modules_dir]
+    sibling_appendices = modules_dir.parent / "appendices"
+    if sibling_appendices.is_dir():
+        scan_roots.append(sibling_appendices)
 
-        for lineno, line in enumerate(text.splitlines(), 1):
-            loc = f"{rel.as_posix()}:{lineno} ({mod_label})"
+    for root in scan_roots:
+        for md_path in sorted(root.rglob("*.md")):
+            if md_path.resolve() == appendix_resolved:
+                continue
+            rel = md_path.relative_to(modules_dir.parent) if root == sibling_appendices else md_path.relative_to(modules_dir)
+            mod_label = module_label_from_path(rel)
+            text = md_path.read_text(encoding="utf-8")
 
-            for m in URL_RE.finditer(line):
-                u = normalize_url(m.group(0))
-                if not is_placeholder_url(u):
-                    urls[u].append(loc)
+            for lineno, line in enumerate(text.splitlines(), 1):
+                loc = f"{rel.as_posix()}:{lineno} ({mod_label})"
 
-            for pattern in (UV_ADD_RE, BREW_INSTALL_RE, CHOCO_INSTALL_RE):
-                pm = pattern.match(line)
-                if pm:
-                    for pkg in extract_packages_from_tokens(pm.group(1)):
-                        packages[pkg].append(loc)
+                for m in URL_RE.finditer(line):
+                    u = normalize_url(m.group(0))
+                    if not is_placeholder_url(u):
+                        urls[u].append(loc)
+
+                for pattern in (UV_ADD_RE, BREW_INSTALL_RE, CHOCO_INSTALL_RE):
+                    pm = pattern.match(line)
+                    if pm:
+                        for pkg in extract_packages_from_tokens(pm.group(1)):
+                            packages[pkg].append(loc)
 
     return urls, packages
 
@@ -144,19 +150,25 @@ def discover_course_targets(
 ) -> list[tuple[str, Path, Path]]:
     if modules_dir_arg or appendix_arg:
         mdir = Path(modules_dir_arg or "modules").resolve()
-        ap = Path(appendix_arg).resolve() if appendix_arg else (mdir / "appendices/appendix-e-external-resources.md").resolve()
+        default_ap = (
+            (mdir.parent / "appendices/appendix-e-external-resources.md")
+            if (mdir.parent / "appendices/appendix-e-external-resources.md").is_file()
+            else (mdir / "appendices/appendix-e-external-resources.md")
+        )
+        ap = Path(appendix_arg).resolve() if appendix_arg else default_ap.resolve()
         label = mdir.parent.name if mdir.parent.parent.name == "courses" else mdir.name
         return [(label, mdir, ap)]
 
     if course:
-        mdir = (Path("courses") / course / "modules").resolve()
-        ap = (mdir / "appendices/appendix-e-external-resources.md").resolve()
+        cdir = (Path("courses") / course).resolve()
+        mdir = (cdir / "modules").resolve()
+        ap = (cdir / "appendices/appendix-e-external-resources.md").resolve()
         return [(course, mdir, ap)]
 
     targets: list[tuple[str, Path, Path]] = []
     for cdir in sorted(p for p in Path("courses").glob("*") if p.is_dir()):
         mdir = (cdir / "modules").resolve()
-        ap = (mdir / "appendices/appendix-e-external-resources.md").resolve()
+        ap = (cdir / "appendices/appendix-e-external-resources.md").resolve()
         if mdir.is_dir() and ap.is_file():
             targets.append((cdir.name, mdir, ap))
     if targets:

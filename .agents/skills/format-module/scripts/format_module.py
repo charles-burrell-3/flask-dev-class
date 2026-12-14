@@ -6,8 +6,8 @@ Usage:
     .venv/bin/python3 .agents/skills/format-module/scripts/format_module.py <module_dir> [--check]
 
 Examples:
-    .venv/bin/python3 .agents/skills/format-module/scripts/format_module.py modules/10_docker
-    .venv/bin/python3 .agents/skills/format-module/scripts/format_module.py 10_docker --check
+    .venv/bin/python3 .agents/skills/format-module/scripts/format_module.py courses/modern-web-dev/modules/10-docker
+    .venv/bin/python3 .agents/skills/format-module/scripts/format_module.py 10-docker --check
 """
 
 from __future__ import annotations
@@ -432,7 +432,7 @@ def build_written_review_section(
     lessons: list[tuple[Path, str, str]],
 ) -> list[str] | None:
     """Build the `Written review` section containing all `Check yourself` questions."""
-    m = re.match(r"^(\d+)_", mod_dir.name)
+    m = re.match(r"^(\d+)[_-]", mod_dir.name)
     if not m:
         return None
     mod_num = m.group(1)
@@ -590,8 +590,8 @@ def build_main_toc_lines(modules_root: Path) -> list[str]:
     toc: list[str] = ["## Table of Contents", ""]
 
     mod_dirs = sorted(
-        (p for p in modules_root.glob("[0-9]*_*") if p.is_dir()),
-        key=lambda p: (int(p.name.split("_")[0]), p.name),
+        (p for p in modules_root.iterdir() if p.is_dir() and re.match(r"^\d+[_-]", p.name)),
+        key=lambda p: (int(re.split(r"[_-]", p.name, maxsplit=1)[0]), p.name),
     )
     for mod in mod_dirs:
         try:
@@ -611,14 +611,16 @@ def build_main_toc_lines(modules_root: Path) -> list[str]:
             lp_rel = lp.relative_to(modules_root).as_posix()
             toc.append(f"  - [Lesson {num}: {title}]({lp_rel})")
 
-    appendices_dir = modules_root / "appendices"
+    appendices_dir = modules_root.parent / "appendices"
+    if not appendices_dir.is_dir():
+        appendices_dir = modules_root / "appendices"
     if appendices_dir.is_dir():
         app_files = sorted(appendices_dir.glob("*.md"))
         if app_files:
             toc.append("- **Appendices**")
             for ap in app_files:
                 ap_title = first_heading_title(ap)
-                ap_rel = ap.relative_to(modules_root).as_posix()
+                ap_rel = Path(os.path.relpath(ap, modules_root)).as_posix()
                 toc.append(f"  - [{ap_title}]({ap_rel})")
 
     return toc
@@ -798,7 +800,7 @@ def verify_module(
         tokens = re.findall(r"[a-z0-9_]+", text_item.lower())
         return {t for t in tokens if len(t) > 1 and t not in stop_words}
 
-    mod_num_m = re.match(r"^(\d+)_", mod_dir.name)
+    mod_num_m = re.match(r"^(\d+)[_-]", mod_dir.name)
     if mod_num_m:
         mod_num = mod_num_m.group(1)
         mod_num_int = int(mod_num)
@@ -849,7 +851,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Update overview TOC, lesson nav tables, and Markdown table formatting for a module."
     )
-    parser.add_argument("module_dir", help="Path or name of module directory (e.g. modules/10_docker or 10_docker)")
+    parser.add_argument("module_dir", help="Path or name of module directory (e.g. courses/modern-web-dev/modules/10-docker or 10-docker)")
     parser.add_argument("--check", action="store_true", help="Verify only; exit non-zero if changes or errors exist")
     args = parser.parse_args()
 

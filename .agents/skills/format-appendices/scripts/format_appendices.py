@@ -14,11 +14,12 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
 
-MAIN_OVERVIEW_REL = "../0-course-overview-sheet.md"
+MAIN_OVERVIEW_REL = "../modules/0-course-overview-sheet.md"
 SEP_CELL_RE = re.compile(r":?-{1,}:?")
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 LESSON_HEADING_RE = re.compile(r"^#{1,2}\s+Lesson\s+(\d+\.\d+)\s*:\s*(.+?)\s*$")
@@ -53,7 +54,7 @@ def is_appendix_nav_table(lines: list[str]) -> bool:
         lines[0].strip().startswith("|")
         and is_sep_row(lines[1])
         and "Course Overview" in lines[0]
-        and MAIN_OVERVIEW_REL in lines[0]
+        and "0-course-overview-sheet.md" in lines[0]
     )
 
 
@@ -228,8 +229,8 @@ def build_main_toc_lines(modules_root: Path) -> list[str]:
     toc: list[str] = ["## Table of Contents", ""]
 
     mod_dirs = sorted(
-        (p for p in modules_root.glob("[0-9]*_*") if p.is_dir()),
-        key=lambda p: (int(p.name.split("_")[0]), p.name),
+        (p for p in modules_root.iterdir() if p.is_dir() and re.match(r"^\d+[_-]", p.name)),
+        key=lambda p: (int(re.split(r"[_-]", p.name, maxsplit=1)[0]), p.name),
     )
     for mod in mod_dirs:
         try:
@@ -249,14 +250,16 @@ def build_main_toc_lines(modules_root: Path) -> list[str]:
             lp_rel = lp.relative_to(modules_root).as_posix()
             toc.append(f"  - [Lesson {num}: {title}]({lp_rel})")
 
-    appendices_dir = modules_root / "appendices"
+    appendices_dir = modules_root.parent / "appendices"
+    if not appendices_dir.is_dir():
+        appendices_dir = modules_root / "appendices"
     if appendices_dir.is_dir():
         app_files = sorted(appendices_dir.glob("*.md"))
         if app_files:
             toc.append("- **Appendices**")
             for ap in app_files:
                 ap_title = first_heading_title(ap)
-                ap_rel = ap.relative_to(modules_root).as_posix()
+                ap_rel = Path(os.path.relpath(ap, modules_root)).as_posix()
                 toc.append(f"  - [{ap_title}]({ap_rel})")
 
     return toc
@@ -371,7 +374,7 @@ def verify_appendices(
     if main_overview.is_file():
         ov_text = main_overview.read_text(encoding="utf-8")
         for ap in targets:
-            rel = ap.relative_to(modules_root).as_posix()
+            rel = Path(os.path.relpath(ap, modules_root)).as_posix()
             if f"({rel})" not in ov_text:
                 errors.append(f"{main_overview.name}: missing TOC link to {rel}")
         for target in ANY_LINK_RE.findall(ov_text):
@@ -387,11 +390,11 @@ def discover_appendices_dirs(course: str | None, explicit_dir: str | None) -> li
     if explicit_dir:
         return [Path(explicit_dir).resolve()]
     if course:
-        return [(Path("courses") / course / "modules" / "appendices").resolve()]
-    found = sorted(p.resolve() for p in Path("courses").glob("*/modules/appendices") if p.is_dir())
+        return [(Path("courses") / course / "appendices").resolve()]
+    found = sorted(p.resolve() for p in Path("courses").glob("*/appendices") if p.is_dir())
     if found:
         return found
-    return [Path("modules/appendices").resolve()]
+    return [Path("appendices").resolve()]
 
 
 def process_appendices_dir(appendices_dir: Path, raw_files: list[str], check_only: bool) -> int:
@@ -400,8 +403,9 @@ def process_appendices_dir(appendices_dir: Path, raw_files: list[str], check_onl
         print(f"No appendix files found in {appendices_dir}", file=sys.stderr)
         return 1
 
-    modules_root = targets[0].parent.parent
-    course_label = modules_root.parent.name if modules_root.parent.parent.name == "courses" else modules_root.name
+    course_root = targets[0].parent.parent
+    modules_root = (course_root / "modules").resolve()
+    course_label = course_root.name
     main_overview = (modules_root / "0-course-overview-sheet.md").resolve()
     nav = build_appendix_nav_table()
     changed_files: list[str] = []

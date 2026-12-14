@@ -1,25 +1,25 @@
 ---
 name: format-appendices
 description: >-
-  Formats appendix files under `modules/appendices/` by adding single-row navigation
-  tables pointing back to the main course overview (`../0-course-overview-sheet.md`)
+  Formats appendix files under `courses/<course>/appendices/` by adding single-row navigation
+  tables pointing back to the main course overview (`../modules/0-course-overview-sheet.md`)
   at the top and bottom of each appendix, reformatting all Markdown tables in the
   appendices, and refreshing the main course overview TOC in
-  `modules/0-course-overview-sheet.md`. Use when new appendices are added or when
+  `courses/<course>/modules/0-course-overview-sheet.md`. Use when new appendices are added or when
   the user asks to format or update links for appendices.
 ---
 
 # Format Course Appendices
 
-Applies consistent back-navigation links, Markdown table formatting, and main TOC synchronization to appendix files under `courses/<course>/modules/appendices/`.
+Applies consistent back-navigation links, Markdown table formatting, and main TOC synchronization to appendix files under `courses/<course>/appendices/`.
 
 ## What This Skill Applies
 
-1. **Appendix Navigation Tables (`modules/appendices/*.md`)**
+1. **Appendix Navigation Tables (`courses/<course>/appendices/*.md`)**
    - Adds or updates a single-row GFM table at both the **top** and **bottom** of each appendix linking back to the main course overview:
      ```markdown
-     | [← Course Overview](../0-course-overview-sheet.md) |
-     |:--------------------------------------------------:|
+     | [← Course Overview](../modules/0-course-overview-sheet.md) |
+     |:----------------------------------------------------------:|
      ```
 2. **Reformat Tables (target appendix files)**
    - Aligns all column pipes and separator rows across every Markdown table in the appendix (matching PyCharm's `Reformat Table` style), skipping fenced code blocks and respecting escaped pipes (`\|`).
@@ -31,14 +31,14 @@ Applies consistent back-navigation links, Markdown table formatting, and main TO
 1. **Run the formatting script** on all courses' appendices (or pass `--course <slug>` or specific appendix paths):
 
    ```bash
-   # Format appendices across all courses under courses/*/modules/appendices/
+   # Format appendices across all courses under courses/*/appendices/
    .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py
 
    # Or format a single course's appendices
    .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py --course modern-web-dev
 
    # Or format specific newly added appendix file(s)
-   .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py courses/modern-web-dev/modules/appendices/appendix-f-gcp-us-regions.md
+   .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py courses/modern-web-dev/appendices/appendix-f-gcp-us-regions.md
    ```
 
    Helper script: [format_appendices.py](./scripts/format_appendices.py)

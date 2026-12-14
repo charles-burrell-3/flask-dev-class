@@ -15,12 +15,86 @@ Self-paced, hands-on software engineering courses built around real projects you
 
 ```text
 .
-├── README.md                  # Course catalog (this file)
+├── README.md                  # Course catalog & PDF export guide (this file)
+├── Makefile                   # PDF conversion targets (course, module, lesson)
+├── scripts/
+│   └── md_to_pdf.py           # Markdown-to-PDF conversion helper
 ├── shared/
 │   └── images/                # Assets shared across courses
 ├── courses/
 │   └── modern-web-dev/        # Self-contained course (README, modules, quizzes, images)
 └── .agents/                   # Shared course authoring skills and hooks
+```
+
+## Converting Course Markdown Files to PDF
+
+Any course, module, or individual lesson `.md` file can be exported to PDF using **Pandoc** and a lightweight PDF engine such as **Typst** (recommended) or **WeasyPrint**.
+
+### Prerequisites
+
+Install `pandoc` and `typst` using your package manager:
+
+**macOS (Terminal):**
+
+```bash
+brew install pandoc typst
+```
+
+**Windows (PowerShell, Administrator):**
+
+```powershell
+choco install pandoc typst -y
+```
+
+*(Other Pandoc PDF engines such as `weasyprint`, `xelatex`, `pdflatex`, or `wkhtmltopdf` are also detected automatically, or you can pick one explicitly with `PDF_ENGINE=<engine>`.)*
+
+### Makefile Targets
+
+Run these commands from the repository root. Generated PDFs are written under `dist/pdfs/` (ignored by Git) with GitHub navigation bars stripped automatically:
+
+| Target       | Required Variables           | Optional Variables                    | Description                                                                        |
+|--------------|------------------------------|---------------------------------------|------------------------------------------------------------------------------------|
+| `pdf-course` | `COURSE=<course-slug>`       | `COMBINED=1`, `OUT_DIR`, `PDF_ENGINE` | Convert an entire course (overview, all modules, appendices, and quizzes) to PDFs. |
+| `pdf-module` | `COURSE=<slug> MODULE=<dir>` | `COMBINED=1`, `OUT_DIR`, `PDF_ENGINE` | Convert all `.md` files in a single module to PDFs (or one combined module PDF).   |
+| `pdf-lesson` | `FILE=<path/to/lesson.md>`   | `OUT_DIR`, `PDF_ENGINE`               | Convert a single lesson, appendix, or quiz `.md` file to PDF.                      |
+| `pdf-clean`  | None                         | `OUT_DIR`                             | Delete generated PDFs in `dist/pdfs/`.                                             |
+| `help`       | None                         | None                                  | Show available targets and usage examples.                                         |
+
+**Examples:**
+
+```bash
+# Convert an entire course into individual PDFs under dist/pdfs/modern-web-dev/
+make pdf-course COURSE=modern-web-dev
+
+# Convert an entire course into a single combined PDF (dist/pdfs/modern-web-dev.pdf)
+make pdf-course COURSE=modern-web-dev COMBINED=1
+
+# Convert a single module into individual PDFs
+make pdf-module COURSE=modern-web-dev MODULE=1-git
+
+# Convert a single module into one combined PDF (dist/pdfs/modern-web-dev/1-git.pdf)
+make pdf-module COURSE=modern-web-dev MODULE=1-git COMBINED=1
+
+# Convert a single lesson file to PDF
+make pdf-lesson FILE=courses/modern-web-dev/modules/1-git/01-git-basics.md
+
+# Preview planned conversions without generating files
+make pdf-module COURSE=modern-web-dev MODULE=1-git DRY_RUN=1
+
+# Remove all generated PDFs
+make pdf-clean
+```
+
+### Converting a File Directly with `pandoc`
+
+If you prefer to convert a single `.md` file without `make`:
+
+```bash
+pandoc courses/modern-web-dev/modules/1-git/01-git-basics.md \
+  --from=gfm \
+  --pdf-engine=typst \
+  -V geometry:margin=0.85in \
+  -o 01-git-basics.pdf
 ```
 
 ## Instructor & Contact Information

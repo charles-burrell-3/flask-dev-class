@@ -6,23 +6,23 @@
 
 ## Part 1: Multiple Choice (30 points — 2 points each)
 
-| #   | Module   | Answer | Explanation / Reference                                                                                               |
-|-----|----------|--------|-----------------------------------------------------------------------------------------------------------------------|
-| 1   | Module 5 | **B**  | SQLite disables foreign key checks per connection unless `PRAGMA foreign_keys = ON;` is executed (5.3)                |
-| 2   | Module 5 | **A**  | `INNER JOIN` drops unmatched rows; `LEFT JOIN` keeps every left-table row with `NULL`s on the right (5.4)             |
-| 3   | Module 5 | **B**  | `NULL` is unknown, so `= NULL` evaluates to unknown/false; use `IS NULL` / `IS NOT NULL` (5.2)                        |
-| 4   | Module 6 | **B**  | SQLAlchemy 2.0 uses `select(...)` + `db.session.scalars(...)` (and `Mapped`/`mapped_column`), not `.query` (6.1, 6.3) |
-| 5   | Module 6 | **A**  | Lazy loading in a loop triggers 1 query per parent (N+1); `selectinload` loads related rows in bulk (6.4)             |
-| 6   | Module 6 | **B**  | `create_all()` only creates missing tables and never alters existing ones; migrations evolve schemas safely (6.6)     |
-| 7   | Module 7 | **B**  | Flask's default session cookie is base64-encoded and HMAC-signed (readable, tamper-evident, not encrypted) (7.1)      |
-| 8   | Module 7 | **B**  | `@app.route` registers whatever function is directly below it; placing `@login_required` above bypasses it (7.4)      |
-| 9   | Module 7 | **C**  | Returning `404` blocks access (fixing IDOR) without revealing whether another user's record ID exists (7.5)           |
-| 10  | Module 8 | **B**  | `create_app()` allows isolated instances per config (dev/test) and clean extension binding via `init_app` (8.2)       |
-| 11  | Module 8 | **B**  | Blueprint endpoints are namespaced as `<blueprint_name>.<view_name>`, e.g. `projects.project_detail` (8.1)            |
-| 12  | Module 8 | **B**  | Once pushed to a public repo, assume the secret is compromised and rotate it immediately (8.3)                        |
-| 13  | Module 9 | **B**  | A `200` can still be a login page, error message, or wrong content; always verify meaningful behavior/state (9.3)     |
-| 14  | Module 9 | **B**  | Asserting `sqlite:///:memory:` guarantees tests can never accidentally touch or wipe real local data (9.3)            |
-| 15  | Module 9 | **B**  | `ruff` is near-instant and fails fast on syntax/import/lint issues before running the slower test suite (9.6)         |
+| #  | Module   | Answer | Explanation / Reference                                                                                               |
+|----|----------|--------|-----------------------------------------------------------------------------------------------------------------------|
+| 1  | Module 5 | **B**  | SQLite disables foreign key checks per connection unless `PRAGMA foreign_keys = ON;` is executed (5.3)                |
+| 2  | Module 5 | **A**  | `INNER JOIN` drops unmatched rows; `LEFT JOIN` keeps every left-table row with `NULL`s on the right (5.4)             |
+| 3  | Module 5 | **B**  | `NULL` is unknown, so `= NULL` evaluates to unknown/false; use `IS NULL` / `IS NOT NULL` (5.2)                        |
+| 4  | Module 6 | **B**  | SQLAlchemy 2.0 uses `select(...)` + `db.session.scalars(...)` (and `Mapped`/`mapped_column`), not `.query` (6.1, 6.3) |
+| 5  | Module 6 | **A**  | Lazy loading in a loop triggers 1 query per parent (N+1); `selectinload` loads related rows in bulk (6.4)             |
+| 6  | Module 6 | **B**  | `create_all()` only creates missing tables and never alters existing ones; migrations evolve schemas safely (6.6)     |
+| 7  | Module 7 | **B**  | Flask's default session cookie is base64-encoded and HMAC-signed (readable, tamper-evident, not encrypted) (7.1)      |
+| 8  | Module 7 | **B**  | `@app.route` registers whatever function is directly below it; placing `@login_required` above bypasses it (7.4)      |
+| 9  | Module 7 | **C**  | Returning `404` blocks access (fixing IDOR) without revealing whether another user's record ID exists (7.5)           |
+| 10 | Module 8 | **B**  | `create_app()` allows isolated instances per config (dev/test) and clean extension binding via `init_app` (8.2)       |
+| 11 | Module 8 | **B**  | Blueprint endpoints are namespaced as `<blueprint_name>.<view_name>`, e.g. `projects.project_detail` (8.1)            |
+| 12 | Module 8 | **B**  | Once pushed to a public repo, assume the secret is compromised and rotate it immediately (8.3)                        |
+| 13 | Module 9 | **B**  | A `200` can still be a login page, error message, or wrong content; always verify meaningful behavior/state (9.3)     |
+| 14 | Module 9 | **B**  | Asserting `sqlite:///:memory:` guarantees tests can never accidentally touch or wipe real local data (9.3)            |
+| 15 | Module 9 | **B**  | `ruff` is near-instant and fails fast on syntax/import/lint issues before running the slower test suite (9.6)         |
 
 ---
 

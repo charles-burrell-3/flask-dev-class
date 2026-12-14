@@ -10,7 +10,7 @@ description: >-
 
 # Update External Resources Appendix
 
-Keeps `courses/<course>/modules/appendices/appendix-e-external-resources.md` (*Appendix E: External Resources Reference*) up to date whenever new external links, libraries, tools, CDNs, or services are added anywhere in a course.
+Keeps `courses/<course>/appendices/appendix-e-external-resources.md` (*Appendix E: External Resources Reference*) up to date whenever new external links, libraries, tools, CDNs, or services are added anywhere in a course.
 
 ## Procedure
 
@@ -32,7 +32,7 @@ Keeps `courses/<course>/modules/appendices/appendix-e-external-resources.md` (*A
 
 2. **Also scan any newly added or edited lessons** for notable external tools, services, or specifications mentioned by name (even if no explicit URL or install command appears in the lesson text).
 
-3. **Add missing entries taxonomically to `modules/appendices/appendix-e-external-resources.md`:**
+3. **Add missing entries taxonomically to `courses/<course>/appendices/appendix-e-external-resources.md`:**
    - Place each new resource under the best-fitting existing section:
      - `## Course Community & Support`
      - `## Package Managers & Developer Environment`
@@ -54,7 +54,7 @@ Keeps `courses/<course>/modules/appendices/appendix-e-external-resources.md` (*A
 4. **Format the appendix and refresh the main TOC** using the `format-appendices` skill script:
 
    ```bash
-   .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py courses/<course>/modules/appendices/appendix-e-external-resources.md
+   .venv/bin/python3 .agents/skills/format-appendices/scripts/format_appendices.py courses/<course>/appendices/appendix-e-external-resources.md
    ```
 
 5. **Verify complete coverage and formatting:**

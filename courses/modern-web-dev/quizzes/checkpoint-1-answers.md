@@ -6,23 +6,23 @@
 
 ## Part 1: Multiple Choice (30 points — 2 points each)
 
-| #   | Module   | Answer | Explanation / Reference                                                                                |
-|-----|----------|--------|--------------------------------------------------------------------------------------------------------|
-| 1   | Module 0 | **B**  | `uv` manages the project `.venv` and records exact dependencies in `pyproject.toml` / `uv.lock` (0.6)  |
-| 2   | Module 0 | **B**  | `Makefile` documents and standardizes routine project commands as short targets (0.9)                  |
-| 3   | Module 0 | **B**  | `make` requires a literal tab character, not spaces, before recipe lines (0.9)                         |
-| 4   | Module 1 | **B**  | `.venv/` is reproducible via `uv sync`; `.env` holds secrets that must never enter Git (1.1)           |
-| 5   | Module 1 | **C**  | `git revert` creates a new commit that safely undoes an earlier commit without rewriting history (1.4) |
-| 6   | Module 1 | **A**  | Rulesets block direct commits to `main`; `git tag -a -m` attaches a summary to the tag (1.3, 1.5)      |
-| 7   | Module 2 | **C**  | The `<int:...>` converter only matches integers; non-integers fail to match and return `404` (2.3)     |
-| 8   | Module 2 | **B**  | `url_for` builds URLs dynamically from endpoint names so route path changes don't break links (2.3)    |
-| 9   | Module 2 | **B**  | Read tracebacks from the bottom (exception type/message) upward to the first line in your code (2.6)   |
-| 10  | Module 3 | **B**  | Template inheritance keeps shared layout in `base.html` and overrides blocks in child pages (3.2)      |
-| 11  | Module 3 | **C**  | Jinja auto-escapes HTML special characters in `.html` templates, preventing XSS (3.1, 3.6)             |
-| 12  | Module 3 | **A**  | `flash()` stores messages in Flask's cookie-based session, which requires `SECRET_KEY` to sign (3.5)   |
-| 13  | Module 4 | **C**  | The browser sends form fields as `name=value` pairs, which Flask reads via `request.form` (4.1)        |
-| 14  | Module 4 | **A**  | `hidden_tag()` embeds a CSRF token verified by `CSRFProtect` to block forged cross-site POSTs (4.2)    |
-| 15  | Module 4 | **B**  | Redirecting after POST means a browser refresh repeats the safe `GET` instead of re-POSTing (4.4)      |
+| #  | Module   | Answer | Explanation / Reference                                                                                |
+|----|----------|--------|--------------------------------------------------------------------------------------------------------|
+| 1  | Module 0 | **B**  | `uv` manages the project `.venv` and records exact dependencies in `pyproject.toml` / `uv.lock` (0.6)  |
+| 2  | Module 0 | **B**  | `Makefile` documents and standardizes routine project commands as short targets (0.9)                  |
+| 3  | Module 0 | **B**  | `make` requires a literal tab character, not spaces, before recipe lines (0.9)                         |
+| 4  | Module 1 | **B**  | `.venv/` is reproducible via `uv sync`; `.env` holds secrets that must never enter Git (1.1)           |
+| 5  | Module 1 | **C**  | `git revert` creates a new commit that safely undoes an earlier commit without rewriting history (1.4) |
+| 6  | Module 1 | **A**  | Rulesets block direct commits to `main`; `git tag -a -m` attaches a summary to the tag (1.3, 1.5)      |
+| 7  | Module 2 | **C**  | The `<int:...>` converter only matches integers; non-integers fail to match and return `404` (2.3)     |
+| 8  | Module 2 | **B**  | `url_for` builds URLs dynamically from endpoint names so route path changes don't break links (2.3)    |
+| 9  | Module 2 | **B**  | Read tracebacks from the bottom (exception type/message) upward to the first line in your code (2.6)   |
+| 10 | Module 3 | **B**  | Template inheritance keeps shared layout in `base.html` and overrides blocks in child pages (3.2)      |
+| 11 | Module 3 | **C**  | Jinja auto-escapes HTML special characters in `.html` templates, preventing XSS (3.1, 3.6)             |
+| 12 | Module 3 | **A**  | `flash()` stores messages in Flask's cookie-based session, which requires `SECRET_KEY` to sign (3.5)   |
+| 13 | Module 4 | **C**  | The browser sends form fields as `name=value` pairs, which Flask reads via `request.form` (4.1)        |
+| 14 | Module 4 | **A**  | `hidden_tag()` embeds a CSRF token verified by `CSRFProtect` to block forged cross-site POSTs (4.2)    |
+| 15 | Module 4 | **B**  | Redirecting after POST means a browser refresh repeats the safe `GET` instead of re-POSTing (4.4)      |
 
 ---
 
