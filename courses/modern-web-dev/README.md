@@ -1,9 +1,13 @@
 # Modern Web Development with Python: Course Materials
 
+[![Developed with Claude](https://img.shields.io/badge/Developed%20with-Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)](https://claude.ai)
+
 This folder holds the instructor and student materials for a bootcamp course in
 modern web development. Students build one application, TaskTrail, from first
 route to deployed, containerized product. Every file is plain markdown written
 to convert cleanly to PDF.
+
+*Note: This course was developed with the assistance of [Claude](https://claude.ai).*
 
 ## Files, in reading order
 

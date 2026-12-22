@@ -56,7 +56,7 @@ By the end of this module you'll be able to:
 | Lesson | Topic                                                                                                                        | You'll install |
 |--------|------------------------------------------------------------------------------------------------------------------------------|----------------|
 | 12.1   | [Infrastructure as code, and your first plan (a free, local practice run)](01-infrastructure-as-code-and-your-first-plan.md) | Terraform      |
-| 12.2   | The Google provider, state in your bucket, and enabling APIs                                                                 | Nothing        |
+| 12.2   | [The Google provider, state in your bucket, and enabling APIs](02-the-google-provider-state-and-apis.md)                     | Nothing        |
 | 12.3   | Variables, outputs and a tidy layout                                                                                         | Nothing        |
 | 12.4   | Identities and the registry: service accounts, roles and Artifact Registry                                                   | Nothing        |
 | 12.5   | The database and the secrets: Cloud SQL, passwords and Secret Manager                                                        | Nothing        |

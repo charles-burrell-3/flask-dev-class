@@ -21,7 +21,8 @@ from pathlib import Path
 MAIN_OVERVIEW_REL = "../0-course-overview-sheet.md"
 SEP_CELL_RE = re.compile(r":?-{1,}:?")
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
-LESSON_HEADING_RE = re.compile(r"^#{1,2}\s+Lesson\s+(\d+\.\d+)\s*:\s*(.+?)\s*$")
+LESSON_HEADING_RE = re.compile(r"^#{1,2}\s+Lesson\s+(\d+(?:\.\d+)?)\s*:\s*(.+?)\s*$")
+MODULE_REVIEW_HEADING_RE = re.compile(r"^#{1,2}\s+Module\s+(\d+)\s*:\s*(.+?)\s*$")
 MD_LINK_RE = re.compile(r"^\[([^\]]+)\]\(([^)]+)\)$")
 ANY_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 GIT_TAG_CREATE_RE = re.compile(r"^\s*git\s+tag\s+(?!-d\b)(?:-a\s+)?([A-Za-z0-9][A-Za-z0-9._-]*)\b")
@@ -194,12 +195,26 @@ def lesson_sort_key(path: Path) -> tuple[int, str]:
 
 
 def parse_lesson_meta(path: Path) -> tuple[str, str]:
+    mod_m = re.match(r"^(\d+)[_-]", path.parent.name)
+    mod_num = str(int(mod_m.group(1))) if mod_m else "0"
+    file_m = re.match(r"^(\d+)-", path.name)
+    file_num = str(int(file_m.group(1))) if file_m else "0"
+
     lines = path.read_text(encoding="utf-8").splitlines()
     for line in lines:
-        m = LESSON_HEADING_RE.match(line.strip())
+        s = line.strip()
+        m = LESSON_HEADING_RE.match(s)
         if m:
-            return m.group(1), m.group(2)
-    raise ValueError(f"Could not find '# Lesson X.Y: <Title>' heading in {path}")
+            raw_num, title = m.group(1), m.group(2)
+            num = raw_num if "." in raw_num else f"{mod_num}.{int(raw_num)}"
+            return num, title
+        rm = MODULE_REVIEW_HEADING_RE.match(s)
+        if rm:
+            return f"{mod_num}.{file_num}", rm.group(2)
+        hm = re.match(r"^#{1,2}\s+(.+?)\s*$", s)
+        if hm:
+            return f"{mod_num}.{file_num}", hm.group(1)
+    raise ValueError(f"Could not find lesson heading in {path}")
 
 
 def lesson_num_key(num: str) -> tuple[int, int]:
@@ -768,8 +783,13 @@ def verify_module(
                 tm = GIT_TAG_CREATE_RE.match(line)
                 if tm:
                     tag_name = tm.group(1)
-                    is_annotated = bool(GIT_ANNOTATED_TAG_RE.match(line))
-                    created_tags.append((lineno, tag_name, is_annotated))
+                    # Ignore generic illustrative example tags in non-review teaching lessons
+                    is_example_tag = not path.name.endswith("-review.md") and not (
+                        tag_name.startswith("checkpoint-") or tag_name.startswith("module-")
+                    )
+                    if not is_example_tag:
+                        is_annotated = bool(GIT_ANNOTATED_TAG_RE.match(line))
+                        created_tags.append((lineno, tag_name, is_annotated))
 
         if created_tags:
             if "CHANGELOG.md" not in text:
@@ -814,7 +834,7 @@ def verify_module(
         for path, _, _ in lessons:
             if path.name.endswith("-review.md"):
                 rtext = path.read_text(encoding="utf-8")
-                if expected_doc not in rtext:
+                if lesson_written_qs and expected_doc not in rtext:
                     errors.append(
                         f"{path.name}: missing Written review template referencing `{expected_doc}`"
                     )

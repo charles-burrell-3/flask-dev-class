@@ -1,5 +1,5 @@
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:----------------------------------|-------------------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 12.2 →](02-the-google-provider-state-and-apis.md) |
+|:----------------------------------|:------------------------------------------------:|----------------------------------------------------------------:|
 
 # Lesson 12.1: Infrastructure as code, and your first plan
 
@@ -513,5 +513,5 @@ The first four are always safe. The last two ask first. Learn to read the plan, 
 
 In Lesson 12.2 you leave the practice folder and start the real configuration. You'll swap the `local` provider for the **Google provider**, point it at your project and region, and move Terraform's state into the private bucket from Lesson 11.7. Then you'll switch on the APIs you need from code, and run your first plan against Google Cloud.
 
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:----------------------------------|-------------------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 12.2 →](02-the-google-provider-state-and-apis.md) |
+|:----------------------------------|:------------------------------------------------:|----------------------------------------------------------------:|

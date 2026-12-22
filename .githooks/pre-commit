@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+set -e
+
+REPO_ROOT=$(git rev-parse --show-toplevel)
+if [ -x "$REPO_ROOT/.venv/bin/python3" ]; then
+  PYTHON="$REPO_ROOT/.venv/bin/python3"
+else
+  PYTHON="python3"
+fi
+
+exec "$PYTHON" "$REPO_ROOT/scripts/pre_commit.py"

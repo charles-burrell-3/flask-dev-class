@@ -40,6 +40,7 @@ IGNORED_HOST_SUFFIXES = (
 
 IGNORED_PATH_SUBSTRINGS = (
     "your-username",
+    "/USERNAME/",
     "abc123xyz",
     "...",
     "<",
@@ -143,6 +144,15 @@ def scan_course(modules_dir: Path, appendix_path: Path) -> tuple[dict[str, list[
     return urls, packages
 
 
+def find_external_resources_appendix(course_dir: Path) -> Path | None:
+    for candidate_dir in (course_dir / "appendices", course_dir / "modules" / "appendices"):
+        if candidate_dir.is_dir():
+            matches = sorted(candidate_dir.glob("appendix-*-external-resources.md"))
+            if matches:
+                return matches[0].resolve()
+    return None
+
+
 def discover_course_targets(
     course: str | None,
     modules_dir_arg: str | None,
@@ -150,26 +160,23 @@ def discover_course_targets(
 ) -> list[tuple[str, Path, Path]]:
     if modules_dir_arg or appendix_arg:
         mdir = Path(modules_dir_arg or "modules").resolve()
-        default_ap = (
-            (mdir.parent / "appendices/appendix-e-external-resources.md")
-            if (mdir.parent / "appendices/appendix-e-external-resources.md").is_file()
-            else (mdir / "appendices/appendix-e-external-resources.md")
-        )
-        ap = Path(appendix_arg).resolve() if appendix_arg else default_ap.resolve()
+        ap = Path(appendix_arg).resolve() if appendix_arg else find_external_resources_appendix(mdir.parent)
+        if ap is None:
+            ap = (mdir / "appendices/appendix-e-external-resources.md").resolve()
         label = mdir.parent.name if mdir.parent.parent.name == "courses" else mdir.name
         return [(label, mdir, ap)]
 
     if course:
         cdir = (Path("courses") / course).resolve()
         mdir = (cdir / "modules").resolve()
-        ap = (cdir / "appendices/appendix-e-external-resources.md").resolve()
+        ap = find_external_resources_appendix(cdir) or (cdir / "appendices/appendix-a-external-resources.md").resolve()
         return [(course, mdir, ap)]
 
     targets: list[tuple[str, Path, Path]] = []
     for cdir in sorted(p for p in Path("courses").glob("*") if p.is_dir()):
         mdir = (cdir / "modules").resolve()
-        ap = (cdir / "appendices/appendix-e-external-resources.md").resolve()
-        if mdir.is_dir() and ap.is_file():
+        ap = find_external_resources_appendix(cdir)
+        if mdir.is_dir() and ap is not None:
             targets.append((cdir.name, mdir, ap))
     if targets:
         return targets

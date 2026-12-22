@@ -22,16 +22,22 @@ ifdef DRY_RUN
 PDF_FLAGS += --dry-run
 endif
 
-.PHONY: help pdf-course pdf-module pdf-lesson pdf-clean
+.PHONY: help install-hooks pdf-course pdf-module pdf-lesson pdf-clean
 
 help:
-	@echo "Available PDF conversion targets:"
+	@echo "Available targets:"
+	@echo "  make install-hooks                                   Enable Git pre-commit hook (.githooks/)"
 	@echo "  make pdf-course COURSE=<slug> [COMBINED=1]           Convert an entire course to PDF(s)"
 	@echo "  make pdf-module COURSE=<slug> MODULE=<dir> [COMBINED=1] Convert a single module to PDF(s)"
 	@echo "  make pdf-lesson FILE=<path/to/lesson.md>             Convert a single lesson to PDF"
 	@echo "  make pdf-clean                                       Remove generated PDFs ($(OUT_DIR))"
 	@echo ""
 	@echo "Optional variables: OUT_DIR=dist/pdfs PDF_ENGINE=auto DRY_RUN=1"
+
+install-hooks:
+	chmod +x .githooks/pre-commit scripts/pre_commit.py
+	git config core.hooksPath .githooks
+	@echo "Git hooks enabled (core.hooksPath = .githooks)."
 
 pdf-course:
 	@if [ -z "$(COURSE)" ]; then echo "Usage: make pdf-course COURSE=<course-slug>"; exit 1; fi

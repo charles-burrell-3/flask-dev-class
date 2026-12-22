@@ -140,6 +140,7 @@ Stuck? Please ask. Everyone gets stuck, and a good question is the fastest way o
   - [Lesson 11.7: Setup checklist and handoff](11-google-cloud/07-review.md)
 - **[Module 12: Terraform](12-terraform/00-overview.md)**
   - [Lesson 12.1: Infrastructure as code, and your first plan](12-terraform/01-infrastructure-as-code-and-your-first-plan.md)
+  - [Lesson 12.2: The Google provider, state in your bucket, and enabling APIs](12-terraform/02-the-google-provider-state-and-apis.md)
 - **Appendices**
   - [Appendix A: TaskTrail Specification](../appendices/appendix-a-tasktrail-spec.md)
   - [Appendix B: Install Reference](../appendices/appendix-b-install-reference.md)

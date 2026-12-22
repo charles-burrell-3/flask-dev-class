@@ -22,7 +22,8 @@ from pathlib import Path
 MAIN_OVERVIEW_REL = "../modules/0-course-overview-sheet.md"
 SEP_CELL_RE = re.compile(r":?-{1,}:?")
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
-LESSON_HEADING_RE = re.compile(r"^#{1,2}\s+Lesson\s+(\d+\.\d+)\s*:\s*(.+?)\s*$")
+LESSON_HEADING_RE = re.compile(r"^#{1,2}\s+Lesson\s+(\d+(?:\.\d+)?)\s*:\s*(.+?)\s*$")
+MODULE_REVIEW_HEADING_RE = re.compile(r"^#{1,2}\s+Module\s+(\d+)\s*:\s*(.+?)\s*$")
 ANY_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 
 
@@ -218,11 +219,25 @@ def lesson_sort_key(path: Path) -> tuple[int, str]:
 
 
 def parse_lesson_meta(path: Path) -> tuple[str, str]:
+    mod_m = re.match(r"^(\d+)[_-]", path.parent.name)
+    mod_num = str(int(mod_m.group(1))) if mod_m else "0"
+    file_m = re.match(r"^(\d+)-", path.name)
+    file_num = str(int(file_m.group(1))) if file_m else "0"
+
     for line in path.read_text(encoding="utf-8").splitlines():
-        m = LESSON_HEADING_RE.match(line.strip())
+        s = line.strip()
+        m = LESSON_HEADING_RE.match(s)
         if m:
-            return m.group(1), m.group(2)
-    raise ValueError(f"Could not find '# Lesson X.Y: <Title>' heading in {path}")
+            raw_num, title = m.group(1), m.group(2)
+            num = raw_num if "." in raw_num else f"{mod_num}.{int(raw_num)}"
+            return num, title
+        rm = MODULE_REVIEW_HEADING_RE.match(s)
+        if rm:
+            return f"{mod_num}.{file_num}", rm.group(2)
+        hm = re.match(r"^#{1,2}\s+(.+?)\s*$", s)
+        if hm:
+            return f"{mod_num}.{file_num}", hm.group(1)
+    raise ValueError(f"Could not find lesson heading in {path}")
 
 
 def build_main_toc_lines(modules_root: Path) -> list[str]:

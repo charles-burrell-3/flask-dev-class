@@ -7,23 +7,33 @@ Self-paced, hands-on software engineering courses built around real projects you
 
 ## Available Courses
 
-| Course                                                                    | Description                                                                                                                                                                | Start Here                                                                         |
-|---------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| [Modern Web Application and Deployment](courses/modern-web-dev/README.md) | Build, test, containerize, and deploy **TaskTrail**, a multi-user Flask + PostgreSQL web application (Modules 0–11 available, plus Appendices A–F and Checkpoint Quizzes). | [Course Overview & TOC](courses/modern-web-dev/modules/0-course-overview-sheet.md) |
+| Course                                                                                  | Description                                                                                                                                                                           | Start Here                                                                                 |
+|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| [Modern Web Application and Deployment](courses/modern-web-dev/README.md)               | Build, test, containerize, and deploy **TaskTrail**, a multi-user Flask + PostgreSQL web application (Modules 0–11 available, plus Appendices A–F and Checkpoint Quizzes).            | [Course Overview & TOC](courses/modern-web-dev/modules/0-course-overview-sheet.md)         |
+| [Distributed Design: API Development with Go](courses/distributed-design-api/README.md) | Design, implement, test, and deploy a distributed **Go** API application using GitHub and AWS, working from implementation briefs and supplied test suites (Modules 01–05 available). | [Course Overview & TOC](courses/distributed-design-api/modules/0-course-overview-sheet.md) |
 
 ## Repository Layout
 
 ```text
 .
-├── README.md                  # Course catalog & PDF export guide (this file)
-├── Makefile                   # PDF conversion targets (course, module, lesson)
+├── README.md                          # Course catalog & PDF export guide (this file)
+├── Makefile                           # PDF conversion targets (course, module, lesson)
 ├── scripts/
-│   └── md_to_pdf.py           # Markdown-to-PDF conversion helper
+│   └── md_to_pdf.py                   # Markdown-to-PDF conversion helper
 ├── shared/
-│   └── images/                # Assets shared across courses
+│   └── images/                        # Assets shared across courses
 ├── courses/
-│   └── modern-web-dev/        # Self-contained course (README, modules, quizzes, images)
-└── .agents/                   # Shared course authoring skills and hooks
+│   ├── modern-web-dev/                # Modern Web Application and Deployment (Python / Flask)
+│   │   ├── README.md
+│   │   ├── modules/                   # Course overview + Modules 0–12
+│   │   ├── appendices/                # Appendices A–H
+│   │   ├── quizzes/                   # Checkpoint quizzes and answer keys
+│   │   └── images/                    # Course-specific diagrams
+│   └── distributed-design-api/        # Distributed Design: API Development with Go
+│       ├── README.md
+│       ├── modules/                   # Course overview + Modules 01–05
+│       └── appendices/                # Appendix A (External Resources Reference)
+└── .agents/                           # Shared course authoring skills and hooks
 ```
 
 ## Converting Course Markdown Files to PDF
