@@ -79,5 +79,5 @@ make pdf-course COURSE=distributed-design-api
 make pdf-module COURSE=distributed-design-api MODULE=01-system-setup
 
 # Convert a single lesson
-make pdf-lesson FILE=courses/distributed-design-api/modules/01-system-setup/01-package-managers.md
+make pdf-lesson FILE=courses/distributed-design-api/modules/01-system-setup/01-package-managers-homebrew-and-chocolatey.md
 ```

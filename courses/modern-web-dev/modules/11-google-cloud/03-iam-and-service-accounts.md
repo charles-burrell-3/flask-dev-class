@@ -1,7 +1,8 @@
-| [← Previous: Lesson 11.2](02-billing-and-apis.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.4 →](04-artifact-registry-and-cloud-run.md) |
-|:--------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------------------:|
+| [← Previous: Lesson 02](02-projects-billing-and-apis.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-artifact-registry-and-cloud-run.md) |
+|:---------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------------:|
 
-# Lesson 11.3: IAM and service accounts
+# Module 11: Google Cloud foundations
+## Lesson 03: IAM and service accounts
 
 ## What you'll learn
 
@@ -311,5 +312,5 @@ git push
 Now that you know who is allowed to do what, you can look at the first two services in the picture. In **Lesson 11.4** you'll learn about **Artifact Registry**, the shelf where your images are stored, and **Cloud Run**, the service
 that runs them: what a revision is, how scaling to zero works, how the container's port is chosen, and what making a service public really means. There's an optional hands-on at the end where you push your own TaskTrail image and run it on Cloud Run.
 
-| [← Previous: Lesson 11.2](02-billing-and-apis.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.4 →](04-artifact-registry-and-cloud-run.md) |
-|:--------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------------------:|
+| [← Previous: Lesson 02](02-projects-billing-and-apis.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-artifact-registry-and-cloud-run.md) |
+|:---------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------------:|

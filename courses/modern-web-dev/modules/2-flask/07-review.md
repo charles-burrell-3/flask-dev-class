@@ -1,7 +1,8 @@
-| [← Previous: Lesson 2.6](06-errors-debugging.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:-------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 06](06-reading-errors-and-debugging.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-## Lesson 2.7: Review and checkpoint
+# Module 02: Your First Flask App
+## Lesson 07: Review and checkpoint
 
 ### What you'll learn
 
@@ -122,7 +123,7 @@ question:
 ```text
 # Module 2 Review
 
-Lesson 2.1: How the web works
+Lesson 01: How the web works
 - Can you explain what a request and a response are?
   Answer:
 
@@ -136,7 +137,7 @@ Lesson 2.1: How the web works
   Answer:
 
 
-Lesson 2.2: Your first Flask app
+Lesson 02: Your first Flask app
 - Does `http://127.0.0.1:8000` show your greeting, and `/about` show your new page?
   Answer:
 
@@ -150,7 +151,7 @@ Lesson 2.2: Your first Flask app
   Answer:
 
 
-Lesson 2.3: Routing in depth
+Lesson 03: Routing in depth
 - Can you say what `<int:project_id>` does, and why `/projects/abc` gives a 404?
   Answer:
 
@@ -161,7 +162,7 @@ Lesson 2.3: Routing in depth
   Answer:
 
 
-Lesson 2.4: Requests and responses
+Lesson 04: Requests and responses
 - What does `request.args` hold, and how is it different from `request.form`?
   Answer:
 
@@ -172,7 +173,7 @@ Lesson 2.4: Requests and responses
   Answer:
 
 
-Lesson 2.5: Project structure, configuration and a README
+Lesson 05: Project structure, configuration and a README
 - Do `src/tasktrail/templates`, `src/tasktrail/static` and `tests` exist, with `tests` at the same level as `src`, and are they in your repository?
   Answer:
 
@@ -186,7 +187,7 @@ Lesson 2.5: Project structure, configuration and a README
   Answer:
 
 
-Lesson 2.6: Reading errors and debugging
+Lesson 06: Reading errors and debugging
 - Did all five addresses work, with five separate fix commits in `git log --oneline`?
   Answer:
 
@@ -235,5 +236,5 @@ and the first real pages of TaskTrail. In Module 3 you'll make those pages
 look good, using templates, so your app produces proper web pages instead of
 plain text.
 
-| [← Previous: Lesson 2.6](06-errors-debugging.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:-------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 06](06-reading-errors-and-debugging.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

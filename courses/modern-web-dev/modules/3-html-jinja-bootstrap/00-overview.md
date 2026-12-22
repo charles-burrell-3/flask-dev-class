@@ -1,4 +1,4 @@
-# Module 3: Jinja Templates, HTML/CSS and Bootstrap
+# Module 03: Jinja Templates, HTML/CSS and Bootstrap
 
 ## Welcome to Module 3
 
@@ -21,15 +21,15 @@ in Module 6. When it does, you'll feel the difference.
 
 ## The lessons
 
-| Lesson | Topic                                               | You'll install |
-|--------|-----------------------------------------------------|----------------|
-| 3.1    | [Jinja basics](01-jinja-basics.md)                  | Nothing        |
-| 3.2    | [Template inheritance](02-templates.md)             | Nothing        |
-| 3.3    | [HTML and CSS essentials](03-html-css.md)           | Nothing        |
-| 3.4    | [Styling with Bootstrap](04-bootstrap.md)           | Nothing        |
-| 3.5    | [Flash messages and error pages](05-flash-error.md) | Nothing        |
-| 3.6    | [Build the TaskTrail interface](06-interface.md)    | Nothing        |
-| 3.7    | [Review and checkpoint](07-review.md)               | Nothing        |
+| Lesson | Topic                                                                  | You'll install |
+|--------|------------------------------------------------------------------------|----------------|
+| 01     | [Jinja basics](01-jinja-basics.md)                                     | Nothing        |
+| 02     | [Template inheritance](02-template-inheritance.md)                     | Nothing        |
+| 03     | [HTML and CSS essentials](03-html-and-css-essentials.md)               | Nothing        |
+| 04     | [Styling with Bootstrap](04-styling-with-bootstrap.md)                 | Nothing        |
+| 05     | [Flash messages and error pages](05-flash-messages-and-error-pages.md) | Nothing        |
+| 06     | [Build the TaskTrail interface](06-build-the-tasktrail-interface.md)   | Nothing        |
+| 07     | [Review and checkpoint](07-review.md)                                  | Nothing        |
 
 ## Before you start
 

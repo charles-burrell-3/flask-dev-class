@@ -158,8 +158,8 @@ In the next module, you will build on these practices as you begin developing mo
 
 ## The lessons
 
-| Lesson | Topic                                                           | You'll install |
-|--------|-----------------------------------------------------------------|----------------|
-| 5.1    | [Principles of Clean Code](01-clean-code.md)                    | Nothing        |
-| 5.2    | [Principles of Test Driven Development](02-tdd.md)              | Nothing        |
-| 5.3    | [Clean Code and Test Driven Development — Review](03-review.md) | Nothing        |
+| Lesson | Topic                                                                                | You'll install |
+|--------|--------------------------------------------------------------------------------------|----------------|
+| 01     | [Principles of Clean Code](01-principles-of-clean-code.md)                           | Nothing        |
+| 02     | [Principles of Test Driven Development](02-principles-of-test-driven-development.md) | Nothing        |
+| 03     | [Clean Code and Test Driven Development — Review](03-review.md)                      | Nothing        |

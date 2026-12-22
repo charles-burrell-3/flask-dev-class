@@ -1,7 +1,8 @@
-| [← Previous: Lesson 8.2](02-application-factory.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 8.4 →](04-review.md) |
-|:----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+| [← Previous: Lesson 02](02-the-application-factory.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-review.md) |
+|:-------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------:|
 
-# Lesson 8.3: Configuration and secrets
+# Module 08: Application Architecture
+## Lesson 03: Configuration and secrets
 
 ## What you'll learn
 
@@ -390,5 +391,5 @@ Everything is in place, and Lesson 8.4 wraps up Module 8. You'll check that the 
 exactly as before, run through a short review of the whole refactor, open a pull request, and merge
 it into `main`.
 
-| [← Previous: Lesson 8.2](02-application-factory.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 8.4 →](04-review.md) |
-|:----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+| [← Previous: Lesson 02](02-the-application-factory.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-review.md) |
+|:-------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------:|

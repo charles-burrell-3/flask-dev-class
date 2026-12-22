@@ -1,7 +1,8 @@
-| [← Previous: Lesson 8.3](03-configuration-and-secrets.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 03](03-configuration-and-secrets.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:---------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Lesson 8.4: Review and wrap-up
+# Module 08: Application Architecture
+## Lesson 04: Review and wrap-up
 
 ## What you'll learn
 
@@ -245,7 +246,7 @@ question:
 ```text
 # Module 8 Review
 
-Lesson 8.1: Blueprints
+Lesson 01: Blueprints
 - What is a blueprint? Why does a larger app need them?
   Answer:
 
@@ -274,7 +275,7 @@ Lesson 8.1: Blueprints
   Answer:
 
 
-Lesson 8.2: The application factory
+Lesson 02: The application factory
 - What is an application factory? What does `create_app` return?
   Answer:
 
@@ -300,7 +301,7 @@ Lesson 8.2: The application factory
   Answer:
 
 
-Lesson 8.3: Configuration and secrets
+Lesson 03: Configuration and secrets
 - Why must secrets never be committed, especially in a public repo?
   Answer:
 
@@ -353,5 +354,5 @@ and you'll turn the manual checks from this module (the route audit and the owne
 tests that run themselves. You'll add `pytest` as a development dependency, and finish with
 `checkpoint-09`.
 
-| [← Previous: Lesson 8.3](03-configuration-and-secrets.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 03](03-configuration-and-secrets.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:---------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

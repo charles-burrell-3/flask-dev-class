@@ -1,7 +1,8 @@
-| [← Previous: Lesson 9.3](03-test-client-and-fixtures.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.5 →](05-testing-crud-and-ownership.md) |
-|:---------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------------:|
+| [← Previous: Lesson 03](03-the-test-client-and-fixtures.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-testing-crud-and-ownership.md) |
+|:------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------------------:|
 
-# Lesson 9.4: Testing registration and login
+# Module 09: Testing with pytest
+## Lesson 04: Testing registration and login
 
 ## What you'll learn
 
@@ -380,5 +381,5 @@ You can register, log in and log out, and you have a client that's logged in. In
 it to test the heart of TaskTrail: a full create, read, update and delete flow for projects and
 tasks, and the **ownership tests** that prove one user can never see or change another user's data.
 
-| [← Previous: Lesson 9.3](03-test-client-and-fixtures.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.5 →](05-testing-crud-and-ownership.md) |
-|:---------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------------:|
+| [← Previous: Lesson 03](03-the-test-client-and-fixtures.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-testing-crud-and-ownership.md) |
+|:------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------------------:|

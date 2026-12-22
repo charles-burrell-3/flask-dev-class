@@ -1,7 +1,8 @@
-| [← Previous: Lesson 6.1](01-from-sql-to-orm.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.3 →](03-creating-and-querying.md) |
-|:------------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------:|
+| [← Previous: Lesson 01](01-from-sql-to-orm.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 03 →](03-creating-and-querying.md) |
+|:-----------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------:|
 
-# Lesson 6.2: Defining models
+# Module 06: SQLAlchemy and Migrations
+## Lesson 02: Defining models
 
 ## What you'll learn
 
@@ -414,5 +415,5 @@ the session, ask for it back with `select()`, and turn on the SQL echo, so you c
 watch every statement SQLAlchemy sends. Then you'll write a seed script to load
 TaskTrail's sample data, and make the project pages read from the database.
 
-| [← Previous: Lesson 6.1](01-from-sql-to-orm.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.3 →](03-creating-and-querying.md) |
-|:------------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------:|
+| [← Previous: Lesson 01](01-from-sql-to-orm.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 03 →](03-creating-and-querying.md) |
+|:-----------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------:|

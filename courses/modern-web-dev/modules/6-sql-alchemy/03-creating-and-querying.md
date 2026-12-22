@@ -1,7 +1,8 @@
-| [← Previous: Lesson 6.2](02-defining-models.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.4 →](04-relationships.md) |
-|:------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------:|
+| [← Previous: Lesson 02](02-defining-models.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-relationships.md) |
+|:-----------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------:|
 
-# Lesson 6.3: Creating and querying
+# Module 06: SQLAlchemy and Migrations
+## Lesson 03: Creating and querying
 
 ## What you'll learn
 
@@ -479,5 +480,5 @@ project as a bare number, `project_id`, just as in Module 5. In Lesson 6.4 you'l
 `task.project` gives you a task's project, with no join to write. You'll also meet
 the "N+1 query problem", which the SQL echo makes very easy to spot.
 
-| [← Previous: Lesson 6.2](02-defining-models.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.4 →](04-relationships.md) |
-|:------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------:|
+| [← Previous: Lesson 02](02-defining-models.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-relationships.md) |
+|:-----------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------:|

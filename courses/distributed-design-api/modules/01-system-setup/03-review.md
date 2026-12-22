@@ -1,7 +1,8 @@
-| [← Previous: Lesson 1.2](02-ide-setup.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 02](02-understanding-and-installing-an-ide.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-------------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Module 01: System Setup --- Review
+# Module 01: System Setup
+## Lesson 03: Review
 
 ## Review
 
@@ -100,5 +101,5 @@ The next modules will introduce the Go and Git toolchains. You will
 build on this workstation setup as you begin developing, testing,
 version-controlling, and eventually deploying Go-based APIs.
 
-| [← Previous: Lesson 1.2](02-ide-setup.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 02](02-understanding-and-installing-an-ide.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-------------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

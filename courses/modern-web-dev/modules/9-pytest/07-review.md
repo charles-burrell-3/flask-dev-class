@@ -1,7 +1,8 @@
-| [← Previous: Lesson 9.6](06-linting-with-ruff.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:--------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 06](06-linting-with-ruff.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Lesson 9.7: Review and checkpoint
+# Module 09: Testing with pytest
+## Lesson 07: Review and checkpoint
 
 ## What you'll learn
 
@@ -372,7 +373,7 @@ question:
 ```text
 # Module 9 Review
 
-Lesson 9.1: pytest basics
+Lesson 01: pytest basics
 - What does a pytest test look like? What three naming conventions does it rely on?
   Answer:
 
@@ -398,7 +399,7 @@ Lesson 9.1: pytest basics
   Answer:
 
 
-Lesson 9.2: Code coverage
+Lesson 02: Code coverage
 - What does code coverage measure? What does it *not* measure?
   Answer:
 
@@ -436,7 +437,7 @@ Lesson 9.2: Code coverage
   Answer:
 
 
-Lesson 9.3: The test client and fixtures
+Lesson 03: The test client and fixtures
 - What's a fixture? How does a test ask for one?
   Answer:
 
@@ -465,7 +466,7 @@ Lesson 9.3: The test client and fixtures
   Answer:
 
 
-Lesson 9.4: Testing registration and login
+Lesson 04: Testing registration and login
 - How does `client.post` send form data? What does `follow_redirects` change?
   Answer:
 
@@ -491,7 +492,7 @@ Lesson 9.4: Testing registration and login
   Answer:
 
 
-Lesson 9.5: Testing CRUD and ownership
+Lesson 05: Testing CRUD and ownership
 - What are the two promises that TaskTrail's tests protect?
   Answer:
 
@@ -520,7 +521,7 @@ Lesson 9.5: Testing CRUD and ownership
   Answer:
 
 
-Lesson 9.6: Linting with ruff
+Lesson 06: Linting with ruff
 - What is a linter, and what does it check that tests can't?
   Answer:
 
@@ -606,5 +607,5 @@ everywhere, and then run it next to a real **PostgreSQL** database with Docker C
 `checkpoint-10`. The `.env` file and the `create_app()` factory you built in Module 8 are exactly what makes
 that possible.
 
-| [← Previous: Lesson 9.6](06-linting-with-ruff.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:--------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 06](06-linting-with-ruff.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

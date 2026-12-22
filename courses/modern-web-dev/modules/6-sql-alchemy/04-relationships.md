@@ -1,7 +1,8 @@
-| [← Previous: Lesson 6.3](03-creating-and-querying.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.5 →](05-many-to-many-tags.md) |
-|:------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|
+| [← Previous: Lesson 03](03-creating-and-querying.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-many-to-many-tags.md) |
+|:-----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------:|
 
-# Lesson 6.4: Relationships
+# Module 06: SQLAlchemy and Migrations
+## Lesson 04: Relationships
 
 ## What you'll learn
 
@@ -369,5 +370,5 @@ built by hand in Lesson 5.5. In Lesson 6.5 you'll add a `Tag` model and an
 **association table**, and see that `task.tags.append(tag)` produces exactly the
 `task_tags` rows you inserted yourself.
 
-| [← Previous: Lesson 6.3](03-creating-and-querying.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.5 →](05-many-to-many-tags.md) |
-|:------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|
+| [← Previous: Lesson 03](03-creating-and-querying.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-many-to-many-tags.md) |
+|:-----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------:|

@@ -1,7 +1,8 @@
-| [← Previous: Lesson 7.3](03-registration-and-login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.5 →](05-ownership-and-data-scoping.md) |
-|:-------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------------:|
+| [← Previous: Lesson 03](03-registration-and-login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-ownership-and-data-scoping.md) |
+|:------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------------------:|
 
-# Lesson 7.4: Protecting routes
+# Module 07: Authentication and Access Control
+## Lesson 04: Protecting routes
 
 ## What you'll learn
 
@@ -374,5 +375,5 @@ data. In Lesson 7.5 you'll make it so that each user can only see, change and de
 find the holes, and close them one by one. It's the most valuable security lesson in the
 course.
 
-| [← Previous: Lesson 7.3](03-registration-and-login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.5 →](05-ownership-and-data-scoping.md) |
-|:-------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------------:|
+| [← Previous: Lesson 03](03-registration-and-login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-ownership-and-data-scoping.md) |
+|:------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------------------:|

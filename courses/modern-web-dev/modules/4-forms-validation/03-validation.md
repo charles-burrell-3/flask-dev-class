@@ -1,7 +1,8 @@
-| [← Previous: Lesson 4.2](02-wtf-forms.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.4 →](04-post-redirect-get-and-flash.md) |
-|:------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------------:|
+| [← Previous: Lesson 02](02-flask-wtf-forms.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-post-redirect-get-flash-messages-and-saving-data.md) |
+|:-----------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------------------------------------:|
 
-# Lesson 4.3: Validation
+# Module 04: Forms and Validation
+## Lesson 03: Validation
 
 ## What you'll learn
 
@@ -453,5 +454,5 @@ again. In Lesson 4.4 you'll finally **save** projects and tasks (in memory,
 for now), and learn the Post/Redirect/Get pattern and flash messages, so
 that every successful submission ends cleanly.
 
-| [← Previous: Lesson 4.2](02-wtf-forms.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.4 →](04-post-redirect-get-and-flash.md) |
-|:------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------------:|
+| [← Previous: Lesson 02](02-flask-wtf-forms.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-post-redirect-get-flash-messages-and-saving-data.md) |
+|:-----------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------------------------------------:|

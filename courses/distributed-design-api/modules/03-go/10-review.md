@@ -1,7 +1,8 @@
-| [← Previous: Lesson 3.9](09-io.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:-----------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 09](09-input-and-output-in-go.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Module 03 Review: Introduction to Go
+# Module 03: Introduction to Go
+## Lesson 10: Review
 
 ## 1. Introduction
 
@@ -443,5 +444,5 @@ The concepts introduced in this module will form the foundation for building app
 
 You should now have the Go programming foundation needed to begin developing distributed applications.
 
-| [← Previous: Lesson 3.9](09-io.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:-----------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 09](09-input-and-output-in-go.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

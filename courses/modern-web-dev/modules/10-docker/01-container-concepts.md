@@ -1,7 +1,8 @@
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 10.2 →](02-dockerfile.md) |
-|:----------------------------------|:------------------------------------------------:|----------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-a-dockerfile-for-tasktrail.md) |
+|:----------------------------------|:------------------------------------------------:|------------------------------------------------------:|
 
-# Lesson 10.1: Container concepts
+# Module 10: Docker, Compose and PostgreSQL
+## Lesson 01: Container concepts
 
 ## What you'll learn
 
@@ -324,5 +325,5 @@ a **Dockerfile**: a short recipe that tells Docker how to build an image of Task
 Python image, installing your dependencies with `uv`, and copying in your code. You'll build it, run it, and see
 TaskTrail answering on port 8000 from inside a container.
 
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 10.2 →](02-dockerfile.md) |
-|:----------------------------------|:------------------------------------------------:|----------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-a-dockerfile-for-tasktrail.md) |
+|:----------------------------------|:------------------------------------------------:|------------------------------------------------------:|

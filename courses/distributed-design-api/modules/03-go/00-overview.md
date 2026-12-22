@@ -159,15 +159,15 @@ Students will install the Go toolchain and prepare their development environment
 
 ## The lessons
 
-| Lesson | Topic                                                      | You'll install |
-|--------|------------------------------------------------------------|----------------|
-| 3.1    | [Installing Go](01-installation.md)                        | Go             |
-| 3.2    | [Creating and Executing Go Programs](02-go-program.md)     | Nothing        |
-| 3.3    | [Introduction to Go Syntax](03-syntax.md)                  | Nothing        |
-| 3.4    | [Primitive Types](04-primatives.md)                        | Nothing        |
-| 3.5    | [Data Structures](05-data-structures.md)                   | Nothing        |
-| 3.6    | [Custom Types and Methods](06-custom-types.md)             | Nothing        |
-| 3.7    | [Object-Oriented Design Principles](07-oop.md)             | Nothing        |
-| 3.8    | [Concurrency — Goroutines and Channels](08-concurrency.md) | Nothing        |
-| 3.9    | [Input and Output in Go](09-io.md)                         | Nothing        |
-| 3.10   | [Module 03 Review: Introduction to Go](10-review.md)       | Nothing        |
+| Lesson | Topic                                                                              | You'll install |
+|--------|------------------------------------------------------------------------------------|----------------|
+| 01     | [Installing Go](01-installing-go.md)                                               | Go             |
+| 02     | [Creating and Executing Go Programs](02-creating-and-executing-go-programs.md)     | Nothing        |
+| 03     | [Introduction to Go Syntax](03-introduction-to-go-syntax.md)                       | Nothing        |
+| 04     | [Primitive Types](04-primitive-types.md)                                           | Nothing        |
+| 05     | [Data Structures](05-data-structures.md)                                           | Nothing        |
+| 06     | [Custom Types and Methods](06-custom-types-and-methods.md)                         | Nothing        |
+| 07     | [Object-Oriented Design Principles](07-object-oriented-design-principles.md)       | Nothing        |
+| 08     | [Concurrency — Goroutines and Channels](08-concurrency-goroutines-and-channels.md) | Nothing        |
+| 09     | [Input and Output in Go](09-input-and-output-in-go.md)                             | Nothing        |
+| 10     | [Module 03 Review: Introduction to Go](10-review.md)                               | Nothing        |

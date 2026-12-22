@@ -1,7 +1,8 @@
-| [← Previous: Lesson 4.5](05-edit-and-delete.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 05](05-edit-and-delete-flows.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-----------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Lesson 4.6: Review and checkpoint
+# Module 04: Forms and Validation
+## Lesson 06: Review and checkpoint
 
 ## What you'll learn
 
@@ -304,7 +305,7 @@ question:
 ```text
 # Module 4 Review
 
-Lesson 4.1: HTML forms and POST
+Lesson 01: HTML forms and POST
 - What's the difference between GET and POST, and when do you use each?
   Answer:
 
@@ -324,7 +325,7 @@ Lesson 4.1: HTML forms and POST
   Answer:
 
 
-Lesson 4.2: Flask-WTF forms
+Lesson 02: Flask-WTF forms
 - Can you explain what a form class is, and how it saves you work compared with writing HTML by hand?
   Answer:
 
@@ -341,7 +342,7 @@ Lesson 4.2: Flask-WTF forms
   Answer:
 
 
-Lesson 4.3: Validation
+Lesson 03: Validation
 - Why does the server validate, even if the browser does too?
   Answer:
 
@@ -361,7 +362,7 @@ Lesson 4.3: Validation
   Answer:
 
 
-Lesson 4.4: Post/Redirect/Get, flash messages and saving data
+Lesson 04: Post/Redirect/Get, flash messages and saving data
 - What goes wrong if a route shows a page directly after a successful POST?
   Answer:
 
@@ -384,7 +385,7 @@ Lesson 4.4: Post/Redirect/Get, flash messages and saving data
   Answer:
 
 
-Lesson 4.5: Edit and delete flows
+Lesson 05: Edit and delete flows
 - What does CRUD stand for, and which letter did this lesson add?
   Answer:
 
@@ -457,5 +458,5 @@ language databases speak, and practice it on its own. Then in Module 6 you'll
 bring a real database into TaskTrail, so that what people create is still
 there tomorrow.
 
-| [← Previous: Lesson 4.5](05-edit-and-delete.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 05](05-edit-and-delete-flows.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-----------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

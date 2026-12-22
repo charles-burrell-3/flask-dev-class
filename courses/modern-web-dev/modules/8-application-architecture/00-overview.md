@@ -1,4 +1,4 @@
-# Module 8: Application Architecture
+# Module 08: Application Architecture
 
 ## Welcome to Module 8
 
@@ -38,10 +38,10 @@ By the end of this module you'll be able to:
 
 | Lesson | Topic                                                        | You'll install |
 |--------|--------------------------------------------------------------|----------------|
-| 8.1    | [Blueprints](01-blueprints.md)                               | Nothing        |
-| 8.2    | [The application factory](02-application-factory.md)         | Nothing        |
-| 8.3    | [Configuration and secrets](03-configuration-and-secrets.md) | python-dotenv  |
-| 8.4    | [Review and wrap-up](04-review.md)                           | Nothing        |
+| 01     | [Blueprints](01-blueprints.md)                               | Nothing        |
+| 02     | [The application factory](02-the-application-factory.md)     | Nothing        |
+| 03     | [Configuration and secrets](03-configuration-and-secrets.md) | python-dotenv  |
+| 04     | [Review and wrap-up](04-review.md)                           | Nothing        |
 
 Work through them in order. There's no `checkpoint` tag for this module, because it
 adds no features. Its work is checked at `checkpoint-09`, after testing. But you'll

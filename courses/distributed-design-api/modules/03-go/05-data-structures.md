@@ -1,7 +1,8 @@
-| [← Previous: Lesson 3.4](04-primatives.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.6 →](06-custom-types.md) |
-|:-------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------:|
+| [← Previous: Lesson 04](04-primitive-types.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 06 →](06-custom-types-and-methods.md) |
+|:-----------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------------:|
 
-# Lesson 05: Data Structures
+# Module 03: Introduction to Go
+## Lesson 05: Data Structures
 
 ## 1. Introduction
 
@@ -722,5 +723,5 @@ The next lesson is **Lesson 06: Custom Types and Methods**.
 
 You will learn how to define custom types in Go, attach methods to those types, and use methods to organize behavior around the data they represent.
 
-| [← Previous: Lesson 3.4](04-primatives.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 3.6 →](06-custom-types.md) |
-|:-------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------:|
+| [← Previous: Lesson 04](04-primitive-types.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 06 →](06-custom-types-and-methods.md) |
+|:-----------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------------:|

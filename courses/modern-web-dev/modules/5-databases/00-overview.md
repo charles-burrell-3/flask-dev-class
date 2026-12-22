@@ -1,4 +1,4 @@
-# Module 5: SQL Fundamentals
+# Module 05: SQL Fundamentals
 
 ## Welcome to Module 5
 
@@ -32,14 +32,14 @@ By the end of this module you'll be able to:
 
 ## The lessons
 
-| Lesson | Topic                                                                            | You'll install                     |
-|--------|----------------------------------------------------------------------------------|------------------------------------|
-| 5.1    | [Relational concepts, and drawing TaskTrail's design](01-relational-concepts.md) | Nothing                            |
-| 5.2    | [SQL basics: creating tables, inserting and querying rows](02-sql.md)            | The `sqlite3` shell (Windows only) |
-| 5.3    | [Updates, deletes and constraints](03-updates-deletes-and-constraints.md)        | Nothing                            |
-| 5.4    | [Joins and aggregation](04-joins-and-aggregation.md)                             | Nothing                            |
-| 5.5    | [Many-to-many relationships and indexes](05-many-to-many-and-indexes.md)         | Nothing                            |
-| 5.6    | [Review and wrap-up](06-review.md)                                               | Nothing                            |
+| Lesson | Topic                                                                                  | You'll install                     |
+|--------|----------------------------------------------------------------------------------------|------------------------------------|
+| 01     | [Relational concepts, and drawing TaskTrail's design](01-relational-concepts.md)       | Nothing                            |
+| 02     | [SQL basics: creating tables, inserting and querying rows](02-sql-basics-on-sqlite.md) | The `sqlite3` shell (Windows only) |
+| 03     | [Updates, deletes and constraints](03-updates-deletes-and-constraints.md)              | Nothing                            |
+| 04     | [Joins and aggregation](04-joins-and-aggregation.md)                                   | Nothing                            |
+| 05     | [Many-to-many relationships and indexes](05-many-to-many-and-indexes.md)               | Nothing                            |
+| 06     | [Review and wrap-up](06-review.md)                                                     | Nothing                            |
 
 Work through them in order. Each lesson ends with a "Check yourself". If you
 can't answer those, go back before moving on, since SQL builds on itself

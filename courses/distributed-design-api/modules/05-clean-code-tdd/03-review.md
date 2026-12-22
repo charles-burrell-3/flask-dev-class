@@ -1,7 +1,8 @@
-| [← Previous: Lesson 5.2](02-tdd.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 02](02-principles-of-test-driven-development.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:---------------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Module 05: Clean Code and Test Driven Development — Review
+# Module 05: Clean Code and Test Driven Development
+## Lesson 03: Review
 
 ## Introduction
 
@@ -292,5 +293,5 @@ An important part of the next module will be understanding when to use POST, PUT
 
 These concepts will provide the foundation for designing and implementing HTTP APIs in Go in subsequent modules.
 
-| [← Previous: Lesson 5.2](02-tdd.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 02](02-principles-of-test-driven-development.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:---------------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

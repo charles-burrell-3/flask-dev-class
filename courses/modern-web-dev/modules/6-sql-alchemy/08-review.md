@@ -1,7 +1,8 @@
-| [← Previous: Lesson 6.7](07-wiring.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:---------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 07](07-wiring-crud-to-the-database.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Lesson 6.8: Review and checkpoint
+# Module 06: SQLAlchemy and Migrations
+## Lesson 08: Review and checkpoint
 
 ## What you'll learn
 
@@ -326,7 +327,7 @@ question:
 ```text
 # Module 6 Review
 
-Lesson 6.1: From SQL to ORM
+Lesson 01: From SQL to ORM
 - What does an ORM do, and what does it *not* do?
   Answer:
 
@@ -352,7 +353,7 @@ Lesson 6.1: From SQL to ORM
   Answer:
 
 
-Lesson 6.2: Defining models
+Lesson 02: Defining models
 - What does `Mapped[str | None]` mean, compared with `Mapped[str]`?
   Answer:
 
@@ -375,7 +376,7 @@ Lesson 6.2: Defining models
   Answer:
 
 
-Lesson 6.3: Creating and querying
+Lesson 03: Creating and querying
 - What does `db.session.add(...)` do, and when is the row actually saved?
   Answer:
 
@@ -401,7 +402,7 @@ Lesson 6.3: Creating and querying
   Answer:
 
 
-Lesson 6.4: Relationships
+Lesson 04: Relationships
 - Does a `relationship` add a column to a table? What does it add?
   Answer:
 
@@ -427,7 +428,7 @@ Lesson 6.4: Relationships
   Answer:
 
 
-Lesson 6.5: Many-to-many tags
+Lesson 05: Many-to-many tags
 - Why does a many-to-many relationship need a third table?
   Answer:
 
@@ -453,7 +454,7 @@ Lesson 6.5: Many-to-many tags
   Answer:
 
 
-Lesson 6.6: Migrations with Flask-Migrate
+Lesson 06: Migrations with Flask-Migrate
 - Why can't you just keep using `create_all()` once an app has real data?
   Answer:
 
@@ -482,7 +483,7 @@ Lesson 6.6: Migrations with Flask-Migrate
   Answer:
 
 
-Lesson 6.7: Wiring CRUD to the database
+Lesson 07: Wiring CRUD to the database
 - Why was it a good idea to keep all the data code in `store.py` from Module 4?
   Answer:
 
@@ -562,5 +563,5 @@ their own projects and tasks. Adding `user_id` to the projects that already exis
 be your next migration, and the lookups "inside their owner" that you've been writing
 since Module 4 will finally do what they were built for.
 
-| [← Previous: Lesson 6.7](07-wiring.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:---------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 07](07-wiring-crud-to-the-database.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

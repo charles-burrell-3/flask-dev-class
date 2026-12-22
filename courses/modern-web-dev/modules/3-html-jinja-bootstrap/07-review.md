@@ -1,7 +1,8 @@
-| [← Previous: Lesson 3.6](06-interface.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 06](06-build-the-tasktrail-interface.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-## Lesson 3.7: Review and checkpoint
+# Module 03: Jinja Templates, HTML/CSS and Bootstrap
+## Lesson 07: Review and checkpoint
 
 ### What you'll learn
 
@@ -113,7 +114,7 @@ question:
 ```text
 # Module 3 Review
 
-Lesson 3.1: Jinja basics
+Lesson 01: Jinja basics
 - Can you explain the difference between `{{ ... }}` and `{% ... %}`?
   Answer:
 
@@ -127,7 +128,7 @@ Lesson 3.1: Jinja basics
   Answer:
 
 
-Lesson 3.2: Template inheritance
+Lesson 02: Template inheritance
 - Can you explain what `{% extends %}` and `{% block %}` do?
   Answer:
 
@@ -141,7 +142,7 @@ Lesson 3.2: Template inheritance
   Answer:
 
 
-Lesson 3.3: HTML and CSS essentials
+Lesson 03: HTML and CSS essentials
 - Can you name the four layers of the box model, from inside to outside?
   Answer:
 
@@ -155,7 +156,7 @@ Lesson 3.3: HTML and CSS essentials
   Answer:
 
 
-Lesson 3.4: Styling with Bootstrap
+Lesson 04: Styling with Bootstrap
 - Does your project list show one, two or three cards per row as you resize?
   Answer:
 
@@ -169,7 +170,7 @@ Lesson 3.4: Styling with Bootstrap
   Answer:
 
 
-Lesson 3.5: Flash messages and error pages
+Lesson 05: Flash messages and error pages
 - Why do flash messages need a `SECRET_KEY`?
   Answer:
 
@@ -183,7 +184,7 @@ Lesson 3.5: Flash messages and error pages
   Answer:
 
 
-Lesson 3.6: Build the TaskTrail interface
+Lesson 06: Build the TaskTrail interface
 - Do both pages work for all three sample projects?
   Answer:
 
@@ -233,5 +234,5 @@ data from the browser. In Module 4 you'll add forms, so people can create,
 edit and delete projects and tasks. You'll also learn how to check what
 they type before you trust it.
 
-| [← Previous: Lesson 3.6](06-interface.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 06](06-build-the-tasktrail-interface.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

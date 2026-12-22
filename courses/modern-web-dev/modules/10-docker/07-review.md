@@ -1,7 +1,8 @@
-| [← Previous: Lesson 10.6](06-migrations-and-persistence.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 06](06-migrations-seed-data-and-persistence.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Lesson 10.7: Review and checkpoint
+# Module 10: Docker, Compose and PostgreSQL
+## Lesson 07: Review and checkpoint
 
 ## What you'll learn
 
@@ -343,7 +344,7 @@ question:
 ```text
 # Module 10 Review
 
-Lesson 10.1: Container concepts
+Lesson 01: Container concepts
 - What's the difference between an image and a container? Which one do you *run*?
   Answer:
 
@@ -369,7 +370,7 @@ Lesson 10.1: Container concepts
   Answer:
 
 
-Lesson 10.2: A Dockerfile for TaskTrail
+Lesson 02: A Dockerfile for TaskTrail
 - What does a Dockerfile do? What does `FROM` mean?
   Answer:
 
@@ -401,7 +402,7 @@ Lesson 10.2: A Dockerfile for TaskTrail
   Answer:
 
 
-Lesson 10.3: Run, debug and inspect
+Lesson 03: Run, debug and inspect
 - What's the first thing you do when a container won't start? What does `docker ps -a` tell you that `docker ps` doesn't?
   Answer:
 
@@ -430,7 +431,7 @@ Lesson 10.3: Run, debug and inspect
   Answer:
 
 
-Lesson 10.4: Docker Compose
+Lesson 04: Docker Compose
 - What problem does Docker Compose solve? What's a *service*?
   Answer:
 
@@ -468,7 +469,7 @@ Lesson 10.4: Docker Compose
   Answer:
 
 
-Lesson 10.5: PostgreSQL in a container
+Lesson 05: PostgreSQL in a container
 - Why is a SQLite file inside the app's container a poor choice for a deployed app?
   Answer:
 
@@ -500,7 +501,7 @@ Lesson 10.5: PostgreSQL in a container
   Answer:
 
 
-Lesson 10.6: Migrations, seed data and persistence
+Lesson 06: Migrations, seed data and persistence
 - Why does `docker compose run` work properly for migrations now, when it didn't in Lesson 10.4?
   Answer:
 
@@ -587,5 +588,5 @@ TaskTrail can now be started on any computer with Docker, from a fresh clone, wi
 infrastructure *as code*, so it can be reviewed, repeated and undone, just as you've been doing with your application. You'll start on your own laptop, where mistakes cost nothing, by describing the
 same containers you wrote in `compose.yaml`, learn to read a plan before running it, and keep state files and secrets out of Git. Those same skills carry straight over to the hosting platform in Module 12.
 
-| [← Previous: Lesson 10.6](06-migrations-and-persistence.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 06](06-migrations-seed-data-and-persistence.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

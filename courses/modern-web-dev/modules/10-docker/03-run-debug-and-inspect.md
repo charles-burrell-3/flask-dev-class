@@ -1,7 +1,8 @@
-| [← Previous: Lesson 10.2](02-dockerfile.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 10.4 →](04-docker-compose.md) |
-|:--------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------:|
+| [← Previous: Lesson 02](02-a-dockerfile-for-tasktrail.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-docker-compose.md) |
+|:----------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------:|
 
-# Lesson 10.3: Run, debug and inspect
+# Module 10: Docker, Compose and PostgreSQL
+## Lesson 03: Run, debug and inspect
 
 ## What you'll learn
 
@@ -425,5 +426,5 @@ Typing a long `docker run` command for each one is a recipe for mistakes. In **L
 file, `compose.yaml`, with **Docker Compose**, start everything with a single command, and move the settings into
 `.env` and `.env.example`.
 
-| [← Previous: Lesson 10.2](02-dockerfile.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 10.4 →](04-docker-compose.md) |
-|:--------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------:|
+| [← Previous: Lesson 02](02-a-dockerfile-for-tasktrail.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-docker-compose.md) |
+|:----------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------------:|

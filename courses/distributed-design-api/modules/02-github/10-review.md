@@ -1,7 +1,8 @@
-| [← Previous: Lesson 2.9](09-tagging-release.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 09](09-tagging-and-releases.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:----------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Module 02 Review: Git and GitHub
+# Module 02: Git and GitHub
+## Lesson 10: Review
 
 ## 1. Introduction
 
@@ -459,5 +460,5 @@ You will learn how to install and configure Go, understand its development envir
 
 The Git and GitHub workflow established in this module will continue throughout the remainder of the course.
 
-| [← Previous: Lesson 2.9](09-tagging-release.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 09](09-tagging-and-releases.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:----------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

@@ -1,7 +1,8 @@
-| [← Previous: Lesson 9.5](05-testing-crud-and-ownership.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.7 →](07-review.md) |
-|:-----------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+| [← Previous: Lesson 05](05-testing-crud-and-ownership.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 07 →](07-review.md) |
+|:----------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------:|
 
-# Lesson 9.6: Linting with ruff
+# Module 09: Testing with pytest
+## Lesson 06: Linting with ruff
 
 ## What you'll learn
 
@@ -435,5 +436,5 @@ You now have tests, coverage, a linter, and a commit hook that runs the lot. In 
 Module 9: close any remaining gap to the 80% coverage gate, run the complete set of checks, open and merge
 the pull request, and tag **`checkpoint-09`**.
 
-| [← Previous: Lesson 9.5](05-testing-crud-and-ownership.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.7 →](07-review.md) |
-|:-----------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+| [← Previous: Lesson 05](05-testing-crud-and-ownership.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 07 →](07-review.md) |
+|:----------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------:|

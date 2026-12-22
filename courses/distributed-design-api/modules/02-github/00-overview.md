@@ -153,15 +153,15 @@ The GitHub repository established in this module will serve as the source-code r
 
 ## The lessons
 
-| Lesson | Topic                                                                  | You'll install |
-|--------|------------------------------------------------------------------------|----------------|
-| 2.1    | [Introduction to Git and GitHub](01-introduction-to-git-and-github.md) | Nothing        |
-| 2.2    | [Creating a GitHub Account](02-accounts.md)                            | Nothing        |
-| 2.3    | [Installing Git](03-install.md)                                        | Git            |
-| 2.4    | [Creating a GitHub Repository](04-remote-repository.md)                | Nothing        |
-| 2.5    | [Creating a Local Repository](05-local-repository.md)                  | Nothing        |
-| 2.6    | [Branch-Based Development](06-branch-development.md)                   | Nothing        |
-| 2.7    | [Pull Requests](07-pull-request.md)                                    | Nothing        |
-| 2.8    | [Branch Protection and Repository Rulesets](08-branch-protection.md)   | Nothing        |
-| 2.9    | [Tagging and Releases](09-tagging-release.md)                          | Nothing        |
-| 2.10   | [Module 02 Review: Git and GitHub](10-review.md)                       | Nothing        |
+| Lesson | Topic                                                                                        | You'll install |
+|--------|----------------------------------------------------------------------------------------------|----------------|
+| 01     | [Introduction to Git and GitHub](01-introduction-to-git-and-github.md)                       | Nothing        |
+| 02     | [Creating a GitHub Account](02-creating-a-github-account.md)                                 | Nothing        |
+| 03     | [Installing Git](03-installing-git.md)                                                       | Git            |
+| 04     | [Creating a GitHub Repository](04-creating-a-github-repository.md)                           | Nothing        |
+| 05     | [Creating a Local Repository](05-creating-a-local-repository.md)                             | Nothing        |
+| 06     | [Branch-Based Development](06-branch-based-development.md)                                   | Nothing        |
+| 07     | [Pull Requests](07-pull-requests.md)                                                         | Nothing        |
+| 08     | [Branch Protection and Repository Rulesets](08-branch-protection-and-repository-rulesets.md) | Nothing        |
+| 09     | [Tagging and Releases](09-tagging-and-releases.md)                                           | Nothing        |
+| 10     | [Module 02 Review: Git and GitHub](10-review.md)                                             | Nothing        |

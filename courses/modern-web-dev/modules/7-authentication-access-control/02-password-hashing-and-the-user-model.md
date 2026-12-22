@@ -1,7 +1,8 @@
-| [← Previous: Lesson 7.1](01-sessions-and-cookies.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.3 →](03-registration-and-login.md) |
-|:-----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------------:|
+| [← Previous: Lesson 01](01-sessions-and-cookies.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 03 →](03-registration-and-login.md) |
+|:----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------:|
 
-# Lesson 7.2: Password hashing and the `User` model
+# Module 07: Authentication and Access Control
+## Lesson 02: Password hashing and the `User` model
 
 ## What you'll learn
 
@@ -563,5 +564,5 @@ Lesson 7.3 you'll build the **registration** and **login** pages, and use the
 **Flask-Login** library to put "who's logged in" into the session you inspected in
 Lesson 7.1.
 
-| [← Previous: Lesson 7.1](01-sessions-and-cookies.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.3 →](03-registration-and-login.md) |
-|:-----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------------:|
+| [← Previous: Lesson 01](01-sessions-and-cookies.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 03 →](03-registration-and-login.md) |
+|:----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------:|

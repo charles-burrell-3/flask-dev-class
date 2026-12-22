@@ -41,15 +41,15 @@ By the end of this module you'll be able to:
 
 ## The lessons
 
-| Lesson | Topic                                                                     | You'll install                    |
-|--------|---------------------------------------------------------------------------|-----------------------------------|
-| 10.1   | [Container concepts](01-container-concepts.md)                            | Docker Desktop                    |
-| 10.2   | [A Dockerfile for TaskTrail](02-dockerfile.md)                            | Nothing                           |
-| 10.3   | [Run, debug and inspect](03-run-debug-and-inspect.md)                     | Nothing                           |
-| 10.4   | [Docker Compose](04-docker-compose.md)                                    | Nothing                           |
-| 10.5   | [PostgreSQL in a container](05-postgresql.md)                             | `psycopg` (the PostgreSQL driver) |
-| 10.6   | [Migrations, seed data and persistence](06-migrations-and-persistence.md) | Nothing                           |
-| 10.7   | [Review and checkpoint](07-review.md)                                     | Nothing                           |
+| Lesson | Topic                                                                               | You'll install                    |
+|--------|-------------------------------------------------------------------------------------|-----------------------------------|
+| 01     | [Container concepts](01-container-concepts.md)                                      | Docker Desktop                    |
+| 02     | [A Dockerfile for TaskTrail](02-a-dockerfile-for-tasktrail.md)                      | Nothing                           |
+| 03     | [Run, debug and inspect](03-run-debug-and-inspect.md)                               | Nothing                           |
+| 04     | [Docker Compose](04-docker-compose.md)                                              | Nothing                           |
+| 05     | [PostgreSQL in a container](05-postgresql-in-a-container.md)                        | `psycopg` (the PostgreSQL driver) |
+| 06     | [Migrations, seed data and persistence](06-migrations-seed-data-and-persistence.md) | Nothing                           |
+| 07     | [Review and checkpoint](07-review.md)                                               | Nothing                           |
 
 Work through them in order. There are two tags in this module: **`checkpoint-10a`** after Lesson 10.2,
 when your image builds and runs, and **`checkpoint-10`** at the end.

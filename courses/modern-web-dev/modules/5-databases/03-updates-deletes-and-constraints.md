@@ -1,7 +1,8 @@
-| [← Previous: Lesson 5.2](02-sql.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.4 →](04-joins-and-aggregation.md) |
-|:------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------:|
+| [← Previous: Lesson 02](02-sql-basics-on-sqlite.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-joins-and-aggregation.md) |
+|:----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------:|
 
-# Lesson 5.3: Updates, deletes and constraints
+# Module 05: SQL Fundamentals
+## Lesson 03: Updates, deletes and constraints
 
 ## What you'll learn
 
@@ -550,5 +551,5 @@ a time. The point of a relational database is that you can ask questions that
 span several. In Lesson 5.4 you'll learn **joins**, to combine tasks with their
 projects (and their users), and **aggregation**, to count and summarize them.
 
-| [← Previous: Lesson 5.2](02-sql.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.4 →](04-joins-and-aggregation.md) |
-|:------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------:|
+| [← Previous: Lesson 02](02-sql-basics-on-sqlite.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-joins-and-aggregation.md) |
+|:----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-------------------------------------------------:|

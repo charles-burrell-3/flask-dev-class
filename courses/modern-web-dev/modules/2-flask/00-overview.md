@@ -1,4 +1,4 @@
-# Module 2: Your First Flask App
+# Module 02: Your First Flask App
 
 ## Welcome to Module 2
 
@@ -13,15 +13,15 @@ time in this whole course.
 
 ## The lessons
 
-| Lesson | Topic                                                                    | You'll install |
-|--------|--------------------------------------------------------------------------|----------------|
-| 2.1    | [How the web works](01-web.md)                                           | Nothing        |
-| 2.2    | [Your first Flask app](02-flask.md)                                      | Flask          |
-| 2.3    | [Routing in depth](03-routing.md)                                        | Nothing        |
-| 2.4    | [Requests and responses](04-request-response.md)                         | Nothing        |
-| 2.5    | [Project structure, configuration and a README](05-project-structure.md) | Nothing        |
-| 2.6    | [Reading errors and debugging](06-errors-debugging.md)                   | Nothing        |
-| 2.7    | [Review and checkpoint](07-review.md)                                    | Nothing        |
+| Lesson | Topic                                                                                               | You'll install |
+|--------|-----------------------------------------------------------------------------------------------------|----------------|
+| 01     | [How the web works](01-how-the-web-works.md)                                                        | Nothing        |
+| 02     | [Your first Flask app](02-your-first-flask-app.md)                                                  | Flask          |
+| 03     | [Routing in depth](03-routing-in-depth.md)                                                          | Nothing        |
+| 04     | [Requests and responses](04-requests-and-responses.md)                                              | Nothing        |
+| 05     | [Project structure, configuration and a README](05-project-structure-configuration-and-a-readme.md) | Nothing        |
+| 06     | [Reading errors and debugging](06-reading-errors-and-debugging.md)                                  | Nothing        |
+| 07     | [Review and checkpoint](07-review.md)                                                               | Nothing        |
 
 ## Before you start
 

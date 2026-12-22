@@ -1,4 +1,4 @@
-# Module 0: Getting Set Up
+# Module 00: Getting Set Up
 
 ## Welcome
 
@@ -58,18 +58,18 @@ you can't use yet. Git, for example, comes right at the start of Module 1.
 
 ## The lessons
 
-| Lesson | Topic                                                              | You'll install                           |
-|--------|--------------------------------------------------------------------|------------------------------------------|
-| 0.1    | [Welcome to the course](01-welcome.md)                             | Nothing                                  |
-| 0.2    | [The terminal, just enough](02-terminal.md)                        | Nothing                                  |
-| 0.3    | [Why use a package manager](03-package-manager.md)                 | Nothing                                  |
-| 0.4    | [Installing Homebrew or Chocolatey](04-install-package-manager.md) | Homebrew (macOS) or Chocolatey (Windows) |
-| 0.5    | [Installing Python 3 and VS Code](05-python-vs-code.md)            | Python 3, VS Code, Python extension      |
-| 0.6    | [Meet uv](06-uv.md)                                                | `uv`                                     |
-| 0.7    | [Your first Python file](07-python.md)                             | Nothing                                  |
-| 0.8    | [Simple shell scripts](08-shell.md)                                | Nothing                                  |
-| 0.9    | [Automating with make](09-make.md)                                 | `make` (Windows only)                    |
-| 0.10   | [Verify your setup](10-verify.md)                                  | Nothing                                  |
+| Lesson | Topic                                                                        | You'll install                           |
+|--------|------------------------------------------------------------------------------|------------------------------------------|
+| 01     | [Welcome to the course](01-welcome-to-the-course.md)                         | Nothing                                  |
+| 02     | [The terminal, just enough](02-the-terminal-just-enough.md)                  | Nothing                                  |
+| 03     | [Why use a package manager](03-why-use-a-package-manager.md)                 | Nothing                                  |
+| 04     | [Installing Homebrew or Chocolatey](04-installing-homebrew-or-chocolatey.md) | Homebrew (macOS) or Chocolatey (Windows) |
+| 05     | [Installing Python 3 and VS Code](05-installing-python-3-and-vs-code.md)     | Python 3, VS Code, Python extension      |
+| 06     | [Meet uv](06-meet-uv.md)                                                     | `uv`                                     |
+| 07     | [Your first Python file](07-your-first-python-file.md)                       | Nothing                                  |
+| 08     | [Simple shell scripts](08-simple-shell-scripts.md)                           | Nothing                                  |
+| 09     | [Automating with make](09-automating-with-make.md)                           | `make` (Windows only)                    |
+| 10     | [Verify your setup](10-verify-your-setup.md)                                 | Nothing                                  |
 
 ## Before you start
 

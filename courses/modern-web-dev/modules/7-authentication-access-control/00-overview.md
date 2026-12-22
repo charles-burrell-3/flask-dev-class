@@ -1,4 +1,4 @@
-# Module 7: Authentication and Access Control
+# Module 07: Authentication and Access Control
 
 ## Welcome to Module 7
 
@@ -36,12 +36,12 @@ By the end of this module you'll be able to:
 
 | Lesson | Topic                                                                               | You'll install |
 |--------|-------------------------------------------------------------------------------------|----------------|
-| 7.1    | [Sessions and cookies](01-sessions-and-cookies.md)                                  | Nothing        |
-| 7.2    | [Password hashing, and the `User` model](02-password-hashing-and-the-user-model.md) | Nothing        |
-| 7.3    | [Registration and login](03-registration-and-login.md)                              | Flask-Login    |
-| 7.4    | [Protecting routes](04-protecting-routes.md)                                        | Nothing        |
-| 7.5    | [Ownership and data scoping](05-ownership-and-data-scoping.md)                      | Nothing        |
-| 7.6    | [Review and checkpoint](06-review.md)                                               | Nothing        |
+| 01     | [Sessions and cookies](01-sessions-and-cookies.md)                                  | Nothing        |
+| 02     | [Password hashing, and the `User` model](02-password-hashing-and-the-user-model.md) | Nothing        |
+| 03     | [Registration and login](03-registration-and-login.md)                              | Flask-Login    |
+| 04     | [Protecting routes](04-protecting-routes.md)                                        | Nothing        |
+| 05     | [Ownership and data scoping](05-ownership-and-data-scoping.md)                      | Nothing        |
+| 06     | [Review and checkpoint](06-review.md)                                               | Nothing        |
 
 Work through them in order. Lesson 7.5 is the most important one in the module, and
 probably the most valuable security lesson in the whole course, so don't rush to

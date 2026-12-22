@@ -1,4 +1,4 @@
-# Module 9: Testing with pytest
+# Module 09: Testing with pytest
 
 ## Welcome to Module 9
 
@@ -31,13 +31,13 @@ By the end of this module you'll be able to:
 
 | Lesson | Topic                                                                  | You'll install                                        |
 |--------|------------------------------------------------------------------------|-------------------------------------------------------|
-| 9.1    | [pytest basics](01-pytest-basics.md)                                   | `pytest` (a development-only dependency)              |
-| 9.2    | [Code coverage and a pre-commit hook](02-code-coverage.md)             | `pytest-cov` and `pre-commit` (both development-only) |
-| 9.3    | [The test client and fixtures](03-test-client-and-fixtures.md)         | Nothing                                               |
-| 9.4    | [Testing registration and login](04-testing-registration-and-login.md) | Nothing                                               |
-| 9.5    | [Testing CRUD and ownership](05-testing-crud-and-ownership.md)         | Nothing                                               |
-| 9.6    | [Linting with ruff](06-linting-with-ruff.md)                           | `ruff` (also development-only)                        |
-| 9.7    | [Review and checkpoint](07-review.md)                                  | Nothing                                               |
+| 01     | [pytest basics](01-pytest-basics.md)                                   | `pytest` (a development-only dependency)              |
+| 02     | [Code coverage and a pre-commit hook](02-code-coverage.md)             | `pytest-cov` and `pre-commit` (both development-only) |
+| 03     | [The test client and fixtures](03-the-test-client-and-fixtures.md)     | Nothing                                               |
+| 04     | [Testing registration and login](04-testing-registration-and-login.md) | Nothing                                               |
+| 05     | [Testing CRUD and ownership](05-testing-crud-and-ownership.md)         | Nothing                                               |
+| 06     | [Linting with ruff](06-linting-with-ruff.md)                           | `ruff` (also development-only)                        |
+| 07     | [Review and checkpoint](07-review.md)                                  | Nothing                                               |
 
 Work through them in order. This module ends with the tag `checkpoint-09`, which covers
 Modules 8 and 9 together: your structure (blueprints, factory, config) plus a passing test suite that meets the coverage gate.

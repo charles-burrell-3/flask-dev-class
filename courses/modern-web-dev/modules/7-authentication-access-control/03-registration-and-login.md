@@ -1,7 +1,8 @@
-| [← Previous: Lesson 7.2](02-password-hashing-and-the-user-model.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.4 →](04-protecting-routes.md) |
-|:--------------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|
+| [← Previous: Lesson 02](02-password-hashing-and-the-user-model.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-protecting-routes.md) |
+|:-------------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------:|
 
-# Lesson 7.3: Registration and login
+# Module 07: Authentication and Access Control
+## Lesson 03: Registration and login
 
 ## What you'll learn
 
@@ -529,5 +530,5 @@ anything. In Lesson 7.4 you'll **protect the routes**, so that private pages nee
 login, and learn how to send people back to the page they wanted. There's a classic
 security trap in that last part, and you'll defuse it.
 
-| [← Previous: Lesson 7.2](02-password-hashing-and-the-user-model.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.4 →](04-protecting-routes.md) |
-|:--------------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|
+| [← Previous: Lesson 02](02-password-hashing-and-the-user-model.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 04 →](04-protecting-routes.md) |
+|:-------------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------:|

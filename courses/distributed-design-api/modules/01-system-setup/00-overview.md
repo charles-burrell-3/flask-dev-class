@@ -1,4 +1,4 @@
-# Module 01: System Setup --- Overview
+# Module 01: System Setup
 
 ## Purpose
 
@@ -53,8 +53,8 @@ workflow, follow that instruction.
 
 ## Lessons
 
-1.  [Package Managers: Homebrew and Chocolatey](01-package-managers.md)
-2.  [Understanding and Installing an IDE](02-ide-setup.md)
+1.  [Package Managers: Homebrew and Chocolatey](01-package-managers-homebrew-and-chocolatey.md)
+2.  [Understanding and Installing an IDE](02-understanding-and-installing-an-ide.md)
 
 ## Deliverables
 
@@ -102,8 +102,8 @@ The module is complete when:
 
 ## The lessons
 
-| Lesson | Topic                                                                  | You'll install                           |
-|--------|------------------------------------------------------------------------|------------------------------------------|
-| 1.1    | [Package Managers --- Homebrew and Chocolatey](01-package-managers.md) | Homebrew (macOS) or Chocolatey (Windows) |
-| 1.2    | [Understanding and Installing an IDE](02-ide-setup.md)                 | Visual Studio Code                       |
-| 1.3    | [System Setup --- Review](03-review.md)                                | Nothing                                  |
+| Lesson | Topic                                                                                          | You'll install                           |
+|--------|------------------------------------------------------------------------------------------------|------------------------------------------|
+| 01     | [Package Managers --- Homebrew and Chocolatey](01-package-managers-homebrew-and-chocolatey.md) | Homebrew (macOS) or Chocolatey (Windows) |
+| 02     | [Understanding and Installing an IDE](02-understanding-and-installing-an-ide.md)               | Visual Studio Code                       |
+| 03     | [System Setup --- Review](03-review.md)                                                        | Nothing                                  |

@@ -1,7 +1,8 @@
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.2 →](02-sql.md) |
-|:----------------------------------|:------------------------------------------------:|--------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-sql-basics-on-sqlite.md) |
+|:----------------------------------|:------------------------------------------------:|------------------------------------------------:|
 
-# Lesson 5.1: Relational concepts
+# Module 05: SQL Fundamentals
+## Lesson 01: Relational concepts
 
 ## What you'll learn
 
@@ -394,5 +395,5 @@ You've designed a database, so it's time to build one. In Lesson 5.2 you'll
 open the `sqlite3` shell, create a couple of the tables from your design,
 fill them with data, and ask your first questions in SQL.
 
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.2 →](02-sql.md) |
-|:----------------------------------|:------------------------------------------------:|--------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-sql-basics-on-sqlite.md) |
+|:----------------------------------|:------------------------------------------------:|------------------------------------------------:|

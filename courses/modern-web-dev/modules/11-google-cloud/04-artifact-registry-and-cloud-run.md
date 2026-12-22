@@ -1,7 +1,8 @@
-| [← Previous: Lesson 11.3](03-iam-and-service-accounts.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.5 →](05-cloud-sql-and-secret-manager.md) |
-|:----------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------------------:|
+| [← Previous: Lesson 03](03-iam-and-service-accounts.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-cloud-sql-and-secret-manager.md) |
+|:--------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------------:|
 
-# Lesson 11.4: Artifact Registry and Cloud Run
+# Module 11: Google Cloud foundations
+## Lesson 04: Artifact Registry and Cloud Run
 
 ## What you'll learn
 
@@ -436,5 +437,5 @@ git push
 The app has somewhere to run, but nothing to remember with. In **Lesson 11.5** you'll meet **Cloud SQL**, Google's managed PostgreSQL, and **Secret Manager**, and see how the Cloud Run service reaches the database through the `/cloudsql` socket
 without the database being exposed to the world. You'll also decide the instance size and cost, and learn why a small paid instance is a better plan than the free trial.
 
-| [← Previous: Lesson 11.3](03-iam-and-service-accounts.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.5 →](05-cloud-sql-and-secret-manager.md) |
-|:----------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------------------:|
+| [← Previous: Lesson 03](03-iam-and-service-accounts.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-cloud-sql-and-secret-manager.md) |
+|:--------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------------:|

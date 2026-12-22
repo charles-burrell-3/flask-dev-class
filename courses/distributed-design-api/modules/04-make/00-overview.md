@@ -133,8 +133,8 @@ The next lesson introduces Makefiles, explains how Make processes targets and de
 
 ## The lessons
 
-| Lesson | Topic                                                 | You'll install     |
-|--------|-------------------------------------------------------|--------------------|
-| 4.1    | [Introduction to Makefiles](01-makefile.md)           | Nothing            |
-| 4.2    | [Installing Make](02-installation.md)                 | GNU Make (Windows) |
-| 4.3    | [Module 04 Review: Make Is Your Friend](03-review.md) | Nothing            |
+| Lesson | Topic                                                        | You'll install     |
+|--------|--------------------------------------------------------------|--------------------|
+| 01     | [Introduction to Makefiles](01-introduction-to-makefiles.md) | Nothing            |
+| 02     | [Installing Make](02-installing-make.md)                     | GNU Make (Windows) |
+| 03     | [Module 04 Review: Make Is Your Friend](03-review.md)        | Nothing            |

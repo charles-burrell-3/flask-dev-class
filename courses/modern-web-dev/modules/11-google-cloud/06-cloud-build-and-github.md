@@ -1,7 +1,8 @@
-| [← Previous: Lesson 11.5](05-cloud-sql-and-secret-manager.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.7 →](07-review.md) |
-|:--------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------:|
+| [← Previous: Lesson 05](05-cloud-sql-and-secret-manager.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 07 →](07-review.md) |
+|:------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------:|
 
-# Lesson 11.6: Cloud Build and GitHub
+# Module 11: Google Cloud foundations
+## Lesson 06: Cloud Build and GitHub
 
 ## What you'll learn
 
@@ -279,5 +280,5 @@ If you delete the connection, Terraform's trigger in Module 12 would have nothin
 
 You've seen every box in the picture, and you've done the manual steps. **Lesson 11.7** pulls it together: you'll create the **storage bucket** that Terraform will use to keep its state, go through a **checklist** to confirm every piece of manual setup is in place, update **`make check`**, and write the handoff record. Then you'll open the pull request and tag **`checkpoint-11`**.
 
-| [← Previous: Lesson 11.5](05-cloud-sql-and-secret-manager.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 11.7 →](07-review.md) |
-|:--------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|------------------------------------:|
+| [← Previous: Lesson 05](05-cloud-sql-and-secret-manager.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 07 →](07-review.md) |
+|:------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------:|

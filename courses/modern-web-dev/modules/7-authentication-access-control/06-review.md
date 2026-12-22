@@ -1,7 +1,8 @@
-| [← Previous: Lesson 7.5](05-ownership-and-data-scoping.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:-----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 05](05-ownership-and-data-scoping.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Lesson 7.6: Review and checkpoint
+# Module 07: Authentication and Access Control
+## Lesson 06: Review and checkpoint
 
 ## What you'll learn
 
@@ -373,7 +374,7 @@ question:
 ```text
 # Module 7 Review
 
-Lesson 7.1: Sessions and cookies
+Lesson 01: Sessions and cookies
 - Why is HTTP called "stateless"? What problem does that cause?
   Answer:
 
@@ -399,7 +400,7 @@ Lesson 7.1: Sessions and cookies
   Answer:
 
 
-Lesson 7.2: Password hashing and the `User` model
+Lesson 02: Password hashing and the `User` model
 - Why must a password never be stored as it was typed?
   Answer:
 
@@ -428,7 +429,7 @@ Lesson 7.2: Password hashing and the `User` model
   Answer:
 
 
-Lesson 7.3: Registration and login
+Lesson 03: Registration and login
 - What does Flask-Login do, and what does it leave for you?
   Answer:
 
@@ -457,7 +458,7 @@ Lesson 7.3: Registration and login
   Answer:
 
 
-Lesson 7.4: Protecting routes
+Lesson 04: Protecting routes
 - What does `@login_required` do when an anonymous visitor reaches the route?
   Answer:
 
@@ -483,7 +484,7 @@ Lesson 7.4: Protecting routes
   Answer:
 
 
-Lesson 7.5: Ownership and data scoping
+Lesson 05: Ownership and data scoping
 - What is an insecure direct object reference? How would an attacker use one?
   Answer:
 
@@ -568,5 +569,5 @@ the app with an **application factory**, and move every secret and setting out o
 code into **environment variables**, which finally fixes the problem we've been warning
 you about since Module 3.
 
-| [← Previous: Lesson 7.5](05-ownership-and-data-scoping.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:-----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 05](05-ownership-and-data-scoping.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:----------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

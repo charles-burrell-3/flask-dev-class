@@ -1,7 +1,8 @@
-| [← Previous: Lesson 5.3](03-updates-deletes-and-constraints.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.5 →](05-many-to-many-and-indexes.md) |
-|:----------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------:|
+| [← Previous: Lesson 03](03-updates-deletes-and-constraints.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-many-to-many-and-indexes.md) |
+|:---------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------------:|
 
-# Lesson 5.4: Joins and aggregation
+# Module 05: SQL Fundamentals
+## Lesson 04: Joins and aggregation
 
 ## What you'll learn
 
@@ -495,5 +496,5 @@ have many tags and a tag can be on many tasks, and as you saw in Lesson 5.1 that
 needs a table in the middle. In Lesson 5.5 you'll build it, query across it with
 two joins, and learn what an **index** is and why databases use them.
 
-| [← Previous: Lesson 5.3](03-updates-deletes-and-constraints.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.5 →](05-many-to-many-and-indexes.md) |
-|:----------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------:|
+| [← Previous: Lesson 03](03-updates-deletes-and-constraints.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-many-to-many-and-indexes.md) |
+|:---------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------------:|

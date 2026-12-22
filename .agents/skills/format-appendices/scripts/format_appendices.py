@@ -219,24 +219,25 @@ def lesson_sort_key(path: Path) -> tuple[int, str]:
 
 
 def parse_lesson_meta(path: Path) -> tuple[str, str]:
-    mod_m = re.match(r"^(\d+)[_-]", path.parent.name)
-    mod_num = str(int(mod_m.group(1))) if mod_m else "0"
     file_m = re.match(r"^(\d+)-", path.name)
-    file_num = str(int(file_m.group(1))) if file_m else "0"
+    file_num = f"{int(file_m.group(1)):02d}" if file_m else "00"
 
-    for line in path.read_text(encoding="utf-8").splitlines():
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for line in lines:
         s = line.strip()
         m = LESSON_HEADING_RE.match(s)
         if m:
             raw_num, title = m.group(1), m.group(2)
-            num = raw_num if "." in raw_num else f"{mod_num}.{int(raw_num)}"
-            return num, title
+            lesson_int = int(raw_num.split(".")[-1])
+            return f"{lesson_int:02d}", title
+    for line in lines:
+        s = line.strip()
         rm = MODULE_REVIEW_HEADING_RE.match(s)
         if rm:
-            return f"{mod_num}.{file_num}", rm.group(2)
+            return file_num, rm.group(2)
         hm = re.match(r"^#{1,2}\s+(.+?)\s*$", s)
         if hm:
-            return f"{mod_num}.{file_num}", hm.group(1)
+            return file_num, hm.group(1)
     raise ValueError(f"Could not find lesson heading in {path}")
 
 

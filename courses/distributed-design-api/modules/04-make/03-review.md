@@ -1,7 +1,8 @@
-| [← Previous: Lesson 4.2](02-installation.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:---------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 02](02-installing-make.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-----------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Module 04 Review: Make Is Your Friend
+# Module 04: Make Is Your Friend
+## Lesson 03: Review
 
 ## Introduction
 
@@ -253,5 +254,5 @@ You will also practice improving existing code without changing its externally o
 
 The automation established in this module will support that work by giving you consistent commands for formatting, vetting, and testing your Go code.
 
-| [← Previous: Lesson 4.2](02-installation.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:---------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 02](02-installing-make.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:-----------------------------------------------|:---------------------------------:|-------------------------------------------------:|

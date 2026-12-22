@@ -1,7 +1,8 @@
-| [← Previous: Lesson 7.4](04-protecting-routes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.6 →](06-review.md) |
-|:--------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+| [← Previous: Lesson 04](04-protecting-routes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 06 →](06-review.md) |
+|:-------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------:|
 
-# Lesson 7.5: Ownership and data scoping
+# Module 07: Authentication and Access Control
+## Lesson 05: Ownership and data scoping
 
 ## What you'll learn
 
@@ -408,5 +409,5 @@ the module, you'll check your work against the common mistakes (forgetting to sc
 route, trusting `next`, leaving the secret key in the code), walk through the whole
 app one more time, review your own pull request, and tag `checkpoint-07`.
 
-| [← Previous: Lesson 7.4](04-protecting-routes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 7.6 →](06-review.md) |
-|:--------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+| [← Previous: Lesson 04](04-protecting-routes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 06 →](06-review.md) |
+|:-------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------:|

@@ -1,7 +1,8 @@
-| [← Previous: Lesson 5.4](04-joins-and-aggregation.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.6 →](06-review.md) |
-|:------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+| [← Previous: Lesson 04](04-joins-and-aggregation.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 06 →](06-review.md) |
+|:-----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------:|
 
-# Lesson 5.5: Many-to-many and indexes
+# Module 05: SQL Fundamentals
+## Lesson 05: Many-to-many and indexes
 
 ## What you'll learn
 
@@ -644,5 +645,5 @@ for your work, review it yourself, and merge it. Then, in Module 6, you'll stop
 writing SQL by hand and have **SQLAlchemy** write it for you from Python classes,
 with these same tables underneath.
 
-| [← Previous: Lesson 5.4](04-joins-and-aggregation.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 5.6 →](06-review.md) |
-|:------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------:|
+| [← Previous: Lesson 04](04-joins-and-aggregation.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 06 →](06-review.md) |
+|:-----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------:|

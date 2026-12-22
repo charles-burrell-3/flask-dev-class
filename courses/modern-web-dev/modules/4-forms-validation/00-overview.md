@@ -1,4 +1,4 @@
-# Module 4: Forms and Validation
+# Module 04: Forms and Validation
 
 ## Welcome to Module 4
 
@@ -34,14 +34,14 @@ By the end of this module you'll be able to:
 
 ## The lessons
 
-| Lesson | Topic                                                                                                | You'll install |
-|--------|------------------------------------------------------------------------------------------------------|----------------|
-| 4.1    | [HTML forms and POST](01-html-forms-and-post.md)                                                     | Nothing        |
-| 4.2    | [Flask-WTF forms and CSRF protection](02-wtf-forms.md)                                               | Flask-WTF      |
-| 4.3    | [Validation](03-validation.md)                                                                       | Nothing        |
-| 4.4    | [Post/Redirect/Get and flash messages, and saving data in memory](04-post-redirect-get-and-flash.md) | Nothing        |
-| 4.5    | [Edit and delete flows](05-edit-and-delete.md)                                                       | Nothing        |
-| 4.6    | [Review and checkpoint](06-review.md)                                                                | Nothing        |
+| Lesson | Topic                                                                                                                     | You'll install |
+|--------|---------------------------------------------------------------------------------------------------------------------------|----------------|
+| 01     | [HTML forms and POST](01-html-forms-and-post.md)                                                                          | Nothing        |
+| 02     | [Flask-WTF forms and CSRF protection](02-flask-wtf-forms.md)                                                              | Flask-WTF      |
+| 03     | [Validation](03-validation.md)                                                                                            | Nothing        |
+| 04     | [Post/Redirect/Get and flash messages, and saving data in memory](04-post-redirect-get-flash-messages-and-saving-data.md) | Nothing        |
+| 05     | [Edit and delete flows](05-edit-and-delete-flows.md)                                                                      | Nothing        |
+| 06     | [Review and checkpoint](06-review.md)                                                                                     | Nothing        |
 
 Work through them in order. Each lesson builds on the last, and each one
 ends with a short "Check yourself". If you can't answer those questions,

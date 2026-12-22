@@ -1,7 +1,8 @@
-| [← Previous: Lesson 9.1](01-pytest-basics.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.3 →](03-test-client-and-fixtures.md) |
-|:----------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------:|
+| [← Previous: Lesson 01](01-pytest-basics.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 03 →](03-the-test-client-and-fixtures.md) |
+|:---------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------------:|
 
-# Lesson 9.2: Code coverage
+# Module 09: Testing with pytest
+## Lesson 02: Code coverage
 
 ## What you'll learn
 
@@ -583,5 +584,5 @@ To go from a low percentage to 80, you need to test pages, forms and logins, and
 needs its own fresh app and its own empty database. In Lesson 9.3 you'll build **fixtures**, which are
 reusable setup code that pytest hands to each test, and a proper **test client**.
 
-| [← Previous: Lesson 9.1](01-pytest-basics.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.3 →](03-test-client-and-fixtures.md) |
-|:----------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------:|
+| [← Previous: Lesson 01](01-pytest-basics.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 03 →](03-the-test-client-and-fixtures.md) |
+|:---------------------------------------------|:---------------------------------:|:------------------------------------------------:|--------------------------------------------------------:|

@@ -1,7 +1,8 @@
-| [← Previous: Lesson 10.3](03-run-debug-and-inspect.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 10.5 →](05-postgresql.md) |
-|:-------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------:|
+| [← Previous: Lesson 03](03-run-debug-and-inspect.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-postgresql-in-a-container.md) |
+|:-----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------:|
 
-# Lesson 10.4: Docker Compose
+# Module 10: Docker, Compose and PostgreSQL
+## Lesson 04: Docker Compose
 
 ## What you'll learn
 
@@ -451,5 +452,5 @@ service, with a volume so its data survives, a health check so the app waits for
 points TaskTrail at it. You'll install the `psycopg` driver, and you'll trip over the most famous Docker mistake on
 purpose: using `localhost` for a database that lives in another container.
 
-| [← Previous: Lesson 10.3](03-run-debug-and-inspect.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 10.5 →](05-postgresql.md) |
-|:-------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------:|
+| [← Previous: Lesson 03](03-run-debug-and-inspect.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 05 →](05-postgresql-in-a-container.md) |
+|:-----------------------------------------------------|:---------------------------------:|:------------------------------------------------:|-----------------------------------------------------:|

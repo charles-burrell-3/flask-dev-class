@@ -1,4 +1,4 @@
-# Module 1: Git and GitHub
+# Module 01: Git and GitHub
 
 ## Welcome to Module 1
 
@@ -13,14 +13,14 @@ It's the same order professionals work in.
 
 ## The lessons
 
-| Lesson | Topic                                                                 | You'll install    |
-|--------|-----------------------------------------------------------------------|-------------------|
-| 1.1    | [Git, your project's time machine](01-git-basics.md)                  | Git               |
-| 1.2    | [GitHub, sharing and backing up your work](02-github.md)              | `gh` (GitHub CLI) |
-| 1.3    | [Protecting `main` and working through pull requests](03-rulesets.md) | Nothing           |
-| 1.4    | [Undoing mistakes and exploring history](04-reversions.md)            | Nothing           |
-| 1.5    | [Keeping a changelog](05-changelog.md)                                | Nothing           |
-| 1.6    | [Review and checkpoint](06-review.md)                                 | Nothing           |
+| Lesson | Topic                                                                                                          | You'll install    |
+|--------|----------------------------------------------------------------------------------------------------------------|-------------------|
+| 01     | [Git, your project's time machine](01-git-your-projects-time-machine.md)                                       | Git               |
+| 02     | [GitHub, sharing and backing up your work](02-github-sharing-and-backing-up-your-work.md)                      | `gh` (GitHub CLI) |
+| 03     | [Protecting `main` and working through pull requests](03-protecting-main-and-working-through-pull-requests.md) | Nothing           |
+| 04     | [Undoing mistakes and exploring history](04-undoing-mistakes-and-exploring-history.md)                         | Nothing           |
+| 05     | [Keeping a changelog](05-keeping-a-changelog.md)                                                               | Nothing           |
+| 06     | [Review and checkpoint](06-review.md)                                                                          | Nothing           |
 
 ## Before you start
 

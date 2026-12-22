@@ -1,7 +1,8 @@
-| [← Previous: Lesson 9.4](04-testing-registration-and-login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.6 →](06-linting-with-ruff.md) |
-|:---------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|
+| [← Previous: Lesson 04](04-testing-registration-and-login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 06 →](06-linting-with-ruff.md) |
+|:--------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------:|
 
-# Lesson 9.5: Testing CRUD and ownership
+# Module 09: Testing with pytest
+## Lesson 05: Testing CRUD and ownership
 
 ## What you'll learn
 
@@ -449,5 +450,5 @@ name, or a messy import order, and these things pile up quietly. In Lesson 9.6 y
 `ruff`, which reads your code without running it, fixes many problems automatically, and runs in your
 pre-commit hook next to the tests. Lesson 9.7 then wraps up the module and tags `checkpoint-09`.
 
-| [← Previous: Lesson 9.4](04-testing-registration-and-login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 9.6 →](06-linting-with-ruff.md) |
-|:---------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|----------------------------------------------:|
+| [← Previous: Lesson 04](04-testing-registration-and-login.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 06 →](06-linting-with-ruff.md) |
+|:--------------------------------------------------------------|:---------------------------------:|:------------------------------------------------:|---------------------------------------------:|

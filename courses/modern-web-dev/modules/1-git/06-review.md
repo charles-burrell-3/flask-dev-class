@@ -1,7 +1,8 @@
-| [← Previous: Lesson 1.5](05-changelog.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 05](05-keeping-a-changelog.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:---------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-## Lesson 1.6: Review and checkpoint
+# Module 01: Git and GitHub
+## Lesson 06: Review and checkpoint
 
 ### What you'll learn
 
@@ -103,7 +104,7 @@ question:
 ```text
 # Module 1 Review
 
-Lesson 1.1: Git, your project's time machine
+Lesson 01: Git, your project's time machine
 - Can you explain a commit in your own words?
   Answer:
 
@@ -117,7 +118,7 @@ Lesson 1.1: Git, your project's time machine
   Answer:
 
 
-Lesson 1.2: GitHub, sharing and backing up your work
+Lesson 02: GitHub, sharing and backing up your work
 - Can you see your repository, with your commits, at github.com?
   Answer:
 
@@ -128,7 +129,7 @@ Lesson 1.2: GitHub, sharing and backing up your work
   Answer:
 
 
-Lesson 1.3: Protecting `main` and working through pull requests
+Lesson 03: Protecting `main` and working through pull requests
 - Did your direct push to `main` get rejected, and can you say why?
   Answer:
 
@@ -145,7 +146,7 @@ Lesson 1.3: Protecting `main` and working through pull requests
   Answer:
 
 
-Lesson 1.4: Undoing mistakes and exploring history
+Lesson 04: Undoing mistakes and exploring history
 - What's the difference between `git restore` and `git revert`?
   Answer:
 
@@ -159,7 +160,7 @@ Lesson 1.4: Undoing mistakes and exploring history
   Answer:
 
 
-Lesson 1.5: Keeping a changelog
+Lesson 05: Keeping a changelog
 - Why keep a `CHANGELOG.md` when `git log` already exists?
   Answer:
 
@@ -212,5 +213,5 @@ Great work. You now have a safe workflow, backed by GitHub's rules, that
 you'll use for the rest of the course. In Module 2 you'll use it to build the first pages of TaskTrail
 with Flask.
 
-| [← Previous: Lesson 1.5](05-changelog.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 05](05-keeping-a-changelog.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:---------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

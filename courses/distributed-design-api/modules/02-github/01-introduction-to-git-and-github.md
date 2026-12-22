@@ -1,7 +1,8 @@
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.2 →](02-accounts.md) |
-|:----------------------------------|:------------------------------------------------:|-------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-creating-a-github-account.md) |
+|:----------------------------------|:------------------------------------------------:|-----------------------------------------------------:|
 
-# Lesson 01: Introduction to Git and GitHub
+# Module 02: Git and GitHub
+## Lesson 01: Introduction to Git and GitHub
 
 ## Introduction
 
@@ -417,5 +418,5 @@ You have completed this lesson when you can:
 The next lesson will guide you through creating a GitHub account, which
 will be used to host and manage the course project repository.
 
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 2.2 →](02-accounts.md) |
-|:----------------------------------|:------------------------------------------------:|-------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-creating-a-github-account.md) |
+|:----------------------------------|:------------------------------------------------:|-----------------------------------------------------:|

@@ -1,7 +1,8 @@
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.2 →](02-wtf-forms.md) |
-|:----------------------------------|:------------------------------------------------:|--------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-flask-wtf-forms.md) |
+|:----------------------------------|:------------------------------------------------:|-------------------------------------------:|
 
-# Lesson 4.1: HTML forms and POST
+# Module 04: Forms and Validation
+## Lesson 01: HTML forms and POST
 
 ### What you'll learn
 
@@ -361,5 +362,5 @@ in HTML, with no checks, and no protection from forged requests. In Lesson
 4.2 you'll install **Flask-WTF**, which lets you describe a form as a Python
 class, renders it for you, and adds the CSRF token we just talked about.
 
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 4.2 →](02-wtf-forms.md) |
-|:----------------------------------|:------------------------------------------------:|--------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-flask-wtf-forms.md) |
+|:----------------------------------|:------------------------------------------------:|-------------------------------------------:|

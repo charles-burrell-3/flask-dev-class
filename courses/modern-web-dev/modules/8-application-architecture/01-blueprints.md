@@ -1,7 +1,8 @@
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 8.2 →](02-application-factory.md) |
-|:----------------------------------|:------------------------------------------------:|------------------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-the-application-factory.md) |
+|:----------------------------------|:------------------------------------------------:|---------------------------------------------------:|
 
-# Lesson 8.1: Blueprints
+# Module 08: Application Architecture
+## Lesson 01: Blueprints
 
 ## What you'll learn
 
@@ -741,5 +742,5 @@ fresh app each time, and **different settings** for different situations. In Les
 wrap the setup in a function, the **application factory**, and learn how extensions fit in
 without causing import loops.
 
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 8.2 →](02-application-factory.md) |
-|:----------------------------------|:------------------------------------------------:|------------------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-the-application-factory.md) |
+|:----------------------------------|:------------------------------------------------:|---------------------------------------------------:|

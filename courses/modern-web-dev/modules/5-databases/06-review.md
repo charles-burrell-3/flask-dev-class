@@ -1,7 +1,8 @@
-| [← Previous: Lesson 5.5](05-many-to-many-and-indexes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:---------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 05](05-many-to-many-and-indexes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Lesson 5.6: Review and wrap-up
+# Module 05: SQL Fundamentals
+## Lesson 06: Review and wrap-up
 
 ## What you'll learn
 
@@ -253,7 +254,7 @@ question:
 ```text
 # Module 5 Review
 
-Lesson 5.1: Relational concepts
+Lesson 01: Relational concepts
 - Can you name three things a database gives you that our Python lists didn't?
   Answer:
 
@@ -276,7 +277,7 @@ Lesson 5.1: Relational concepts
   Answer:
 
 
-Lesson 5.2: SQL basics on SQLite
+Lesson 02: SQL basics on SQLite
 - What character ends a SQL statement, and what does the `...>` prompt mean?
   Answer:
 
@@ -302,7 +303,7 @@ Lesson 5.2: SQL basics on SQLite
   Answer:
 
 
-Lesson 5.3: Updates, deletes and constraints
+Lesson 03: Updates, deletes and constraints
 - What happens to every row if you forget the `WHERE` in an `UPDATE` or `DELETE`? What's your three-step habit for avoiding it?
   Answer:
 
@@ -328,7 +329,7 @@ Lesson 5.3: Updates, deletes and constraints
   Answer:
 
 
-Lesson 5.4: Joins and aggregation
+Lesson 04: Joins and aggregation
 - What does the `ON` clause of a join say, and which columns usually go in it?
   Answer:
 
@@ -354,7 +355,7 @@ Lesson 5.4: Joins and aggregation
   Answer:
 
 
-Lesson 5.5: Many-to-many and indexes
+Lesson 05: Many-to-many and indexes
 - Why can't a many-to-many relationship be stored as a single column?
   Answer:
 
@@ -433,5 +434,5 @@ app restarts. In Module 6 you'll fix that. You'll meet **SQLAlchemy**, which let
 you describe these same tables as Python classes, and does most of the SQL for you.
 Because you've written it by hand, you'll know what it's doing underneath.
 
-| [← Previous: Lesson 5.5](05-many-to-many-and-indexes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:---------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 05](05-many-to-many-and-indexes.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:--------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

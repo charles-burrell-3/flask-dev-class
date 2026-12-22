@@ -195,10 +195,8 @@ def lesson_sort_key(path: Path) -> tuple[int, str]:
 
 
 def parse_lesson_meta(path: Path) -> tuple[str, str]:
-    mod_m = re.match(r"^(\d+)[_-]", path.parent.name)
-    mod_num = str(int(mod_m.group(1))) if mod_m else "0"
     file_m = re.match(r"^(\d+)-", path.name)
-    file_num = str(int(file_m.group(1))) if file_m else "0"
+    file_num = f"{int(file_m.group(1)):02d}" if file_m else "00"
 
     lines = path.read_text(encoding="utf-8").splitlines()
     for line in lines:
@@ -206,14 +204,16 @@ def parse_lesson_meta(path: Path) -> tuple[str, str]:
         m = LESSON_HEADING_RE.match(s)
         if m:
             raw_num, title = m.group(1), m.group(2)
-            num = raw_num if "." in raw_num else f"{mod_num}.{int(raw_num)}"
-            return num, title
+            lesson_int = int(raw_num.split(".")[-1])
+            return f"{lesson_int:02d}", title
+    for line in lines:
+        s = line.strip()
         rm = MODULE_REVIEW_HEADING_RE.match(s)
         if rm:
-            return f"{mod_num}.{file_num}", rm.group(2)
+            return file_num, rm.group(2)
         hm = re.match(r"^#{1,2}\s+(.+?)\s*$", s)
         if hm:
-            return f"{mod_num}.{file_num}", hm.group(1)
+            return file_num, hm.group(1)
     raise ValueError(f"Could not find lesson heading in {path}")
 
 
@@ -265,7 +265,15 @@ def update_overview_toc(
             for row_line in lines[tbl_start + 2 : tbl_end]:
                 cells = split_cells(row_line)
                 if len(cells) >= 2:
-                    num = cells[0].strip()
+                    raw_num = cells[0].strip()
+                    if re.fullmatch(r"\d+\.\d+", raw_num):
+                        num = f"{int(raw_num.split('.')[1]):02d}"
+                        cells[0] = num
+                    elif re.fullmatch(r"\d+", raw_num):
+                        num = f"{int(raw_num):02d}"
+                        cells[0] = num
+                    else:
+                        num = raw_num
                     seen_nums.add(num)
                     topic_raw = cells[1].strip()
                     m = MD_LINK_RE.match(topic_raw)
@@ -286,7 +294,13 @@ def update_overview_toc(
                     added_nums.append(num)
 
             existing_rows.sort(
-                key=lambda r: lesson_num_key(r[0]) if re.fullmatch(r"\d+\.\d+", r[0]) else (9999, 9999)
+                key=lambda r: (
+                    (0, int(r[0]))
+                    if re.fullmatch(r"\d+", r[0])
+                    else lesson_num_key(r[0])
+                    if re.fullmatch(r"\d+\.\d+", r[0])
+                    else (9999, 9999)
+                )
             )
             rebuilt = [
                 "| " + " | ".join(header_cells) + " |",
@@ -462,12 +476,15 @@ def build_written_review_section(
     if not grouped:
         return None
 
-    # Match the review file's section heading level (`###` if lesson title is `## `, else `##`)
+    # Match the review file's section heading level (`###` if sections use `### `, else `##`)
     sec_prefix = "##"
     for line in review_text.splitlines():
         s = line.strip()
-        if LESSON_HEADING_RE.match(s):
-            sec_prefix = "###" if s.startswith("## ") else "##"
+        if re.match(r"^###\s+(written review|check yourself|live demo|what you built)\b", s, re.IGNORECASE):
+            sec_prefix = "###"
+            break
+        if re.match(r"^##\s+(written review|check yourself|live demo|what you built)\b", s, re.IGNORECASE):
+            sec_prefix = "##"
             break
 
     review_file = f"docs/module-{mod_num}-review.txt"

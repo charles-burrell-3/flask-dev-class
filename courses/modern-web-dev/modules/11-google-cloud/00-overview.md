@@ -49,15 +49,15 @@ By the end of this module you'll be able to:
 
 ## The lessons
 
-| Lesson | Topic                                                                          | You'll install              |
-|--------|--------------------------------------------------------------------------------|-----------------------------|
-| 11.1   | [The big picture: TaskTrail's architecture on Google Cloud](01-big-picture.md) | Nothing                     |
-| 11.2   | [Projects, billing and APIs (manual setup)](02-billing-and-apis.md)            | Google Cloud CLI (`gcloud`) |
-| 11.3   | [IAM and service accounts](03-iam-and-service-accounts.md)                     | Nothing                     |
-| 11.4   | [Artifact Registry and Cloud Run](04-artifact-registry-and-cloud-run.md)       | Nothing                     |
-| 11.5   | [Cloud SQL and Secret Manager](05-cloud-sql-and-secret-manager.md)             | Nothing                     |
-| 11.6   | [Cloud Build and GitHub (manual setup)](06-cloud-build-and-github.md)          | Nothing                     |
-| 11.7   | [The setup checklist, and the handoff to Terraform](07-review.md)              | Nothing                     |
+| Lesson | Topic                                                                              | You'll install              |
+|--------|------------------------------------------------------------------------------------|-----------------------------|
+| 01     | [The big picture: TaskTrail's architecture on Google Cloud](01-the-big-picture.md) | Nothing                     |
+| 02     | [Projects, billing and APIs (manual setup)](02-projects-billing-and-apis.md)       | Google Cloud CLI (`gcloud`) |
+| 03     | [IAM and service accounts](03-iam-and-service-accounts.md)                         | Nothing                     |
+| 04     | [Artifact Registry and Cloud Run](04-artifact-registry-and-cloud-run.md)           | Nothing                     |
+| 05     | [Cloud SQL and Secret Manager](05-cloud-sql-and-secret-manager.md)                 | Nothing                     |
+| 06     | [Cloud Build and GitHub (manual setup)](06-cloud-build-and-github.md)              | Nothing                     |
+| 07     | [The setup checklist, and the handoff to Terraform](07-review.md)                  | Nothing                     |
 
 Work through them in order. This module ends with the tag **`checkpoint-11`**, which marks a project that's ready for Terraform to take over.
 

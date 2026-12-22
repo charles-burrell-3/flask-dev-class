@@ -86,7 +86,7 @@ make pdf-module COURSE=modern-web-dev MODULE=1-git
 make pdf-module COURSE=modern-web-dev MODULE=1-git COMBINED=1
 
 # Convert a single lesson file to PDF
-make pdf-lesson FILE=courses/modern-web-dev/modules/1-git/01-git-basics.md
+make pdf-lesson FILE=courses/modern-web-dev/modules/1-git/01-git-your-projects-time-machine.md
 
 # Preview planned conversions without generating files
 make pdf-module COURSE=modern-web-dev MODULE=1-git DRY_RUN=1
@@ -100,7 +100,7 @@ make pdf-clean
 If you prefer to convert a single `.md` file without `make`:
 
 ```bash
-pandoc courses/modern-web-dev/modules/1-git/01-git-basics.md \
+pandoc courses/modern-web-dev/modules/1-git/01-git-your-projects-time-machine.md \
   --from=gfm \
   --pdf-engine=typst \
   -V geometry:margin=0.85in \

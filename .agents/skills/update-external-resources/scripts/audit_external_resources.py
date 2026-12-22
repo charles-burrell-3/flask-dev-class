@@ -33,6 +33,9 @@ IGNORED_HOSTS = {
 
 IGNORED_HOST_SUFFIXES = (
     ".example",
+    ".example.com",
+    ".example.net",
+    ".example.org",
     ".local",
     ".invalid",
     ".test",

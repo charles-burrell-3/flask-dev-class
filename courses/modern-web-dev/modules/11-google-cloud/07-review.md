@@ -1,7 +1,8 @@
-| [← Previous: Lesson 11.6](06-cloud-build-and-github.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:--------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 06](06-cloud-build-and-github.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
 
-# Lesson 11.7: Setup checklist and handoff
+# Module 11: Google Cloud foundations
+## Lesson 07: Setup checklist and handoff
 
 ## What you'll learn
 
@@ -354,7 +355,7 @@ question:
 ```text
 # Module 11 Review
 
-Lesson 11.1: The big picture
+Lesson 01: The big picture
 - What's the name for the "folder" that holds all your Google Cloud resources, permissions and billing?
   Answer:
 
@@ -380,7 +381,7 @@ Lesson 11.1: The big picture
   Answer:
 
 
-Lesson 11.2: Projects, billing and APIs
+Lesson 02: Projects, billing and APIs
 - What are the three names a project has? Which one can never be changed?
   Answer:
 
@@ -415,7 +416,7 @@ Lesson 11.2: Projects, billing and APIs
   Answer:
 
 
-Lesson 11.3: IAM and service accounts
+Lesson 03: IAM and service accounts
 - What are the three parts of an IAM rule? Give an example in a sentence.
   Answer:
 
@@ -447,7 +448,7 @@ Lesson 11.3: IAM and service accounts
   Answer:
 
 
-Lesson 11.4: Artifact Registry and Cloud Run
+Lesson 04: Artifact Registry and Cloud Run
 - What does Artifact Registry store, and why can't Cloud Run just use the image on your laptop?
   Answer:
 
@@ -482,7 +483,7 @@ Lesson 11.4: Artifact Registry and Cloud Run
   Answer:
 
 
-Lesson 11.5: Cloud SQL and Secret Manager
+Lesson 05: Cloud SQL and Secret Manager
 - What are the three layers in Cloud SQL, and which one is the "server"?
   Answer:
 
@@ -520,7 +521,7 @@ Lesson 11.5: Cloud SQL and Secret Manager
   Answer:
 
 
-Lesson 11.6: Cloud Build and GitHub
+Lesson 06: Cloud Build and GitHub
 - What does Cloud Build do that you did by hand in Lesson 11.4? Why is it better for a team?
   Answer:
 
@@ -584,5 +585,5 @@ and send that link to your instructor.
 The preparation is done. In **Module 12** you'll install **Terraform** and write the code that builds the boxes in the diagram: the service accounts, the registry, the database, the secrets, the Cloud Run service and the build trigger. You'll plan, apply, look at the result in the console, and then **destroy** it
 all again with a single command, which is how you keep the bill small.
 
-| [← Previous: Lesson 11.6](06-cloud-build-and-github.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
-|:--------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|
+| [← Previous: Lesson 06](06-cloud-build-and-github.md) | [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) |
+|:------------------------------------------------------|:---------------------------------:|-------------------------------------------------:|

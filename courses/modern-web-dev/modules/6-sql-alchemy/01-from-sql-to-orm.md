@@ -1,7 +1,8 @@
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.2 →](02-defining-models.md) |
-|:----------------------------------|:------------------------------------------------:|--------------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-defining-models.md) |
+|:----------------------------------|:------------------------------------------------:|-------------------------------------------:|
 
-# Lesson 6.1: From SQL to ORM
+# Module 06: SQLAlchemy and Migrations
+## Lesson 01: From SQL to ORM
 
 ## What you'll learn
 
@@ -336,5 +337,5 @@ You have a connection to a database, and the database is empty. In Lesson 6.2 yo
 describe TaskTrail's tables as Python classes, `Project` and `Task`, and compare
 them with the SQL you wrote in Module 5. That'll be your first real model.
 
-| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 6.2 →](02-defining-models.md) |
-|:----------------------------------|:------------------------------------------------:|--------------------------------------------:|
+| [Module Overview](00-overview.md) | [Course Overview](../0-course-overview-sheet.md) | [Next: Lesson 02 →](02-defining-models.md) |
+|:----------------------------------|:------------------------------------------------:|-------------------------------------------:|
