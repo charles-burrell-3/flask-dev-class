@@ -38,11 +38,22 @@ or used.
 | GitHub     | [github.com](https://github.com/)                                                                                           | Module 02 onward | Remote hosting, pull requests, and reviews ([new repository](https://github.com/new)) |
 | GitHub 2FA | [docs.github.com (2FA)](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa) | Module 02        | Securing your GitHub account with two-factor authentication                           |
 
-## Cloud Hosting & Deployment
+## API Design & Specifications
 
-| Resource                  | Link                                                | Used in                         | Notes                                                       |
-|---------------------------|-----------------------------------------------------|---------------------------------|-------------------------------------------------------------|
-| Amazon Web Services (AWS) | [docs.aws.amazon.com](https://docs.aws.amazon.com/) | Course baseline (later modules) | Target cloud hosting and deployment platform for the course |
+| Resource                    | Link                                                                              | Used in          | Notes                                                                          |
+|-----------------------------|-----------------------------------------------------------------------------------|------------------|--------------------------------------------------------------------------------|
+| HTTP (MDN Web Docs)         | [developer.mozilla.org (HTTP)](https://developer.mozilla.org/en-US/docs/Web/HTTP) | Module 06 onward | Reference for HTTP methods, status codes, headers, safety, and idempotency     |
+| OpenAPI Specification (3.1) | [spec.openapis.org](https://spec.openapis.org/oas/latest.html)                    | Modules 07, 09   | Formal specification for describing HTTP API contracts and reusable components |
+| Swagger Editor              | [editor.swagger.io](https://editor.swagger.io/)                                   | Modules 07, 09   | Browser-based editor and validator for OpenAPI specifications                  |
+
+## Cloud Hosting, AWS Services & Deployment
+
+| Resource                  | Link                                                                                                                  | Used in                          | Notes                                                                                                                                                                                                      |
+|---------------------------|-----------------------------------------------------------------------------------------------------------------------|----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Amazon Web Services (AWS) | [docs.aws.amazon.com](https://docs.aws.amazon.com/)                                                                   | Course baseline (Modules 10–11+) | Target cloud hosting and deployment platform for the course                                                                                                                                                |
+| Amazon DynamoDB           | [DynamoDB Developer Guide](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html)        | Module 10                        | Managed NoSQL key-value and document database used for DB Service persistence                                                                                                                              |
+| AWS Lambda                | [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)                               | Module 11                        | Serverless compute service for running the Scanner Service on demand ([Using Lambda with Amazon SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html))                                          |
+| Amazon SQS                | [Amazon SQS Developer Guide](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html) | Module 11                        | Managed message queue decoupling API submissions from asynchronous scanning ([Dead-Letter Queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)) |
 
 | [← Course Overview](../modules/0-course-overview-sheet.md) |
 |:----------------------------------------------------------:|

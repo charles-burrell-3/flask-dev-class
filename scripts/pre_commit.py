@@ -211,14 +211,15 @@ def extract_module_title(ov_path: Path) -> str:
 
 def extract_lesson_title(path: Path) -> str:
     lines = path.read_text(encoding="utf-8").splitlines()
-    # First pass: look for an explicit `Lesson ...:` heading
+    # First pass: look for an explicit `Lesson ...:` or `Lesson ... —` heading
     for line in lines:
         s = line.strip()
         if s.startswith("|"):
             continue
-        m = re.match(r"^#{1,2}\s+Lesson\s+\d+(?:\.\d+)?\s*:\s*(.+?)\s*$", s)
+        m = re.match(r"^#{1,2}\s+Lesson\s+\d+(?:\.\d+)?\s*(?::|---|—|–|-)\s*(.+?)\s*$", s)
         if m:
-            return re.sub(r"\s*---\s*", " — ", m.group(1).strip())
+            title = re.sub(r"^Lesson\s+\d+(?:\.\d+)?\s*(?::|---|—|–|-)\s*", "", m.group(1).strip())
+            return re.sub(r"\s*---\s*", " — ", title)
     if path.name.endswith("-review.md"):
         return "Review"
     for line in lines:

@@ -91,5 +91,36 @@ Stuck? Please ask. Everyone gets stuck, and a good question is the fastest way o
   - [Lesson 03: Data Persistence and Duplicate Detection](08-application-design/03-data-persistence-and-duplicate-detection.md)
   - [Lesson 04: Logging and Operational Considerations](08-application-design/04-logging-and-operational-considerations.md)
   - [Lesson 05: Review](08-application-design/05-review.md)
+- **[Module 09: DB Service Design](09-db-service-design/00-overview.md)**
+  - [Lesson 01: DB Service Inputs](09-db-service-design/01-db-service-inputs.md)
+  - [Lesson 02: DB Service Outputs](09-db-service-design/02-db-service-outputs.md)
+  - [Lesson 03: Possible Errors](09-db-service-design/03-possible-errors.md)
+  - [Lesson 04: DB Service OpenAPI Specification](09-db-service-design/04-db-service-openapi-specification.md)
+  - [Lesson 05: Review](09-db-service-design/05-review.md)
+- **[Module 10: Module 10 Overview — DB Design](10-db-design/00-overview.md)**
+  - [Lesson 01: Introduction to DynamoDB](10-db-design/01-introduction-to-dynamodb.md)
+  - [Lesson 02: DynamoDB Table Concepts](10-db-design/02-dynamodb-table-concepts.md)
+  - [Lesson 03: DynamoDB Table Schema](10-db-design/03-dynamodb-table-schema.md)
+  - [Lesson 04: Review](10-db-design/04-review.md)
+- **[Module 11: Scanner Service Design](11-scanner-service-design/00-overview.md)**
+  - [Lesson 01: Defining the Input and Output](11-scanner-service-design/01-defining-the-input-and-output.md)
+  - [Lesson 02: Identifying Possible Errors](11-scanner-service-design/02-identifying-possible-errors.md)
+  - [Lesson 03: Introduction to AWS Lambda](11-scanner-service-design/03-introduction-to-aws-lambda.md)
+  - [Lesson 04: Introduction to Amazon SQS](11-scanner-service-design/04-introduction-to-amazon-sqs.md)
+  - [Lesson 05: Scanner Service Workflow](11-scanner-service-design/05-scanner-service-workflow.md)
+  - [Lesson 06: Review](11-scanner-service-design/06-review.md)
+- **[Module 12: PIISI Design](12-piisi-design/00-overview.md)**
+  - [Lesson 01: Defining the Inputs](12-piisi-design/01-defining-the-inputs.md)
+  - [Lesson 02: Defining the Outputs](12-piisi-design/02-defining-the-outputs.md)
+  - [Lesson 03: Identifying Possible Errors](12-piisi-design/03-identifying-possible-errors.md)
+  - [Lesson 04: Creating the OpenAPI Specification](12-piisi-design/04-creating-the-openapi-specification.md)
+  - [Lesson 05: Review](12-piisi-design/05-review.md)
+- **[Module 13: Common Library Components](13-common-library/00-overview.md)**
+  - [Lesson 01: Write Once, Use in Many Places](13-common-library/01-write-once-use-in-many-places.md)
+  - [Lesson 02: Shared Errors](13-common-library/02-shared-errors.md)
+  - [Lesson 03: Shared Request and Response Types](13-common-library/03-shared-request-and-response-types.md)
+  - [Lesson 04: Shared Job and Scan Types](13-common-library/04-shared-job-and-scan-types.md)
+  - [Lesson 05: Making the Library Available](13-common-library/05-making-the-library-available.md)
+  - [Lesson 06: Review](13-common-library/06-review.md)
 - **Appendices**
   - [Appendix A: External Resources Reference](../appendices/appendix-a-external-resources.md)

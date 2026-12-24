@@ -251,9 +251,9 @@ def build_main_toc_lines(modules_root: Path) -> list[str]:
     for mod in mod_dirs:
         try:
             ov = find_overview(mod)
-        except FileNotFoundError:
+            ov_title = first_heading_title(ov)
+        except (FileNotFoundError, ValueError):
             continue
-        ov_title = first_heading_title(ov)
         ov_rel = ov.relative_to(modules_root).as_posix()
         toc.append(f"- **[{ov_title}]({ov_rel})**")
 
